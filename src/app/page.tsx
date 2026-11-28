@@ -423,6 +423,30 @@ const productVideos = [
 ];
 
 // Productos Estrella — organizados por BENEFICIO PRINCIPAL
+const tarjetasFamilia = [
+  {
+    tag: "Green Fiber",
+    title: "Activación a un solo clic",
+    img: "/images/familia-activacion.webp",
+    alt: "Activación a un solo clic — Green Fiber, Greenway Colombia",
+    wa: "Hola Yesit! Quiero información sobre la activación Green Fiber a un solo clic 🌿",
+  },
+  {
+    tag: "Hogar",
+    title: "Los muebles de tu hogar más relucientes",
+    img: "/images/hogar-muebles.webp",
+    alt: "Fibras Green Fiber para pulir y quitar el polvo de los muebles",
+    wa: "Hola Yesit! Me interesan las fibras Green Fiber para los muebles de mi hogar ✨",
+  },
+  {
+    tag: "Hogar",
+    title: "Tu cocina más limpia y sin residuos",
+    img: "/images/hogar-cocina.webp",
+    alt: "Esponjas y kit de cocina Green Fiber",
+    wa: "Hola Yesit! Me interesan las esponjas y el kit de cocina Green Fiber 🧽",
+  },
+];
+
 const productosEstrella = [
   // ☕ ENERGÍA NATURAL
   {
@@ -796,15 +820,15 @@ export default function Home() {
             <div>
               <div className="inline-flex items-center gap-2 bg-amber-400/20 border border-amber-400/40 text-amber-700 text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full mb-4">
                 <Award size={14} />
-                Top Ventas
+                Para tu familia
               </div>
               <h2 className="font-display font-bold text-[#1B3A7A] text-4xl md:text-5xl leading-tight">
-                Lo que más eligen
+                Cuida la salud de tu familia,
                 <br />
-                <span className="text-[#3ED9C4]">nuestros clientes.</span>
+                <span className="text-[#3ED9C4]">es el mayor tesoro.</span>
               </h2>
               <p className="text-[#5A6478] mt-4 max-w-lg text-base leading-relaxed">
-                Productos probados. Resultados reales. Estos son los favoritos de las familias que ya cuidan su salud con nosotros.
+                Un hogar limpio y cuidado es la base del bienestar. Descubre soluciones que protegen lo que más quieres: tu familia y tu casa.
               </p>
             </div>
             <a
@@ -820,15 +844,32 @@ export default function Home() {
 
           {/* Grid de productos estrella */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {productosEstrella.map((p, i) => (
-              <div key={p.name} className="relative">
-                {i === 0 && (
-                  <div className="absolute -top-3 -right-3 z-20 bg-amber-400 text-amber-900 text-[10px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-full shadow-md">
-                    #1 más vendido
-                  </div>
-                )}
-                <ProductCard {...p} />
-              </div>
+            {tarjetasFamilia.map((t) => (
+              <a
+                key={t.title}
+                href={`https://wa.me/573203358826?text=${encodeURIComponent(t.wa)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col"
+              >
+                <div className="relative aspect-[4/5] w-full">
+                  <Image
+                    src={t.img}
+                    alt={t.alt}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 33vw"
+                  />
+                </div>
+                <div className="p-5 flex flex-col gap-3 flex-1">
+                  <span className="text-[#3ED9C4] text-xs font-bold uppercase tracking-widest">{t.tag}</span>
+                  <h3 className="font-display font-bold text-[#1B3A7A] text-xl leading-snug">{t.title}</h3>
+                  <span className="mt-auto inline-flex items-center gap-2 text-sm font-bold text-[#1B3A7A] group-hover:text-[#25D366] transition-colors">
+                    <MessageCircle size={16} />
+                    Pedir por WhatsApp
+                  </span>
+                </div>
+              </a>
             ))}
           </div>
         </div>
