@@ -24,6 +24,12 @@ const slides = [
     alt: "Green Fiber — Cuidado en cada toque. Cuida tu hogar, cuida el planeta",
     waMsg: "Hola Yesit! Vi las toallas Green Fiber en tu tienda. ¿Me cuentas más? 🌿",
   },
+  {
+    desktop: "/images/slider-bienestar.png",
+    mobile: "/images/slider-bienestar.png",
+    alt: "Tu bienestar, en armonía con la vida — Tu Tienda de la Salud",
+    waMsg: "Hola Yesit! Vi tu banner de bienestar en armonía con la vida 🌿 Quiero conocer tus productos.",
+  },
 ];
 
 export default function BannerSlider() {
