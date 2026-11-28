@@ -8,7 +8,7 @@ const WA = "https://wa.me/573203358826";
 const slides = [
   {
     desktop: "/images/slider-planeta.png",
-    mobile: "/images/slider-planeta.png",
+    mobile: "/images/slider-planeta-mobile.png",
     alt: "Cuidemos juntos nuestro planeta — Por una vida saludable y un planeta en armonía",
     waMsg: "Hola Yesit! Vi tu banner 'Cuidemos juntos nuestro planeta' 🌍 Quiero conocer tus productos naturales. 🌿",
   },
@@ -20,7 +20,7 @@ const slides = [
   },
   {
     desktop: "/images/slider-toalla.png",
-    mobile: "/images/slider-toalla.png",
+    mobile: "/images/slider-toalla-mobile.png",
     alt: "Green Fiber — Cuidado en cada toque. Cuida tu hogar, cuida el planeta",
     waMsg: "Hola Yesit! Vi las toallas Green Fiber en tu tienda. ¿Me cuentas más? 🌿",
   },
