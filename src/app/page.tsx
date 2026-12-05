@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import VideoHero from "@/components/VideoHero";
 import ProductCard from "@/components/ProductCard";
 import VideoCarousel from "@/components/VideoCarousel";
 import WhatsAppWidget from "@/components/WhatsAppWidget";
@@ -9,6 +8,7 @@ import LogoTicker from "@/components/LogoTicker";
 import CelionCard from "@/components/CelionCard";
 import AddToCartButton from "@/components/AddToCartButton";
 import {
+  House,
   Leaf,
   Zap,
   Coffee,
@@ -47,7 +47,7 @@ const categories = [
     icon: <Leaf size={32} className="text-[#3ED9C4]" />,
     title: "Bienestar Integral",
     desc: "Nutrición avanzada para revitalizar tu organismo desde el interior. Salud que se siente.",
-    href: "#bienestar",
+    href: "#celion",
   },
   {
     icon: <Sparkles size={32} className="text-[#3ED9C4]" />,
@@ -56,10 +56,10 @@ const categories = [
     href: "#cuidado",
   },
   {
-    icon: <Gift size={32} className="text-[#3ED9C4]" />,
-    title: "Combos Wellness",
-    desc: "Rutinas completas diseñadas para un resultado mayor. Los que más se piden, juntos.",
-    href: "#combos",
+    icon: <House size={32} className="text-[#3ED9C4]" />,
+    title: "Hogar y Oficina",
+    desc: "Fibras Green Fiber para limpiar muebles, cocina y espacios sin químicos agresivos.",
+    href: "#hogar",
   },
 ];
 
@@ -676,11 +676,13 @@ const testimonials = [
 export default function Home() {
   return (
     <>
-      {/* HERO */}
-      <VideoHero />
+      {/* Título principal (solo para buscadores y lectores de pantalla) */}
+      <h1 className="sr-only">Tu Tienda de la Salud: productos naturales de bienestar integral en Colombia</h1>
 
       {/* ── SLIDER PROMOCIONAL ── */}
-      <BannerSlider />
+      <div className="pt-20">
+        <BannerSlider />
+      </div>
 
       {/* ── TICKER DE CERTIFICACIONES ── */}
       <LogoTicker />
@@ -813,7 +815,7 @@ export default function Home() {
       {/* ══════════════════════════════════════════════════ */}
       {/* PRODUCTOS ESTRELLA — TOP VENTAS                */}
       {/* ══════════════════════════════════════════════════ */}
-      <section className="py-24 bg-[#F4F6F9]">
+      <section id="hogar" className="py-24 bg-[#F4F6F9] scroll-mt-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Header */}
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14">
@@ -883,7 +885,7 @@ export default function Home() {
       {/* ══════════════════════════════════════════════════ */}
       {/* CELION — NUTRICIÓN CELULAR PREMIUM              */}
       {/* ══════════════════════════════════════════════════ */}
-      <section className="py-24 bg-[#070f1a]">
+      <section id="celion" className="py-24 bg-[#070f1a] scroll-mt-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
           {/* Brand header */}
@@ -1016,31 +1018,6 @@ export default function Home() {
         </div>
       </div>
 
-      {/* Subcategoría: Cafés Destacados */}
-      <section className="py-10 bg-[#F4F6F9]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-3 mb-3">
-            <Star size={18} className="text-[#3ED9C4] fill-[#3ED9C4]" />
-            <span className="text-[#3ED9C4] font-bold text-xs uppercase tracking-widest">
-              Subcategoría
-            </span>
-          </div>
-          <h3 className="font-display font-bold text-[#1B3A7A] text-2xl md:text-3xl mb-2">
-            Cafés Destacados
-          </h3>
-          <p className="text-[#374151] text-sm mb-10 max-w-xl">
-            Café con Ganoderma lucidum. El mismo ritual de siempre, con un propósito nuevo.
-          </p>
-
-          {/* Productos cafés */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {destacados.map((p) => (
-              <ProductCard key={p.name} {...p} />
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Subcategoría: Jugos & Infusiones */}
       <section className="py-10 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1057,18 +1034,7 @@ export default function Home() {
             Bebidas naturales concentradas para limpiar, nutrir y fortalecer tu sistema desde adentro.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {bebidasLiquidas.slice(0, 2).map((p) => (
-              <ProductCard key={p.name} {...p} />
-            ))}
-            <ProductCard
-              name="Roselle"
-              category="🌺 Antioxidante Natural"
-              desc="Bebida premium de flor de Jamaica. Rica en antioxidantes, vitamina C y propiedades depurativas. Fría o caliente."
-              img="/images/bebida-roselle.png"
-              badge="Natural"
-              price="118.000"
-            />
-            {bebidasLiquidas.slice(2).map((p) => (
+            {bebidasLiquidas.filter((p) => p.name === "Multydrink").map((p) => (
               <ProductCard key={p.name} {...p} />
             ))}
           </div>
@@ -1095,7 +1061,7 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {ninosProducts.map((p) => (
+            {ninosProducts.slice(3).map((p) => (
               <div
                 key={p.name}
                 className="bg-white rounded-3xl overflow-hidden flex flex-col shadow-[0_8px_24px_rgba(0,0,0,0.07)] hover:shadow-[0_20px_48px_rgba(0,0,0,0.12)] hover:-translate-y-1.5 transition-all duration-300 border border-gray-100 group"
@@ -1167,51 +1133,6 @@ export default function Home() {
       </section>
 
       {/* ══════════════════════════════════════════════════ */}
-      {/* BENEFICIO 2: BIENESTAR INTEGRAL                 */}
-      {/* ══════════════════════════════════════════════════ */}
-      <div id="bienestar" className="bg-gradient-to-r from-[#08245c] to-[#123a8f] py-8 scroll-mt-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          <div className="flex items-center gap-4">
-            <div className="bg-[#3ED9C4]/20 p-3 rounded-2xl">
-              <FlaskConical size={28} className="text-[#3ED9C4]" />
-            </div>
-            <div>
-              <p className="text-[#3ED9C4] text-xs font-bold uppercase tracking-widest">Beneficio</p>
-              <h2 className="font-display font-bold text-white text-2xl md:text-3xl">
-                Bienestar Integral
-              </h2>
-            </div>
-          </div>
-          <p className="text-white/50 text-sm max-w-sm">
-            Nutrición avanzada para revitalizar tu organismo desde el interior. Salud profunda que se siente, no solo se ve.
-          </p>
-        </div>
-      </div>
-
-      {/* Subcategoría: Ganoterapia */}
-      <section className="py-10 bg-[#F4F6F9]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-3 mb-3">
-            <FlaskConical size={18} className="text-[#3ED9C4]" />
-            <span className="text-[#3ED9C4] font-bold text-xs uppercase tracking-widest">
-              Subcategoría
-            </span>
-          </div>
-          <h3 className="font-display font-bold text-[#1B3A7A] text-2xl md:text-3xl mb-2">
-            Ganoterapia & Defensas
-          </h3>
-          <p className="text-[#374151] text-sm mb-10 max-w-xl">
-            Ganoderma lucidum — el hongo más estudiado de la naturaleza. 4,000 años de uso medicinal, respaldado por ciencia moderna. Sistema inmune fuerte, vitalidad real.
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {ganoterapia.map((p) => (
-              <ProductCard key={p.name} {...p} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════════════ */}
       {/* BENEFICIO 3: CUIDADO NATURAL                    */}
       {/* ══════════════════════════════════════════════════ */}
       <div id="cuidado" className="bg-gradient-to-r from-[#08245c] to-[#123a8f] py-8 scroll-mt-20">
@@ -1249,7 +1170,7 @@ export default function Home() {
             Aceites, geles y labiales con extracto de Ganoderma. Cuidado que se siente diferente.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {cuidadoPersonal.map((p) => (
+            {cuidadoPersonal.slice(2).map((p) => (
               <ProductCard key={p.name} {...p} />
             ))}
           </div>
@@ -1272,7 +1193,7 @@ export default function Home() {
             Jabones artesanales con minerales, extractos naturales y Ganoderma. Limpieza profunda que cuida tu piel sin agresivos químicos.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-            {jabones.map((p) => (
+            {jabones.slice(1).map((p) => (
               <ProductCard key={p.name} {...p} />
             ))}
           </div>
@@ -1318,7 +1239,7 @@ export default function Home() {
             Pastas dentales con turmalina, Ganoderma e ingredientes naturales. Blanqueamiento, remineralización y protección sin flúor.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {saludOral.map((p) => (
+            {saludOral.filter((_, i) => i !== 3).map((p) => (
               <ProductCard key={p.name} {...p} />
             ))}
           </div>
@@ -1345,263 +1266,6 @@ export default function Home() {
               <ProductCard key={p.name} {...p} />
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════════════ */}
-      {/* PARA TODA LA FAMILIA                            */}
-      {/* ══════════════════════════════════════════════════ */}
-      <section className="py-24 bg-[#F4F6F9]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <span className="text-[#3ED9C4] font-semibold text-sm uppercase tracking-widest">
-              Un producto para cada quien
-            </span>
-            <h2 className="font-display font-bold text-[#1B3A7A] text-4xl md:text-5xl mt-3 mb-4">
-              Para toda la familia.
-            </h2>
-            <p className="text-[#5A6478] max-w-xl mx-auto text-lg leading-relaxed">
-              No importa la edad. Hay un producto pensado para cada etapa de la vida. Así cuida una familia de verdad.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {familiaItems.map((item) => (
-              <div
-                key={item.title}
-                className="bg-white rounded-3xl overflow-hidden flex flex-col shadow-[0_8px_24px_rgba(0,0,0,0.07)] hover:shadow-[0_20px_48px_rgba(0,0,0,0.12)] hover:-translate-y-1.5 transition-all duration-300 border border-gray-100 group"
-              >
-                {/* Badge fuera de la imagen — igual que niños */}
-                <div className="px-4 pt-4">
-                  <span className="inline-flex items-center text-[10px] font-extrabold uppercase tracking-widest px-3 py-1.5 rounded-full bg-[#F0FAF7] text-[#1B3A7A]">
-                    {item.badge}
-                  </span>
-                </div>
-                {/* Imagen limpia sin gradiente ni overlay */}
-                <div className="relative h-64 mx-2 mt-2 flex-shrink-0">
-                  <Image
-                    src={item.img}
-                    alt={item.title}
-                    fill
-                    className="object-contain group-hover:scale-105 transition-transform duration-500 ease-out"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                  />
-                </div>
-                {/* Contenido */}
-                <div className="p-5 flex flex-col flex-1">
-                  <h3 className="font-display font-bold text-[#1B3A7A] text-base mb-2 leading-snug">
-                    {item.title}
-                  </h3>
-                  <p className="text-[#374151] text-xs leading-relaxed mb-4 flex-1">
-                    {item.desc}
-                  </p>
-                  <div className="flex flex-col gap-2 mt-auto">
-                    <AddToCartButton
-                      name={item.title}
-                      category="Bienestar Familiar"
-                      img={item.img}
-                    />
-                    <a
-                      href={`https://wa.me/573203358826?text=${encodeURIComponent(item.waMsg)}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center justify-center gap-2 w-full border border-[#1B3A7A]/20 text-[#1B3A7A] py-2 rounded-2xl font-medium text-xs hover:border-[#3ED9C4] hover:text-[#3ED9C4] hover:bg-[#3ED9C4]/5 transition-all duration-200"
-                    >
-                      <MessageCircle size={13} />
-                      Consultar por WhatsApp
-                    </a>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-10 text-center">
-            <a
-              href="https://wa.me/573203358826"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 border-2 border-[#1B3A7A] text-[#1B3A7A] px-8 py-3.5 rounded-full font-bold text-sm hover:bg-[#1B3A7A] hover:text-white transition-all duration-200"
-            >
-              <MessageCircle size={16} />
-              ¿No sabes cuál es el tuyo? Escríbeme y te ayudo
-            </a>
-          </div>
-
-          {/* ── FORTALECER ── */}
-          <div className="mt-24">
-            {/* Header */}
-            <div className="text-center mb-14">
-              <span className="inline-flex items-center gap-2 bg-[#1B3A7A]/8 text-[#1B3A7A] font-bold text-xs uppercase tracking-widest px-5 py-2 rounded-full mb-4">
-                <Shield size={13} /> Nutrición esencial
-              </span>
-              <h2 className="font-display font-bold text-[#1B3A7A] text-4xl md:text-5xl mt-2 mb-4">
-                Fortalece tu cuerpo.
-              </h2>
-              <p className="text-[#5A6478] max-w-lg mx-auto text-base leading-relaxed">
-                Suplementos clave para la salud ósea, digestiva y cardiovascular. Para toda la familia, en cada etapa de la vida.
-              </p>
-            </div>
-
-            {/* Grid 6 productos */}
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 max-w-6xl mx-auto">
-
-              {/* 1 — USANA Probióticos */}
-              <div className="group flex flex-col bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-[0_2px_16px_rgba(27,58,122,0.08)] hover:shadow-[0_12px_40px_rgba(27,58,122,0.16)] hover:-translate-y-2 transition-all duration-300">
-                <div className="relative w-full aspect-square overflow-hidden bg-gray-50">
-                  <Image src="/images/adultos-usana-probiotico.png" alt="USANA Probióticos" fill className="object-cover group-hover:scale-105 transition-transform duration-500" sizes="(max-width:640px) 50vw, 20vw" />
-                  <div className="absolute top-2.5 left-2.5">
-                    <span className="bg-[#14b8a6] text-white text-[9px] font-extrabold uppercase tracking-wide px-2.5 py-1 rounded-full shadow">Flora intestinal</span>
-                  </div>
-                </div>
-                <div className="p-3 flex flex-col flex-1">
-                  <h3 className="font-display font-bold text-[#1B3A7A] text-sm leading-tight mb-1.5">USANA Probióticos</h3>
-                  <p className="text-[#6B7280] text-[11px] leading-relaxed flex-1">Normaliza la flora intestinal. 12 mil millones de bacterias por dosis. Bienestar digestivo real.</p>
-                  <div className="mt-3 mb-3 flex items-center gap-2">
-                    <span className="text-[#1B3A7A] font-extrabold text-base">$145.000</span>
-                    <span className="text-[10px] text-[#94a3b8] font-medium">COP</span>
-                  </div>
-                  <div className="flex flex-col gap-1.5">
-                    <AddToCartButton name="USANA Probióticos" category="Suplementos · Digestivo" img="/images/adultos-usana-probiotico.png" />
-                    <a href={`https://wa.me/573203358826?text=${encodeURIComponent("Hola Yesit! Me interesan los Probióticos USANA. ¿Está disponible? 🌿")}`} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-1.5 w-full border border-[#1B3A7A]/20 text-[#1B3A7A] py-2 rounded-xl font-medium text-xs hover:border-[#3ED9C4] hover:text-[#3ED9C4] transition-all duration-200">
-                      <MessageCircle size={12} /> Consultar
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              {/* 2 — Calcio Adultos */}
-              <div className="group flex flex-col bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-[0_2px_16px_rgba(27,58,122,0.08)] hover:shadow-[0_12px_40px_rgba(27,58,122,0.16)] hover:-translate-y-2 transition-all duration-300">
-                <div className="relative w-full aspect-square overflow-hidden bg-gray-50">
-                  <Image src="/images/adultos-calcio.png" alt="Calcio para Adultos" fill className="object-cover group-hover:scale-105 transition-transform duration-500" sizes="(max-width:640px) 50vw, 20vw" />
-                  <div className="absolute top-2.5 left-2.5">
-                    <span className="bg-[#1B3A7A] text-white text-[9px] font-extrabold uppercase tracking-wide px-2.5 py-1 rounded-full shadow">Salud ósea</span>
-                  </div>
-                </div>
-                <div className="p-3 flex flex-col flex-1">
-                  <h3 className="font-display font-bold text-[#1B3A7A] text-sm leading-tight mb-1.5">Calcio para Adultos</h3>
-                  <p className="text-[#6B7280] text-[11px] leading-relaxed flex-1">Fortaleza ósea y dental. Vitaminas y minerales esenciales. Alta absorción. Articulaciones activas.</p>
-                  <div className="mt-3 mb-3 flex items-center gap-2">
-                    <span className="text-[#1B3A7A] font-extrabold text-base">$135.000</span>
-                    <span className="text-[10px] text-[#94a3b8] font-medium">COP</span>
-                  </div>
-                  <div className="flex flex-col gap-1.5">
-                    <AddToCartButton name="Calcio para Adultos" category="Suplementos · Óseo" img="/images/adultos-calcio.png" />
-                    <a href={`https://wa.me/573203358826?text=${encodeURIComponent("Hola Yesit! Me interesa el Calcio para Adultos. ¿Está disponible? 🦴")}`} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-1.5 w-full border border-[#1B3A7A]/20 text-[#1B3A7A] py-2 rounded-xl font-medium text-xs hover:border-[#3ED9C4] hover:text-[#3ED9C4] transition-all duration-200">
-                      <MessageCircle size={12} /> Consultar
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              {/* 3 — BIOMEGA */}
-              <div className="group flex flex-col bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-[0_2px_16px_rgba(27,58,122,0.08)] hover:shadow-[0_12px_40px_rgba(27,58,122,0.16)] hover:-translate-y-2 transition-all duration-300">
-                <div className="relative w-full aspect-square overflow-hidden bg-gray-50">
-                  <Image src="/images/adultos-biomega.png" alt="BIOMEGA Omega-3" fill className="object-cover group-hover:scale-105 transition-transform duration-500" sizes="(max-width:640px) 50vw, 20vw" />
-                  <div className="absolute top-2.5 left-2.5">
-                    <span className="bg-[#f97316] text-white text-[9px] font-extrabold uppercase tracking-wide px-2.5 py-1 rounded-full shadow">Omega-3</span>
-                  </div>
-                </div>
-                <div className="p-3 flex flex-col flex-1">
-                  <h3 className="font-display font-bold text-[#1B3A7A] text-sm leading-tight mb-1.5">BIOMEGA</h3>
-                  <p className="text-[#6B7280] text-[11px] leading-relaxed flex-1">DHA 500 mg · EPA 600 mg · Vitamina D. Corazón, cerebro e inmunidad. 56 cápsulas.</p>
-                  <div className="mt-3 mb-3 flex items-center gap-2">
-                    <span className="text-[#1B3A7A] font-extrabold text-base">$134.000</span>
-                    <span className="text-[10px] text-[#94a3b8] font-medium">COP</span>
-                  </div>
-                  <div className="flex flex-col gap-1.5">
-                    <AddToCartButton name="BIOMEGA Omega-3" category="Suplementos · Cardiovascular" img="/images/adultos-biomega.png" />
-                    <a href={`https://wa.me/573203358826?text=${encodeURIComponent("Hola Yesit! Me interesa el BIOMEGA Omega-3. ¿Disponibilidad? 🐟")}`} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-1.5 w-full border border-[#1B3A7A]/20 text-[#1B3A7A] py-2 rounded-xl font-medium text-xs hover:border-[#3ED9C4] hover:text-[#3ED9C4] transition-all duration-200">
-                      <MessageCircle size={12} /> Consultar
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              {/* 4 — E-Omega 3 Atomy */}
-              <div className="group flex flex-col bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-[0_2px_16px_rgba(27,58,122,0.08)] hover:shadow-[0_12px_40px_rgba(27,58,122,0.16)] hover:-translate-y-2 transition-all duration-300">
-                <div className="relative w-full aspect-square overflow-hidden bg-gray-50">
-                  <Image src="/images/adultos-eomega.png" alt="E-Omega 3 Atomy" fill className="object-cover group-hover:scale-105 transition-transform duration-500" sizes="(max-width:640px) 50vw, 20vw" />
-                  <div className="absolute top-2.5 left-2.5">
-                    <span className="bg-[#f97316] text-white text-[9px] font-extrabold uppercase tracking-wide px-2.5 py-1 rounded-full shadow">Omega-3 Premium</span>
-                  </div>
-                </div>
-                <div className="p-3 flex flex-col flex-1">
-                  <h3 className="font-display font-bold text-[#1B3A7A] text-sm leading-tight mb-1.5">E-Omega 3 Atomy</h3>
-                  <p className="text-[#6B7280] text-[11px] leading-relaxed flex-1">Alaska EPA y DHA + Vitamina E. Cardiovascular, cerebro y circulación. 180 cápsulas.</p>
-                  <div className="mt-3 mb-3 flex items-center gap-2">
-                    <span className="text-[#1B3A7A] font-extrabold text-base">$135.000</span>
-                    <span className="text-[10px] text-[#94a3b8] font-medium">COP</span>
-                  </div>
-                  <div className="flex flex-col gap-1.5">
-                    <AddToCartButton name="E-Omega 3 Atomy" category="Suplementos · Cardiovascular" img="/images/adultos-eomega.png" />
-                    <a href={`https://wa.me/573203358826?text=${encodeURIComponent("Hola Yesit! Me interesa el E-Omega 3 de Atomy. ¿Disponibilidad? 🐟")}`} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-1.5 w-full border border-[#1B3A7A]/20 text-[#1B3A7A] py-2 rounded-xl font-medium text-xs hover:border-[#3ED9C4] hover:text-[#3ED9C4] transition-all duration-200">
-                      <MessageCircle size={12} /> Consultar
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              {/* 5 — MULTYDRINK */}
-              <div className="group flex flex-col bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-[0_2px_16px_rgba(27,58,122,0.08)] hover:shadow-[0_12px_40px_rgba(27,58,122,0.16)] hover:-translate-y-2 transition-all duration-300">
-                <div className="relative w-full aspect-square overflow-hidden bg-gray-50">
-                  <Image src="/images/adultos-multydrink.png" alt="MULTYDRINK bebida antioxidante" fill className="object-cover group-hover:scale-105 transition-transform duration-500" sizes="(max-width:640px) 50vw, 17vw" />
-                  <div className="absolute top-2.5 left-2.5">
-                    <span className="bg-[#3ED9C4] text-[#1B3A7A] text-[9px] font-extrabold uppercase tracking-wide px-2.5 py-1 rounded-full shadow">Antioxidante</span>
-                  </div>
-                </div>
-                <div className="p-3 flex flex-col flex-1">
-                  <h3 className="font-display font-bold text-[#1B3A7A] text-sm leading-tight mb-1.5">MULTYDRINK</h3>
-                  <p className="text-[#6B7280] text-[11px] leading-relaxed flex-1">Bebida antioxidante premium. Energía natural y vitalidad. Caja x 21 sobres.</p>
-                  <div className="mt-3 mb-3 flex items-center gap-2">
-                    <span className="text-[#1B3A7A] font-extrabold text-base">$125.000</span>
-                    <span className="text-[10px] text-[#94a3b8] font-medium">caja x 21</span>
-                  </div>
-                  <div className="flex flex-col gap-1.5">
-                    <AddToCartButton name="MULTYDRINK" category="Suplementos · Antioxidante" img="/images/adultos-multydrink.png" />
-                    <a href={`https://wa.me/573203358826?text=${encodeURIComponent("Hola Yesit! Me interesa el MULTYDRINK (caja x 21 sobres). ¿Disponibilidad? 🌿")}`} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-1.5 w-full border border-[#1B3A7A]/20 text-[#1B3A7A] py-2 rounded-xl font-medium text-xs hover:border-[#3ED9C4] hover:text-[#3ED9C4] transition-all duration-200">
-                      <MessageCircle size={12} /> Consultar
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              {/* 6 — Probióticos caja azul */}
-              <div className="group flex flex-col bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-[0_2px_16px_rgba(27,58,122,0.08)] hover:shadow-[0_12px_40px_rgba(27,58,122,0.16)] hover:-translate-y-2 transition-all duration-300">
-                <div className="relative w-full aspect-square overflow-hidden bg-gray-50">
-                  <Image src="/images/adultos-probioticos.png" alt="Probióticos caja azul" fill className="object-cover group-hover:scale-105 transition-transform duration-500" sizes="(max-width:640px) 50vw, 20vw" />
-                  <div className="absolute top-2.5 left-2.5">
-                    <span className="bg-[#14b8a6] text-white text-[9px] font-extrabold uppercase tracking-wide px-2.5 py-1 rounded-full shadow">Flora intestinal</span>
-                  </div>
-                </div>
-                <div className="p-3 flex flex-col flex-1">
-                  <h3 className="font-display font-bold text-[#1B3A7A] text-sm leading-tight mb-1.5">Probióticos</h3>
-                  <p className="text-[#6B7280] text-[11px] leading-relaxed flex-1">Equilibrio intestinal y defensas activas. Caja x 30 sobres. Un sobre al día, para toda la familia.</p>
-                  <div className="mt-3 mb-3 flex items-center gap-2">
-                    <span className="text-[#1B3A7A] font-extrabold text-base">$100.000</span>
-                    <span className="text-[10px] text-[#94a3b8] font-medium">caja x 30</span>
-                  </div>
-                  <div className="flex flex-col gap-1.5">
-                    <AddToCartButton name="Probióticos" category="Suplementos · Digestivo" img="/images/adultos-probioticos.png" />
-                    <a href={`https://wa.me/573203358826?text=${encodeURIComponent("Hola Yesit! Me interesan los Probióticos (caja azul x30 sobres). ¿Está disponible? 🌿")}`} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-1.5 w-full border border-[#1B3A7A]/20 text-[#1B3A7A] py-2 rounded-xl font-medium text-xs hover:border-[#3ED9C4] hover:text-[#3ED9C4] transition-all duration-200">
-                      <MessageCircle size={12} /> Consultar
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-            </div>
-
-            {/* CTA inferior */}
-            <div className="mt-10 text-center">
-              <p className="text-[#5A6478] text-sm mb-4">¿Necesitas orientación sobre cuál es el ideal para ti?</p>
-              <a href={`https://wa.me/573203358826?text=${encodeURIComponent("Hola Yesit! Quiero saber cuáles suplementos son mejores para mi caso. ¿Me ayudas? 🌿")}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-[#25D366] text-white px-8 py-3.5 rounded-full font-bold text-sm hover:bg-[#1fb855] transition-all duration-200 shadow-lg hover:shadow-xl hover:-translate-y-0.5">
-                <MessageCircle size={16} /> Habla con Yesit · Te asesoro gratis
-              </a>
-            </div>
-          </div>
-          {/* ── FIN FORTALECER ── */}
-
         </div>
       </section>
 
@@ -2053,9 +1717,9 @@ export default function Home() {
               <ul className="space-y-2">
                 {[
                   { href: "#energia", label: "Energía Natural" },
-                  { href: "#bienestar", label: "Bienestar Integral" },
+                  { href: "#celion", label: "Bienestar Integral" },
                   { href: "#cuidado", label: "Cuidado Personal" },
-                  { href: "#combos", label: "Combos Wellness" },
+                  { href: "#hogar", label: "Hogar y Oficina" },
                   { href: "#asesora", label: "Nosotros" },
                   { href: "#contacto", label: "Contacto" },
                 ].map((link) => (

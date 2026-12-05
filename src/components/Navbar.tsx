@@ -7,9 +7,9 @@ import { useCart } from "@/context/CartContext";
 
 const navLinks = [
   { href: "#energia", label: "Energía Natural" },
-  { href: "#bienestar", label: "Bienestar Integral" },
+  { href: "#celion", label: "Bienestar Integral" },
   { href: "#cuidado", label: "Cuidado Personal" },
-  { href: "#combos", label: "Combos Wellness" },
+  { href: "#hogar", label: "Hogar y Oficina" },
   { href: "#asesora", label: "Nosotros" },
 ];
 
