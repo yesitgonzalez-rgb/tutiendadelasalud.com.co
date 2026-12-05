@@ -5,6 +5,7 @@ import VideoCarousel from "@/components/VideoCarousel";
 import WhatsAppWidget from "@/components/WhatsAppWidget";
 import BannerSlider from "@/components/BannerSlider";
 import LogoTicker from "@/components/LogoTicker";
+import TextRotator from "@/components/TextRotator";
 import CelionCard from "@/components/CelionCard";
 import AddToCartButton from "@/components/AddToCartButton";
 import {
@@ -687,6 +688,9 @@ export default function Home() {
       {/* ── TICKER DE CERTIFICACIONES ── */}
       <LogoTicker />
 
+      {/* ── FRANJA ROTATIVA DE TEXTO ── */}
+      <TextRotator />
+
       {/* ── BANNER MUNDIAL 2026 — LEGACY (oculto) ── */}
       <section className="relative overflow-hidden bg-[#1B3A7A] hidden" aria-label="Promoción Mundial 2026">
         {/* Ticker superior */}
@@ -844,41 +848,6 @@ export default function Home() {
             </a>
           </div>
 
-          {/* Grid de productos estrella */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {tarjetasFamilia.map((t) => (
-              <div
-                key={t.title}
-                className="group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col"
-              >
-                <div className="relative aspect-[4/5] w-full">
-                  <Image
-                    src={t.img}
-                    alt={t.alt}
-                    fill
-                    className="object-cover"
-                    sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 33vw"
-                  />
-                </div>
-                <div className="p-5 flex flex-col gap-3 flex-1">
-                  <span className="text-[#3ED9C4] text-xs font-bold uppercase tracking-widest">{t.tag}</span>
-                  <h3 className="font-display font-bold text-[#1B3A7A] text-xl leading-snug">{t.title}</h3>
-                  <div className="mt-auto flex flex-col gap-2">
-                    <AddToCartButton name={t.title} category={t.tag} img={t.img} />
-                    <a
-                      href={`https://wa.me/573203358826?text=${encodeURIComponent(t.wa)}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 w-full border-2 border-[#25D366] text-[#25D366] py-2 rounded-2xl font-semibold text-sm hover:bg-[#25D366] hover:text-white transition-colors"
-                    >
-                      <MessageCircle size={15} />
-                      Pedir por WhatsApp
-                    </a>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
