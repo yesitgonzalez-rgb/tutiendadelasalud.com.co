@@ -17,13 +17,7 @@ const slides = [
     mobile: "/images/slider-2-mobile.png",
     alt: "Colágeno — Nutrición y Belleza",
     waMsg: "Hola Yesit! Vi el Colágeno en tu tienda. ¿Me cuentas los beneficios? 💊",
-  },
-  {
-    desktop: "/images/slider-toalla.png",
-    mobile: "/images/slider-toalla-mobile.png",
-    alt: "Green Fiber — Cuidado en cada toque. Cuida tu hogar, cuida el planeta",
-    waMsg: "Hola Yesit! Vi las toallas Green Fiber en tu tienda. ¿Me cuentas más? 🌿",
-  },
+  },
   {
     desktop: "/images/slider-bienestar.png",
     mobile: "/images/slider-bienestar.png",
