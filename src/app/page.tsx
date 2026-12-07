@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import ProductCard from "@/components/ProductCard";
-import VideoCarousel from "@/components/VideoCarousel";
 import WhatsAppWidget from "@/components/WhatsAppWidget";
 import BannerSlider from "@/components/BannerSlider";
 import LogoTicker from "@/components/LogoTicker";
@@ -60,7 +59,7 @@ const categories = [
     icon: <House size={32} className="text-[#3ED9C4]" />,
     title: "Hogar y Oficina",
     desc: "Fibras Green Fiber para limpiar muebles, cocina y espacios sin químicos agresivos.",
-    href: "#hogar",
+    href: "/green-fiber/hogar",
   },
 ];
 
@@ -406,15 +405,6 @@ const celionProducts = [
     ],
     price: "80.000",
   },
-];
-
-const personajeVideos = [
-  { src: "/videos/personaje-lingzhi.mp4", title: "Lingzhi Black Coffee" },
-  { src: "/videos/personaje-cocozhi.mp4", title: "Cocozhi" },
-  { src: "/videos/personaje-zhimocha.mp4", title: "Zhi Mocha" },
-  { src: "/videos/personaje-spirulina.mp4", title: "Spirulina" },
-  { src: "/videos/personaje-reizhigano.mp4", title: "Reishi Gano" },
-  { src: "/videos/personaje-roselle.mp4", title: "Roselle" },
 ];
 
 const productVideos = [
@@ -1237,11 +1227,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      {/* ══════════════════════════════════════════════════ */}
-      {/* CARRUSEL 3D — PERSONAJES                       */}
-      {/* ══════════════════════════════════════════════════ */}
-      <VideoCarousel />
 
       {/* ══════════════════════════════════════════════════ */}
       {/* BENEFICIOS — ESTILO DE VIDA                     */}
