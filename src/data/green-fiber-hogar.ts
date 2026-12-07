@@ -719,4 +719,52 @@ export const productosHogar: Producto[] = [
     ],
     precio: 66500,
   },
+  {
+    id: "auto-s17-gris",
+    codigo: "AUTO S17",
+    nombre: "Fiber para limpieza de coches",
+    categoria: "Auto",
+    medida: "40 × 30 cm",
+    colores: ["Gris"],
+    resumen: "Limpieza eficiente del interior de tu vehículo.",
+    destacados: [
+      "Elimina el polvo y la suciedad del salpicadero",
+      "Espejos y cristales sin dejar rayas",
+      "Sin productos químicos adicionales",
+    ],
+    descripcion: [
+      "Esta fibra está diseñada para una limpieza eficiente del interior. Úsala para eliminar el polvo y la suciedad de los salpicaderos, y húmeda para limpiar el cuero.",
+      "Es capaz de limpiar espejos y cristalería sin dejar rayas y sin utilizar productos químicos adicionales.",
+    ],
+    propiedades: [
+      { etiqueta: "Absorbancia", valor: 6, max: 10 },
+      { etiqueta: "Pulido", valor: 7, max: 10 },
+      { etiqueta: "Limpieza", valor: 8, max: 10 },
+    ],
+    caracteristicas: [
+      "Fibra UpPoly, desarrollada con tecnología japonesa",
+      "No requiere detergentes adicionales",
+      "Vida útil de hasta 2 años con uso doméstico",
+    ],
+    galeria: [
+      {
+        tipo: "foto",
+        src: "/images/green-fiber/hogar/auto-s17/foto-1.webp",
+        alt: "Fiber para limpieza de coches Green Fiber Auto S17 gris junto a su caja",
+      },
+      {
+        tipo: "infografia",
+        src: "/images/green-fiber/hogar/auto-s17/infografia.webp",
+        alt: "Infografía del Fiber Auto S17 gris: parte externa e interna, ventanas, espejos y tapicería",
+      },
+      {
+        tipo: "video",
+        src: "/videos/green-fiber/hogar/auto-s17.mp4",
+        poster: "/images/green-fiber/hogar/auto-s17/video-portada.webp",
+        alt: "Video del Fiber para limpieza de coches Auto S17",
+        proporcion: "16:9",
+      },
+    ],
+    precio: 58500,
+  },
 ];
