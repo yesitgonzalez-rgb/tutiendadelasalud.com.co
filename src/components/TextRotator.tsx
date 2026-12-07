@@ -5,7 +5,8 @@ import { useEffect, useState } from "react";
 /**
  * Franja rotativa de mensajes de texto (Home).
  * - Para agregar o quitar mensajes, edita el arreglo `mensajes`.
- * - `href` es opcional: si no se define, el CTA se muestra como texto sin enlace.
+ * - Cada mensaje lleva un botón (`cta` + `href`) que dice a dónde conduce.
+ * - La rotación se detiene al pasar el cursor o enfocar la franja, para poder hacer clic.
  * - Todos los mensajes se apilan en la misma celda, así la franja toma la altura
  *   del mensaje más largo y no provoca saltos al cambiar.
  */
@@ -14,7 +15,7 @@ type Mensaje = {
   titulo: string;
   texto: string;
   cta: string;
-  href?: string;
+  href: string;
   complemento: string;
   fondo: string;
   color: string;
@@ -25,7 +26,7 @@ const mensajes: Mensaje[] = [
     categoria: "Green Fiber · Hogar",
     titulo: "Cuidar tu hogar también es cuidar de ti.",
     texto: "Descubre pequeños cambios que hacen más agradable cada espacio.",
-    cta: "Conoce Green Fiber",
+    cta: "Ver productos para el hogar",
     href: "/green-fiber/hogar",
     complemento: "Cuidado · Confort · Bienestar",
     fondo: "#087D63",
@@ -35,7 +36,8 @@ const mensajes: Mensaje[] = [
     categoria: "Green Fiber · Oficina",
     titulo: "Los espacios de trabajo también merecen cuidado.",
     texto: "Pequeños detalles que hacen la diferencia.",
-    cta: "Descubre las alternativas",
+    cta: "Ver cristales y pantallas",
+    href: "/green-fiber/hogar#cristales-gafas-y-pantallas",
     complemento: "Orden · Cuidado · Bienestar",
     fondo: "#20B9C8",
     color: "#FFFFFF",
@@ -44,7 +46,8 @@ const mensajes: Mensaje[] = [
     categoria: "Green Fiber · Entornos profesionales",
     titulo: "Cuidar cada espacio es una gran responsabilidad.",
     texto: "Conoce alternativas para el cuidado de diferentes entornos profesionales.",
-    cta: "Conoce Green Fiber",
+    cta: "Ver pisos y superficies",
+    href: "/green-fiber/hogar#pisos-y-superficies",
     complemento: "Cuidado · Atención · Confianza",
     fondo: "#002D67",
     color: "#FFFFFF",
@@ -53,7 +56,8 @@ const mensajes: Mensaje[] = [
     categoria: "Green Fiber · Cuidado personal",
     titulo: "Cuidado en cada toque.",
     texto: "Texturas que acompañan tus momentos de cuidado personal.",
-    cta: "Descubre la colección",
+    cta: "Ver cuidado personal",
+    href: "/green-fiber/care",
     complemento: "Suavidad · Cuidado · Bienestar",
     fondo: "#F07867",
     color: "#FFFFFF",
@@ -62,7 +66,8 @@ const mensajes: Mensaje[] = [
     categoria: "Green Fiber · General",
     titulo: "Hay muchas formas de cuidar lo que amamos.",
     texto: "Descubre una nueva manera de cuidar tus espacios y acompañar tu bienestar.",
-    cta: "Explora Green Fiber",
+    cta: "Explorar el catálogo",
+    href: "/green-fiber/hogar#cocina",
     complemento: "Cuidado · Confort · Bienestar",
     fondo: "#DDF5EA",
     color: "#087D63",
@@ -73,25 +78,27 @@ const INTERVALO_MS = 5000;
 
 export default function TextRotator() {
   const [actual, setActual] = useState(0);
+  const [pausa, setPausa] = useState(false);
   const total = mensajes.length;
 
   useEffect(() => {
-    if (total < 2) return;
+    if (total < 2 || pausa) return;
     // Se reinicia en cada cambio: cada mensaje queda visible ~5 s,
     // también cuando se elige uno con los indicadores.
     const t = setTimeout(() => setActual((i) => (i + 1) % total), INTERVALO_MS);
     return () => clearTimeout(t);
-  }, [actual, total]);
+  }, [actual, total, pausa]);
 
   const m = mensajes[actual];
-
-  const ctaClase =
-    "inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold uppercase tracking-[0.15em] border-b border-current pb-0.5";
 
   return (
     <section
       aria-label="Mensajes destacados"
       aria-roledescription="carrusel"
+      onMouseEnter={() => setPausa(true)}
+      onMouseLeave={() => setPausa(false)}
+      onFocus={() => setPausa(true)}
+      onBlur={() => setPausa(false)}
       className="relative w-full transition-colors duration-700 ease-in-out motion-reduce:transition-none"
       style={{ backgroundColor: m.fondo, color: m.color }}
     >
@@ -124,19 +131,14 @@ export default function TextRotator() {
 
                 {/* CTA y complemento */}
                 <div className="flex flex-col items-center md:items-end gap-2 shrink-0">
-                  {msg.href ? (
-                    <a
-                      href={msg.href}
-                      tabIndex={activo ? 0 : -1}
-                      className={`${ctaClase} hover:opacity-80 transition-opacity`}
-                    >
-                      {msg.cta} <span aria-hidden="true">→</span>
-                    </a>
-                  ) : (
-                    <span className={ctaClase}>
-                      {msg.cta} <span aria-hidden="true">→</span>
-                    </span>
-                  )}
+                  <a
+                    href={msg.href}
+                    tabIndex={activo ? 0 : -1}
+                    className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold shadow-lg transition-transform hover:scale-105"
+                    style={{ backgroundColor: msg.color, color: msg.fondo }}
+                  >
+                    {msg.cta} <span aria-hidden="true">→</span>
+                  </a>
                   <p className="opacity-70 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.3em]">
                     {msg.complemento}
                   </p>
