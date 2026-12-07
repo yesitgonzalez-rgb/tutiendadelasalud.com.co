@@ -208,7 +208,7 @@ export const productosHogar: Producto[] = [
       },
       {
         tipo: "infografia",
-        src: "/images/green-fiber/hogar/s6/infografia.webp",
+        src: "/images/green-fiber/hogar/s6/infografia-modelo.webp",
         alt: "Infografía de la esponja Home S6: parte suave y parte dura para la suciedad difícil",
       },
       {
@@ -338,7 +338,7 @@ export const productosHogar: Producto[] = [
       },
       {
         tipo: "infografia",
-        src: "/images/green-fiber/hogar/s15/coral-infografia.webp",
+        src: "/images/green-fiber/hogar/s15/coral-infografia-modelo.webp",
         alt: "Infografía de la Esponja de fregar Home S15: parte suave y parte dura, edición especial coral",
       },
     ],
@@ -385,7 +385,7 @@ export const productosHogar: Producto[] = [
       },
       {
         tipo: "infografia",
-        src: "/images/green-fiber/hogar/a2/infografia.webp",
+        src: "/images/green-fiber/hogar/a2/infografia-modelo.webp",
         alt: "Infografía de la Manopla universal Home A2: desempolva, no deja pelusas, no raya, uso en seco y en húmedo",
       },
       {
@@ -490,7 +490,7 @@ export const productosHogar: Producto[] = [
       },
       {
         tipo: "infografia",
-        src: "/images/green-fiber/hogar/s12/infografia.webp",
+        src: "/images/green-fiber/hogar/s12/infografia-modelo.webp",
         alt: "Infografía del Twist Fiber Home S12: limpia diversas superficies, gran capacidad de absorción, limpieza eficiente",
       },
       {
