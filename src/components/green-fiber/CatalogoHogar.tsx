@@ -14,6 +14,8 @@ const CATEGORIAS = [
   "Kits",
   "Mopas",
   "Auto",
+  "Mascotas",
+  "Cuidado personal",
 ];
 
 export default function CatalogoHogar({ productos }: { productos: Producto[] }) {

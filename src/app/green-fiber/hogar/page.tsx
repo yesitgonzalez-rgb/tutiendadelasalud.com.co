@@ -29,11 +29,17 @@ export default function GreenFiberHogarPage() {
           <p className="mx-auto mt-3 max-w-2xl text-white/90">
             Descubre nuevas formas de cuidar cada rincón de tu hogar.
           </p>
+          <Link
+            href="/green-fiber/care"
+            className="mt-5 inline-block rounded-full border border-white/50 px-5 py-2 text-sm font-semibold hover:bg-white/10"
+          >
+            Ver Green Fiber Care →
+          </Link>
         </div>
       </header>
 
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <CatalogoHogar productos={productosHogar} />
+        <CatalogoHogar productos={productosHogar.filter((p) => p.categoria !== "Cuidado personal")} />
       </div>
     </div>
   );

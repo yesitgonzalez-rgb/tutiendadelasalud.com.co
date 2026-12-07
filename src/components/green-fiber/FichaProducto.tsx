@@ -1,9 +1,15 @@
+"use client";
+
+import { useState } from "react";
 import { Check } from "lucide-react";
 import AddToCartButton from "@/components/AddToCartButton";
 import GaleriaProducto from "./GaleriaProducto";
+import SelectorColor from "./SelectorColor";
 import { MOSTRAR_PRECIOS, formatoPrecio, type Producto } from "@/data/green-fiber-hogar";
 
 export default function FichaProducto({ p }: { p: Producto }) {
+  const [color, setColor] = useState(p.colores[0]);
+
   return (
     <article className="grid gap-8 p-5 sm:p-8 lg:grid-cols-[minmax(0,480px)_1fr] lg:gap-10">
       <GaleriaProducto medios={p.galeria} />
@@ -82,12 +88,25 @@ export default function FichaProducto({ p }: { p: Producto }) {
           </p>
         )}
 
+        {p.colores.length > 1 && (
+          <div className="mt-5">
+            <p className="mb-2 text-sm font-semibold text-[#1B3A7A]">Elige el color</p>
+            <SelectorColor colores={p.colores} valor={color} onChange={setColor} />
+          </div>
+        )}
+
         <div className="mt-6 max-w-xs">
-          <AddToCartButton
-            name={`${p.nombre} ${p.codigo} (${p.colores[0].toLowerCase()})`}
-            category={`Green Fiber · ${p.categoria}`}
-            img={p.galeria[0].tipo === "video" ? p.galeria[0].poster : p.galeria[0].src}
-          />
+          {p.agotado ? (
+            <p className="rounded-xl bg-gray-100 py-3 text-center text-sm font-bold text-[#B91C1C]">
+              Agotado
+            </p>
+          ) : (
+            <AddToCartButton
+              name={`${p.nombre} ${p.codigo} (${color.toLowerCase()})`}
+              category={`Green Fiber · ${p.categoria}`}
+              img={p.galeria[0].tipo === "video" ? p.galeria[0].poster : p.galeria[0].src}
+            />
+          )}
         </div>
       </div>
     </article>

@@ -35,6 +35,7 @@ export type Producto = {
   caracteristicas: string[];
   galeria: MedioGaleria[];
   precio?: number; // COP
+  agotado?: boolean; // muestra "Agotado" y no permite agregar al carrito
 };
 
 export const productosHogar: Producto[] = [
@@ -172,6 +173,55 @@ export const productosHogar: Producto[] = [
     precio: 75500,
   },
   {
+    id: "home-s6",
+    codigo: "HOME S6",
+    nombre: "Esponja doble cara",
+    categoria: "Cocina",
+    medida: "22 × 17,5 cm",
+    colores: ["Verde", "Azul"],
+    resumen: "¡Experta en la eliminación de la suciedad difícil!",
+    destacados: [
+      "Parte dura para la suciedad difícil",
+      "Parte suave que absorbe suciedad, polvo y humedad",
+      "Grasa, cal y restos de comida",
+    ],
+    descripcion: [
+      "Este producto de doble cara elimina la suciedad difícil con la parte dura y con la parte suave absorbe la suciedad, el polvo y el exceso de humedad.",
+      "Puede lidiar fácilmente con la grasa, la cal y los restos de comida, y deja reluciente cualquier superficie sin dañarla.",
+    ],
+    uso: "Para limpieza en húmedo. La parte dura no se recomienda para superficies delicadas.",
+    propiedades: [
+      { etiqueta: "Absorbancia", valor: 5, max: 10 },
+      { etiqueta: "Pulido", valor: 3, max: 10 },
+      { etiqueta: "Limpieza", valor: 9, max: 10 },
+    ],
+    caracteristicas: [
+      "Fibra UpPoly, desarrollada con tecnología japonesa",
+      "No requiere detergentes adicionales",
+      "Vida útil de hasta 2 años con uso doméstico",
+    ],
+    galeria: [
+      {
+        tipo: "foto",
+        src: "/images/green-fiber/hogar/s6/foto-1.webp",
+        alt: "Esponja doble cara Green Fiber Home S6 junto a su caja, en azul",
+      },
+      {
+        tipo: "infografia",
+        src: "/images/green-fiber/hogar/s6/infografia.webp",
+        alt: "Infografía de la esponja Home S6: parte suave y parte dura para la suciedad difícil",
+      },
+      {
+        tipo: "video",
+        src: "/videos/green-fiber/hogar/s6.mp4",
+        poster: "/images/green-fiber/hogar/s6/video-portada.webp",
+        alt: "Video de la esponja doble cara Home S6",
+        proporcion: "16:9",
+      },
+    ],
+    precio: 68500,
+  },
+  {
     id: "home-s7-verde",
     codigo: "HOME S7",
     nombre: "Involver Fiber",
@@ -254,6 +304,255 @@ export const productosHogar: Producto[] = [
     precio: 39500,
   },
   {
+    id: "home-s15-coral",
+    codigo: "HOME S15",
+    nombre: "Esponja de fregar coral",
+    categoria: "Cocina",
+    colores: ["Coral"],
+    resumen: "Limpieza de la vajilla sin productos químicos domésticos.",
+    destacados: [
+      "La parte suave elimina restos de comida y grasa",
+      "La parte dura elimina suciedad incrustada y alimentos quemados",
+      "No requiere productos químicos domésticos",
+    ],
+    descripcion: [
+      "Si ya llevas tiempo tratando de evitar el uso de productos químicos domésticos para fregar la vajilla, este es el momento de hacerlo. Esta esponja de fregar garantiza una limpieza perfecta y mantiene saludable a toda tu familia.",
+      "La parte suave de la esponja elimina suavemente los restos de comida y de grasa, mientras que la parte dura elimina la suciedad incrustada y los alimentos quemados. Para limpiar la superficie de la esponja, usa agua y jabón natural orgánico Biotrim.",
+    ],
+    uso: "Para limpieza en húmedo. No requiere el uso de productos químicos domésticos. No planchar ni secar con calefactor.",
+    propiedades: [
+      { etiqueta: "Absorbancia", valor: 2, max: 10 },
+      { etiqueta: "Pulido", valor: 2, max: 10 },
+      { etiqueta: "Limpieza", valor: 9, max: 10 },
+    ],
+    caracteristicas: [
+      "Fibra UpPoly, desarrollada con tecnología japonesa",
+      "No requiere detergentes adicionales",
+      "Vida útil de hasta 2 años con uso doméstico",
+    ],
+    galeria: [
+      {
+        tipo: "foto",
+        src: "/images/green-fiber/hogar/s15/coral-foto-1.webp",
+        alt: "Esponja de fregar Green Fiber Home S15 coral junto a su caja",
+      },
+      {
+        tipo: "infografia",
+        src: "/images/green-fiber/hogar/s15/coral-infografia.webp",
+        alt: "Infografía de la Esponja de fregar Home S15: parte suave y parte dura, edición especial coral",
+      },
+    ],
+    precio: 39500,
+  },
+  {
+    id: "home-a2-verde",
+    codigo: "HOME A2",
+    nombre: "Manopla universal",
+    categoria: "Manoplas",
+    medida: "27 × 20 cm",
+    colores: ["Verde"],
+    resumen: "¿Limpiar en unos minutos? ¡Es muy fácil!",
+    destacados: [
+      "Desempolva una gran variedad de superficies",
+      "No deja pelusas ni rayas",
+      "Sirve para limpieza en seco y en húmedo",
+    ],
+    descripcion: [
+      "Esta manopla universal es ideal para desempolvar una gran variedad de superficies en el hogar.",
+      "Colócate la manopla en la mano, pásala por la zona que desees limpiar y disfruta de una limpieza perfecta. No deja pelusas ni rayas en la superficie.",
+    ],
+    uso: "Para limpieza en seco y en húmedo.",
+    propiedades: [
+      { etiqueta: "Absorbancia", valor: 9, max: 10 },
+      { etiqueta: "Pulido", valor: 6, max: 10 },
+      { etiqueta: "Limpieza", valor: 5, max: 10 },
+    ],
+    caracteristicas: [
+      "Fibra UpPoly, desarrollada con tecnología japonesa",
+      "No requiere detergentes adicionales",
+      "Vida útil de hasta 2 años con uso doméstico",
+    ],
+    galeria: [
+      {
+        tipo: "foto",
+        src: "/images/green-fiber/hogar/a2/foto-1.webp",
+        alt: "Manopla universal Green Fiber Home A2 verde junto a su caja",
+      },
+      {
+        tipo: "foto",
+        src: "/images/green-fiber/hogar/a2/foto-2.webp",
+        alt: "Detalle de la manopla universal Green Fiber Home A2 verde",
+      },
+      {
+        tipo: "infografia",
+        src: "/images/green-fiber/hogar/a2/infografia.webp",
+        alt: "Infografía de la Manopla universal Home A2: desempolva, no deja pelusas, no raya, uso en seco y en húmedo",
+      },
+      {
+        tipo: "video",
+        src: "/videos/green-fiber/hogar/a2.mp4",
+        poster: "/images/green-fiber/hogar/a2/video-portada.webp",
+        alt: "Video de la Manopla universal Home A2",
+        proporcion: "16:9",
+      },
+    ],
+    precio: 89500,
+  },
+  {
+    id: "home-p1-verde",
+    codigo: "HOME P1",
+    nombre: "Fiber para limpiar cristales",
+    categoria: "Cristales, gafas y pantallas",
+    medida: "40 × 30 cm",
+    colores: ["Verde"],
+    resumen: "Para cristales, espejos y superficies brillantes.",
+    destacados: [
+      "No deja pelusas, rayas ni humedad",
+      "Elimina las huellas dactilares",
+      "Pule delicadamente accesorios cromados",
+    ],
+    descripcion: [
+      "Esta fibra sirve para el cuidado de cristales, espejos y superficies brillantes. No deja pelusas, rayas ni humedad. Elimina las huellas dactilares y pule delicadamente todas las superficies, incluidos los accesorios de plomería cromados, y todo con una sola pasada.",
+      "Gracias a sus suaves microfilamentos, esta fibra ofrece un excelente cuidado a las pantallas y monitores de los computadores.",
+    ],
+    propiedades: [
+      { etiqueta: "Absorbancia", valor: 6, max: 10 },
+      { etiqueta: "Pulido", valor: 9, max: 10 },
+      { etiqueta: "Limpieza", valor: 5, max: 10 },
+    ],
+    caracteristicas: [
+      "Composición: 80 % poliéster y 20 % poliamida",
+      "Fibra UpPoly, desarrollada con tecnología japonesa",
+      "No requiere detergentes adicionales",
+      "Vida útil de hasta 2 años con uso doméstico",
+    ],
+    galeria: [
+      {
+        tipo: "foto",
+        src: "/images/green-fiber/hogar/p1/foto-1.webp",
+        alt: "Fiber para limpiar cristales Green Fiber Home P1 verde junto a su caja",
+      },
+      {
+        tipo: "infografia",
+        src: "/images/green-fiber/hogar/p1/infografia.webp",
+        alt: "Infografía del Fiber Home P1: no deja pelusas, sin rayas ni humedad, elimina huellas, pule superficies cromadas",
+      },
+      {
+        tipo: "video",
+        src: "/videos/green-fiber/hogar/p1.mp4",
+        poster: "/images/green-fiber/hogar/p1/video-portada.webp",
+        alt: "Video del Fiber para limpiar cristales Home P1",
+        proporcion: "16:9",
+      },
+      {
+        tipo: "video",
+        src: "/videos/green-fiber/hogar/p1-vertical.mp4",
+        poster: "/images/green-fiber/hogar/p1/video-vertical-portada.webp",
+        alt: "Video vertical del Fiber Home P1 limpiando un vidrio",
+        proporcion: "9:16",
+      },
+    ],
+    precio: 56500,
+  },
+  {
+    id: "home-s12-verde",
+    codigo: "HOME S12",
+    nombre: "Twist Fiber",
+    categoria: "Pisos y superficies",
+    medida: "40 × 40 cm",
+    colores: ["Verde"],
+    resumen: "Versátil para la limpieza general.",
+    destacados: [
+      "Elimina rápido la suciedad y el polvo",
+      "Sirve para una gran variedad de superficies",
+      "No deja manchas, rayas ni pelusas",
+    ],
+    descripcion: [
+      "Este versátil producto de limpieza general elimina de forma rápida y eficiente la suciedad y el polvo de una gran variedad de superficies.",
+      "La textura de sus microfilamentos especiales actúa sobre la suciedad, sin dejar manchas, rayas ni pelusas.",
+    ],
+    propiedades: [
+      { etiqueta: "Absorbancia", valor: 6, max: 10 },
+      { etiqueta: "Pulido", valor: 1, max: 10 },
+      { etiqueta: "Limpieza", valor: 8, max: 10 },
+    ],
+    caracteristicas: [
+      "Composición: 80 % poliéster y 20 % poliamida",
+      "Fibra UpPoly, desarrollada con tecnología japonesa",
+      "No requiere detergentes adicionales",
+      "Vida útil de hasta 2 años con uso doméstico",
+    ],
+    galeria: [
+      {
+        tipo: "foto",
+        src: "/images/green-fiber/hogar/s12/foto-1.webp",
+        alt: "Twist Fiber Green Fiber Home S12 verde junto a su caja",
+      },
+      {
+        tipo: "infografia",
+        src: "/images/green-fiber/hogar/s12/infografia.webp",
+        alt: "Infografía del Twist Fiber Home S12: limpia diversas superficies, gran capacidad de absorción, limpieza eficiente",
+      },
+      {
+        tipo: "video",
+        src: "/videos/green-fiber/hogar/s12.mp4",
+        poster: "/images/green-fiber/hogar/s12/video-portada.webp",
+        alt: "Video del Twist Fiber Home S12",
+        proporcion: "16:9",
+      },
+    ],
+    precio: 75500,
+  },
+  {
+    id: "home-s14-verde",
+    codigo: "HOME S14",
+    nombre: "Twist Esponja",
+    categoria: "Pisos y superficies",
+    medida: "30 × 16 cm",
+    colores: ["Verde"],
+    resumen: "Limpieza cuidadosa en todo el hogar, incluso tapizados.",
+    destacados: [
+      "Limpia cualquier superficie, incluso muebles tapizados",
+      "No deja manchas, pelusas ni arañazos",
+      "Se usa en húmedo y en seco",
+    ],
+    descripcion: [
+      "Esta esponja te ayudará a limpiar con cuidado cualquier superficie de la casa, incluso los muebles tapizados, sin mucho esfuerzo y en el menor tiempo posible.",
+      "Gracias a la textura especial de la microfibra no deja manchas, pelusas ni arañazos, lo que garantiza unos resultados excelentes.",
+    ],
+    uso: "Usar en húmedo y en seco.",
+    propiedades: [
+      { etiqueta: "Absorbancia", valor: 6, max: 10 },
+      { etiqueta: "Pulido", valor: 1, max: 10 },
+      { etiqueta: "Limpieza", valor: 8, max: 10 },
+    ],
+    caracteristicas: [
+      "Fibra UpPoly, desarrollada con tecnología japonesa",
+      "No requiere detergentes adicionales",
+      "Vida útil de hasta 2 años con uso doméstico",
+    ],
+    galeria: [
+      {
+        tipo: "foto",
+        src: "/images/green-fiber/hogar/s14/foto-1.webp",
+        alt: "Twist Esponja Green Fiber Home S14 verde junto a su caja",
+      },
+      {
+        tipo: "infografia",
+        src: "/images/green-fiber/hogar/s14/infografia.webp",
+        alt: "Infografía de la Twist Esponja Home S14: muebles tapizados, sin manchas ni arañazos, en húmedo y en seco",
+      },
+      {
+        tipo: "video",
+        src: "/videos/green-fiber/hogar/s14.mp4",
+        poster: "/images/green-fiber/hogar/s14/video-portada.webp",
+        alt: "Video de la Twist Esponja Home S14",
+        proporcion: "16:9",
+      },
+    ],
+    precio: 75500,
+  },
+  {
     id: "auto-set-glass-headlights",
     codigo: "AUTO SET",
     nombre: "Kit para cristales y faros del coche",
@@ -289,5 +588,135 @@ export const productosHogar: Producto[] = [
       },
     ],
     precio: 142500,
+  },
+  {
+    id: "pet-fluffy-toalla",
+    agotado: true,
+    codigo: "Fluffy Pet",
+    nombre: "Toalla para mascotas",
+    categoria: "Mascotas",
+    medida: "68 × 25 cm",
+    colores: ["Café con borde coral"],
+    resumen: "Toalla de microfibra para perros y gatos.",
+    destacados: [
+      "Alta absorción de humedad y suciedad",
+      "Bolsillos para las manos que facilitan el secado",
+      "Suave y segura para su piel",
+    ],
+    descripcion: [
+      "Toalla de microfibra para mascotas que absorbe intensamente la humedad y la suciedad, atrapa la pelusa y retiene los olores.",
+      "Sus prácticos bolsillos para las manos permiten envolver y secar a la mascota después del baño y retirar fácilmente los restos de comida del hocico.",
+      "También puedes usarla como manta para su descanso, como alfombrilla de viaje para proteger el interior del coche o para proteger superficies de la pelusa.",
+    ],
+    caracteristicas: [
+      "Microfibra",
+      "Bolsillos para las manos",
+      "Fácil de secar gracias al bucle de la superficie",
+    ],
+    galeria: [
+      {
+        tipo: "foto",
+        src: "/images/green-fiber/hogar/mascotas/foto-1.webp",
+        alt: "Toalla Fluffy Pet para mascotas con bolsillos y borde coral",
+      },
+      {
+        tipo: "infografia",
+        src: "/images/green-fiber/hogar/mascotas/infografia.webp",
+        alt: "Infografía de la toalla Green Fiber Pet para perros y gatos",
+      },
+      {
+        tipo: "video",
+        src: "/videos/green-fiber/hogar/mascotas-1.mp4",
+        poster: "/images/green-fiber/hogar/mascotas/video-1-portada.webp",
+        alt: "Video 1 de la toalla Fluffy Pet para mascotas",
+        proporcion: "9:16",
+      },
+      {
+        tipo: "video",
+        src: "/videos/green-fiber/hogar/mascotas-2.mp4",
+        poster: "/images/green-fiber/hogar/mascotas/video-2-portada.webp",
+        alt: "Video 2 de la toalla Fluffy Pet para mascotas",
+        proporcion: "9:16",
+      },
+    ],
+  },
+  {
+    id: "care-1",
+    codigo: "CARE 1",
+    nombre: "Fiber para uso cosmético",
+    categoria: "Cuidado personal",
+    medida: "20 × 20 cm",
+    colores: ["Verde", "Beige", "Rosado", "Azul"],
+    resumen: "Para dar a tu piel limpieza, frescura y luminosidad.",
+    destacados: [
+      "Elimina con delicadeza el maquillaje",
+      "No requiere limpiadores adicionales",
+      "Para todo tipo de piel",
+    ],
+    descripcion: [
+      "Esta fibra universal para uso cosmético no solo elimina de forma eficaz y delicada el maquillaje y sus restos, sino que también hace que la limpieza sea más rápida y agradable.",
+      "La suave textura del material no daña la delicada piel del rostro ni de los ojos, no irrita ni provoca rojeces. Sirve para todo tipo de pieles.",
+    ],
+    caracteristicas: [
+      "Fibra UpPoly",
+      "No requiere productos de cosmética adicionales",
+      "Reutilizable",
+    ],
+    galeria: [
+      {
+        tipo: "foto",
+        src: "/images/green-fiber/hogar/care1/foto-1.webp",
+        alt: "Fiber para uso cosmético Green Fiber Care 1 azul junto a su empaque",
+      },
+      {
+        tipo: "infografia",
+        src: "/images/green-fiber/hogar/care1/infografia.webp",
+        alt: "Infografía del Fiber cosmético Care 1 azul",
+      },
+      {
+        tipo: "video",
+        src: "/videos/green-fiber/hogar/care1.mp4",
+        poster: "/images/green-fiber/hogar/care1/video-portada.webp",
+        alt: "Video del Fiber cosmético Care 1",
+        proporcion: "16:9",
+      },
+    ],
+    precio: 35500,
+  },
+  {
+    id: "care-15-coral",
+    codigo: "CARE 15",
+    nombre: "Guante de esponja de doble cara",
+    categoria: "Cuidado personal",
+    medida: "10 × 6 cm",
+    colores: ["Coral"],
+    resumen: "¡Dos caras, doble acción!",
+    destacados: [
+      "Cara suave: limpia y abrillanta la piel",
+      "Cara exfoliante con suave efecto de masaje",
+      "Para rostro, escote y cuerpo",
+    ],
+    descripcion: [
+      "Un práctico producto 2 en 1 para los procedimientos diarios con el agua. Adecuado para el cuidado del rostro y el escote, así como para el cuerpo.",
+      "Tiene dos caras con diferentes texturas. La cara suave limpia y abrillanta la piel con mucha suavidad y elimina incluso el maquillaje más resistente. La cara exfoliante es excelente para exfoliar las células muertas de la piel, proporcionando un suave efecto de masaje.",
+    ],
+    caracteristicas: [
+      "Fibra UpPoly, desarrollada con tecnología japonesa",
+      "No requiere detergentes adicionales",
+      "Vida útil de hasta 2 años con uso doméstico",
+    ],
+    galeria: [
+      {
+        tipo: "foto",
+        src: "/images/green-fiber/hogar/care15/foto-1.webp",
+        alt: "Guante de esponja de doble cara Green Fiber Care 15 coral junto a su empaque",
+      },
+      {
+        tipo: "infografia",
+        src: "/images/green-fiber/hogar/care15/infografia.webp",
+        alt: "Infografía del guante de esponja Care 15 coral: cara suave y cara texturizada",
+      },
+    ],
+    precio: 66500,
   },
 ];
