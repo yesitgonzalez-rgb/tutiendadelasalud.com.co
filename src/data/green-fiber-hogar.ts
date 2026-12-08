@@ -77,8 +77,8 @@ export const productosHogar: Producto[] = [
       },
       {
         tipo: "infografia",
-        src: "/images/green-fiber/hogar/a3/infografia.webp",
-        alt: "Infografía del Fiber de cocina Home A3: alta absorción, da brillo a tu vajilla, limpieza en seco",
+        src: "/images/green-fiber/hogar/a3/portada.webp",
+        alt: "Fiber de cocina Home A3 verde, 60 × 40 cm",
       },
     ],
     precio: 99500,
@@ -385,6 +385,11 @@ export const productosHogar: Producto[] = [
       },
       {
         tipo: "infografia",
+        src: "/images/green-fiber/hogar/a2/portada.webp",
+        alt: "Manopla universal Home A2 Unimitt junto a su caja",
+      },
+      {
+        tipo: "infografia",
         src: "/images/green-fiber/hogar/a2/infografia-modelo.webp",
         alt: "Infografía de la Manopla universal Home A2: desempolva, no deja pelusas, no raya, uso en seco y en húmedo",
       },
@@ -487,6 +492,11 @@ export const productosHogar: Producto[] = [
         tipo: "foto",
         src: "/images/green-fiber/hogar/s12/foto-1.webp",
         alt: "Twist Fiber Green Fiber Home S12 verde junto a su caja",
+      },
+      {
+        tipo: "infografia",
+        src: "/images/green-fiber/hogar/s12/portada-40x40.webp",
+        alt: "Twist Fiber Home S12 junto a su caja",
       },
       {
         tipo: "infografia",
