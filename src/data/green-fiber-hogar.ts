@@ -579,6 +579,11 @@ export const productosHogar: Producto[] = [
       },
       {
         tipo: "infografia",
+        src: "/images/green-fiber/hogar/s14/portada-v2.webp",
+        alt: "Twist Esponja Green Fiber Home S14 verde, 30 × 16 cm",
+      },
+      {
+        tipo: "infografia",
         src: "/images/green-fiber/hogar/s14/infografia.webp",
         alt: "Infografía de la Twist Esponja Home S14: muebles tapizados, sin manchas ni arañazos, en húmedo y en seco",
       },
