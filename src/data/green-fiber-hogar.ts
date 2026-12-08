@@ -464,6 +464,11 @@ export const productosHogar: Producto[] = [
       },
       {
         tipo: "infografia",
+        src: "/images/green-fiber/hogar/p1/portada.webp",
+        alt: "Fiber Green Fiber Home P1 Glass Shine verde, 40 × 30 cm",
+      },
+      {
+        tipo: "infografia",
         src: "/images/green-fiber/hogar/p1/infografia.webp",
         alt: "Infografía del Fiber Home P1: no deja pelusas, sin rayas ni humedad, elimina huellas, pule superficies cromadas",
       },
