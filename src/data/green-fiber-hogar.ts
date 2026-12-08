@@ -118,6 +118,11 @@ export const productosHogar: Producto[] = [
       },
       {
         tipo: "infografia",
+        src: "/images/green-fiber/hogar/s3/portada-v2.webp",
+        alt: "Fiber de tela acanalada Home S3 verde, 30 × 30 cm",
+      },
+      {
+        tipo: "infografia",
         src: "/images/green-fiber/hogar/s3/infografia.webp",
         alt: "Infografía del Fiber de tela acanalada Home S3: limpieza profunda y delicada, sin rayas",
       },
@@ -166,6 +171,11 @@ export const productosHogar: Producto[] = [
       },
       {
         tipo: "infografia",
+        src: "/images/green-fiber/hogar/s5/portada-40x40.webp",
+        alt: "Fiber Home S5 verde",
+      },
+      {
+        tipo: "infografia",
         src: "/images/green-fiber/hogar/s5/infografia.webp",
         alt: "Infografía del Fiber Home S5: alta capacidad de absorción, seca líquidos derramados, no deja manchas ni pelusas",
       },
@@ -205,6 +215,11 @@ export const productosHogar: Producto[] = [
         tipo: "foto",
         src: "/images/green-fiber/hogar/s6/foto-1.webp",
         alt: "Esponja doble cara Green Fiber Home S6 junto a su caja, en azul",
+      },
+      {
+        tipo: "infografia",
+        src: "/images/green-fiber/hogar/s6/portada.webp",
+        alt: "Esponja de doble cara Home S6",
       },
       {
         tipo: "infografia",
@@ -256,6 +271,11 @@ export const productosHogar: Producto[] = [
       },
       {
         tipo: "infografia",
+        src: "/images/green-fiber/hogar/s7/portada.webp",
+        alt: "Involver Fiber Home S7 verde, 30 × 23 cm",
+      },
+      {
+        tipo: "infografia",
         src: "/images/green-fiber/hogar/s7/infografia.webp",
         alt: "Infografía del Involver Fiber Home S7: alta absorción, limpieza profunda, multiusos en la cocina",
       },
@@ -294,6 +314,11 @@ export const productosHogar: Producto[] = [
         tipo: "foto",
         src: "/images/green-fiber/hogar/s15/foto-1.webp",
         alt: "Esponja de fregar Green Fiber Home S15 verde junto a su caja",
+      },
+      {
+        tipo: "infografia",
+        src: "/images/green-fiber/hogar/s15/portada.webp",
+        alt: "Esponja de fregar Home S15 verde",
       },
       {
         tipo: "infografia",

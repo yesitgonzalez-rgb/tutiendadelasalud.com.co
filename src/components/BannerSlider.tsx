@@ -7,6 +7,12 @@ const WA = "https://wa.me/573203358826";
 
 const slides = [
   {
+    desktop: "/images/slider-navidad.webp",
+    mobile: "/images/slider-navidad.webp",
+    alt: "Una Navidad para vivir con Salud y Bienestar — Tu Tienda de la Salud",
+    waMsg: "Hola Yesit! Vi tu banner de Navidad 🎄 Quiero conocer tus productos de salud y bienestar.",
+  },
+  {
     desktop: "/images/slider-planeta.png",
     mobile: "/images/slider-planeta-mobile.png",
     alt: "Cuidemos juntos nuestro planeta — Por una vida saludable y un planeta en armonía",
