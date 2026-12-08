@@ -496,7 +496,7 @@ export const productosHogar: Producto[] = [
     categoria: "Pisos y superficies",
     medida: "40 × 40 cm",
     colores: ["Verde"],
-    resumen: "Versátil para la limpieza general.",
+    resumen: "Para muebles, estanterías y otras superficies.",
     destacados: [
       "Elimina rápido la suciedad y el polvo",
       "Sirve para una gran variedad de superficies",
@@ -525,8 +525,8 @@ export const productosHogar: Producto[] = [
       },
       {
         tipo: "infografia",
-        src: "/images/green-fiber/hogar/s12/portada-40x40.webp",
-        alt: "Twist Fiber Home S12 junto a su caja",
+        src: "/images/green-fiber/hogar/s12/portada-muebles.webp",
+        alt: "Twist Fiber Home S12 para muebles, estanterías y superficies del hogar, 40 × 40 cm",
       },
       {
         tipo: "infografia",
