@@ -14,8 +14,8 @@ const tarjetas = [
     texto: "Descubre una forma práctica de cuidar cristales y superficies delicadas.",
     cta: "Descubre cómo hacerlo",
     href: "/green-fiber/hogar#cristales-gafas-y-pantallas",
-    imagen: "/images/green-fiber/hogar/p1/tarjeta-hogar.webp",
-    alt: "Tarjeta Green Fiber Hogar HOME P1 Glass Shine, fiber para cristales",
+    imagen: "/images/green-fiber/hogar/p1/tarjeta-modelo.webp",
+    alt: "Green Fiber HOME P1, fiber para cristales, espejos y ventanas: brillo perfecto en una sola pasada",
   },
   {
     etiqueta: "Cocina y hogar",
