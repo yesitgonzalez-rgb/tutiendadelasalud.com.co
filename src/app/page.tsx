@@ -987,7 +987,7 @@ export default function Home() {
             Bebidas naturales concentradas para limpiar, nutrir y fortalecer tu sistema desde adentro.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {bebidasLiquidas.filter((p) => p.name === "Multydrink").map((p) => (
+            {[...bebidasLiquidas.filter((p) => p.name === "Multydrink"), ...productosEstrella.filter((p) => p.name === "StemRenu")].map((p) => (
               <ProductCard key={p.name} {...p} />
             ))}
           </div>
