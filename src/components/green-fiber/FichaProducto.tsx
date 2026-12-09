@@ -30,10 +30,12 @@ export default function FichaProducto({ p }: { p: Producto }) {
               <dd className="font-semibold text-[#1B3A7A]">{p.medida}</dd>
             </div>
           )}
-          <div>
-            <dt className="text-[#6B7280]">Color</dt>
-            <dd className="font-semibold text-[#1B3A7A]">{p.colores.join(", ")}</dd>
-          </div>
+          {p.colores.length > 0 && (
+            <div>
+              <dt className="text-[#6B7280]">Color</dt>
+              <dd className="font-semibold text-[#1B3A7A]">{p.colores.join(", ")}</dd>
+            </div>
+          )}
           {MOSTRAR_PRECIOS && p.precio != null && (
             <div>
               <dt className="text-[#6B7280]">Precio</dt>
@@ -102,7 +104,7 @@ export default function FichaProducto({ p }: { p: Producto }) {
             </p>
           ) : (
             <AddToCartButton
-              name={`${p.nombre} ${p.codigo} (${color.toLowerCase()})`}
+              name={color ? `${p.nombre} ${p.codigo} (${color.toLowerCase()})` : `${p.nombre} ${p.codigo}`}
               category={`Green Fiber · ${p.categoria}`}
               img={p.galeria[0].tipo === "video" ? p.galeria[0].poster : p.galeria[0].src}
             />
