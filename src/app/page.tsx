@@ -5,6 +5,7 @@ import WhatsAppWidget from "@/components/WhatsAppWidget";
 import BannerSlider from "@/components/BannerSlider";
 import LogoTicker from "@/components/LogoTicker";
 import TextRotator from "@/components/TextRotator";
+import DescubreGreenFiber from "@/components/green-fiber/DescubreGreenFiber";
 import CelionCard from "@/components/CelionCard";
 import AddToCartButton from "@/components/AddToCartButton";
 import {
@@ -38,15 +39,9 @@ function applyMarkup(priceStr: string): string {
 
 const categories = [
   {
-    icon: <Coffee size={32} className="text-[#3ED9C4]" />,
-    title: "Energía Natural",
-    desc: "Vitalidad para tu día a día. Cafés funcionales y bebidas que te activan sin artificiales.",
-    href: "#energia",
-  },
-  {
     icon: <Leaf size={32} className="text-[#3ED9C4]" />,
     title: "Bienestar Integral",
-    desc: "Nutrición avanzada para revitalizar tu organismo desde el interior. Salud que se siente.",
+    desc: "Nutrición avanzada y energía natural para revitalizar tu organismo desde el interior. Salud que se siente.",
     href: "#celion",
   },
   {
@@ -57,9 +52,9 @@ const categories = [
   },
   {
     icon: <House size={32} className="text-[#3ED9C4]" />,
-    title: "Hogar y Oficina",
+    title: "Green Fiber",
     desc: "Fibras Green Fiber para limpiar muebles, cocina y espacios sin químicos agresivos.",
-    href: "/green-fiber/hogar",
+    href: "/green-fiber",
   },
 ];
 
@@ -681,6 +676,9 @@ export default function Home() {
       {/* ── FRANJA ROTATIVA DE TEXTO ── */}
       <TextRotator />
 
+      {/* ── DESCUBRIMIENTO GREEN FIBER ── */}
+      <DescubreGreenFiber />
+
       {/* ── BANNER MUNDIAL 2026 — LEGACY (oculto) ── */}
       <section className="relative overflow-hidden bg-[#1B3A7A] hidden" aria-label="Promoción Mundial 2026">
         {/* Ticker superior */}
@@ -784,7 +782,7 @@ export default function Home() {
               Cada categoría conecta con un resultado real. Elige el beneficio que tu cuerpo necesita hoy.
             </p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {categories.map((cat) => (
               <a
                 key={cat.title}
@@ -940,25 +938,7 @@ export default function Home() {
       </section>
 
       {/* ══════════════════════════════════════════════════ */}
-      {/* INTRO LABORATORIOS                              */}
-      {/* ══════════════════════════════════════════════════ */}
-      <section id="productos" className="py-16 bg-[#1B3A7A]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <span className="text-[#3ED9C4] font-semibold text-sm uppercase tracking-widest">
-            Respaldo científico
-          </span>
-          <h2 className="font-display font-bold text-white text-4xl md:text-5xl mt-3 mb-4">
-            Laboratorios Altamente Confiables
-          </h2>
-          <p className="text-white/70 max-w-2xl mx-auto text-lg leading-relaxed">
-            Cada producto viene de laboratorios con certificación internacional.
-            No es un suplemento cualquiera. Es ciencia aplicada al bienestar.
-          </p>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════════════ */}
-      {/* BENEFICIO 1: ENERGÍA Y VITALIDAD               */}
+      {/* BIENESTAR INTEGRAL: ENERGÍA Y VITALIDAD       */}
       {/* ══════════════════════════════════════════════════ */}
       <div id="energia" className="bg-gradient-to-r from-[#08245c] to-[#123a8f] py-8 scroll-mt-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
@@ -967,7 +947,7 @@ export default function Home() {
               <Coffee size={28} className="text-[#3ED9C4]" />
             </div>
             <div>
-              <p className="text-[#3ED9C4] text-xs font-bold uppercase tracking-widest">Beneficio</p>
+              <p className="text-[#3ED9C4] text-xs font-bold uppercase tracking-widest">Bienestar Integral · Beneficio</p>
               <h2 className="font-display font-bold text-white text-2xl md:text-3xl">Energía y Vitalidad</h2>
             </div>
           </div>
@@ -997,6 +977,24 @@ export default function Home() {
               <ProductCard key={p.name} {...p} />
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════════════ */}
+      {/* INTRO LABORATORIOS                              */}
+      {/* ══════════════════════════════════════════════════ */}
+      <section id="productos" className="py-16 bg-[#1B3A7A]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <span className="text-[#3ED9C4] font-semibold text-sm uppercase tracking-widest">
+            Respaldo científico
+          </span>
+          <h2 className="font-display font-bold text-white text-4xl md:text-5xl mt-3 mb-4">
+            Laboratorios Altamente Confiables
+          </h2>
+          <p className="text-white/70 max-w-2xl mx-auto text-lg leading-relaxed">
+            Cada producto viene de laboratorios con certificación internacional.
+            No es un suplemento cualquiera. Es ciencia aplicada al bienestar.
+          </p>
         </div>
       </section>
 
@@ -1670,10 +1668,9 @@ export default function Home() {
               </h4>
               <ul className="space-y-2">
                 {[
-                  { href: "#energia", label: "Energía Natural" },
                   { href: "#celion", label: "Bienestar Integral" },
                   { href: "#cuidado", label: "Cuidado Personal" },
-                  { href: "#hogar", label: "Hogar y Oficina" },
+                  { href: "/green-fiber", label: "Green Fiber" },
                   { href: "#asesora", label: "Nosotros" },
                   { href: "#contacto", label: "Contacto" },
                 ].map((link) => (

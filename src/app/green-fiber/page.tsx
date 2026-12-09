@@ -1,0 +1,122 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, MessageCircle } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "Green Fiber | Tu Tienda de la Salud",
+  description: "Conoce las familias Green Fiber: Home, Care, Auto y Mop.",
+};
+
+// Punto de entrada a las líneas Green Fiber. Los productos viven en la página de cada familia.
+const familias = [
+  {
+    nombre: "Home",
+    texto: "Cuidado de cocina, pisos, cristales y superficies de tu hogar.",
+    cta: "Ver Green Fiber Home",
+    href: "/green-fiber/hogar",
+    imagen: "/images/green-fiber/hogar/s12/foto-1.webp",
+    alt: "Twist Fiber Green Fiber Home S12 junto a su caja",
+  },
+  {
+    nombre: "Care",
+    texto: "Cuidado de la piel del rostro y el cuerpo.",
+    cta: "Ver Green Fiber Care",
+    href: "/green-fiber/care",
+    imagen: "/images/green-fiber/hogar/care1/foto-1.webp",
+    alt: "Fiber cosmético Green Fiber CARE 1 junto a su empaque",
+  },
+  {
+    nombre: "Auto",
+    texto: "Cuidado interior y exterior de tu vehículo.",
+    cta: "Ver Green Fiber Auto",
+    href: "/green-fiber/auto",
+    imagen: "/images/green-fiber/hogar/auto-set/foto-1.webp",
+    alt: "Kit Green Fiber Auto Set con su caja",
+  },
+];
+
+const waMop = `https://wa.me/573203358826?text=${encodeURIComponent(
+  "Hola Yesit! Quiero información sobre las mopas Green Fiber 🌿"
+)}`;
+
+const claseTarjeta =
+  "group flex h-full flex-col overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-black/5 transition duration-300 hover:-translate-y-1 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#087D63]";
+
+function Titulo({ nombre }: { nombre: string }) {
+  return (
+    <h2 className="font-display text-2xl font-bold tracking-wide text-[#1B3A7A] sm:text-3xl">
+      <span className="block text-xs font-semibold uppercase tracking-[0.25em] text-[#087D63]">
+        Green Fiber
+      </span>
+      {nombre.toUpperCase()}
+    </h2>
+  );
+}
+
+export default function GreenFiberPage() {
+  return (
+    <div className="min-h-screen bg-[#F3F8F6] pt-20">
+      <header className="bg-[#087D63] text-white">
+        <div className="mx-auto max-w-7xl px-4 py-14 text-center sm:px-6 lg:px-8 lg:py-20">
+          <Link href="/" className="mb-4 inline-block text-sm font-semibold text-white/80 hover:text-white">
+            ← Volver al inicio
+          </Link>
+          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-white/75">Green Fiber</p>
+          <h1 className="mt-2 text-balance font-display text-3xl font-bold sm:text-4xl lg:text-5xl">
+            Una fibra para cada forma de cuidar.
+          </h1>
+          <p className="mx-auto mt-3 max-w-2xl text-white/90">Elige la familia que quieres conocer.</p>
+        </div>
+      </header>
+
+      <ul className="mx-auto grid max-w-5xl grid-cols-1 gap-6 px-4 py-14 sm:px-6 md:grid-cols-2 lg:gap-8">
+        {familias.map((f, i) => (
+          <li key={f.href}>
+            <Link href={f.href} className={claseTarjeta}>
+              <div className="relative aspect-[4/3] overflow-hidden bg-white">
+                <Image
+                  src={f.imagen}
+                  alt={f.alt}
+                  fill
+                  loading={i < 2 ? "eager" : "lazy"}
+                  sizes="(min-width: 1024px) 480px, (min-width: 768px) 50vw, 100vw"
+                  className="object-contain transition duration-500 group-hover:scale-[1.03]"
+                />
+              </div>
+              <div className="flex flex-1 flex-col border-t border-black/5 p-6 lg:p-8">
+                <Titulo nombre={f.nombre} />
+                <p className="mt-3 text-sm leading-relaxed text-[#5A6478]">{f.texto}</p>
+                <span className="mt-auto flex items-center gap-2 pt-6 text-sm font-bold text-[#087D63]">
+                  {f.cta}
+                  <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+                </span>
+              </div>
+            </Link>
+          </li>
+        ))}
+
+        <li>
+          <a href={waMop} target="_blank" rel="noopener noreferrer" className={claseTarjeta}>
+            <div className="flex aspect-[4/3] flex-col items-center justify-center gap-4 bg-gradient-to-br from-[#087D63] to-[#05503F] text-white">
+              <span className="font-display text-6xl font-extrabold tracking-widest">MOP</span>
+              <span className="rounded-full bg-white px-4 py-1.5 text-xs font-extrabold uppercase tracking-widest text-[#087D63]">
+                Muy pronto
+              </span>
+            </div>
+            <div className="flex flex-1 flex-col border-t border-black/5 p-6 lg:p-8">
+              <Titulo nombre="Mop" />
+              <p className="mt-3 text-sm leading-relaxed text-[#5A6478]">
+                Sistemas para la limpieza del hogar.
+              </p>
+              <span className="mt-auto flex items-center gap-2 pt-6 text-sm font-bold text-[#087D63]">
+                <MessageCircle size={16} />
+                Consultar por WhatsApp
+              </span>
+            </div>
+          </a>
+        </li>
+      </ul>
+    </div>
+  );
+}

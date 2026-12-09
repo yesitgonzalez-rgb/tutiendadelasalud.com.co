@@ -6,10 +6,9 @@ import { Menu, X, MessageCircle, ShoppingCart } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 
 const navLinks = [
-  { href: "/#energia", label: "Energía Natural" },
   { href: "/#celion", label: "Bienestar Integral" },
   { href: "/#cuidado", label: "Cuidado Personal" },
-  { href: "/#hogar", label: "Hogar y Oficina" },
+  { href: "/green-fiber", label: "Green Fiber" },
   { href: "/#asesora", label: "Nosotros" },
 ];
 

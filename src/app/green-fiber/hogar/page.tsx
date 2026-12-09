@@ -39,7 +39,7 @@ export default function GreenFiberHogarPage() {
       </header>
 
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <CatalogoHogar productos={productosHogar.filter((p) => p.categoria !== "Cuidado personal")} />
+        <CatalogoHogar productos={productosHogar.filter((p) => p.categoria !== "Cuidado personal" && p.categoria !== "Auto")} />
       </div>
     </div>
   );
