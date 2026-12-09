@@ -186,6 +186,13 @@ export const productosHogar: Producto[] = [
         src: "/images/green-fiber/hogar/s5/infografia.webp",
         alt: "Infografía del Fiber Home S5: alta capacidad de absorción, seca líquidos derramados, no deja manchas ni pelusas",
       },
+      {
+        tipo: "video",
+        src: "/videos/green-fiber/hogar/s5.mp4",
+        poster: "/images/green-fiber/hogar/s5/video-portada.webp",
+        alt: "Video del Fiber Home S5",
+        proporcion: "16:9",
+      },
     ],
     precio: 75500,
   },
