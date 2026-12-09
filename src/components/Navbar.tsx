@@ -43,6 +43,7 @@ const navLinks: { href: string; label: string; items?: ItemMenu[] }[] = [
     href: "/green-fiber",
     label: "Green Fiber",
     items: [
+      { label: "Inicio Green Fiber", href: "/green-fiber" },
       {
         label: "HOME",
         hijos: [
