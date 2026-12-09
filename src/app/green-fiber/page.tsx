@@ -113,7 +113,7 @@ export default function GreenFiberPage() {
                 Otra manera de cuidar tus superficies.
               </p>
               <span className="mt-auto flex items-center gap-2 pt-6 text-sm font-bold text-[#087D63]">
-                Ver HOME S15
+                Ver FIBRAS ECOLÓGICAS
                 <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
               </span>
             </div>
