@@ -4,11 +4,59 @@ import Image from "next/image";
 import Link from "next/link";
 import { Menu, X, MessageCircle, ShoppingCart } from "lucide-react";
 import { useCart } from "@/context/CartContext";
+import NavDropdown, { type ItemMenu } from "@/components/NavDropdown";
 
-const navLinks = [
-  { href: "/#celion", label: "Bienestar Integral" },
-  { href: "/#cuidado", label: "Cuidado Personal" },
-  { href: "/green-fiber", label: "Green Fiber" },
+// Destinos reales del sitio. Los menús desplegables llevan `items`; el resto son enlaces simples.
+const HOGAR = "/green-fiber/hogar";
+const navLinks: { href: string; label: string; items?: ItemMenu[] }[] = [
+  {
+    href: "/#celion",
+    label: "Bienestar Integral",
+    // En el mismo orden en que aparecen en la página.
+    items: [
+      { label: "Cellergy BOOST", href: "/#cellergy-boost" },
+      { label: "NEUROcell", href: "/#neurocell" },
+      { label: "Celion POWER", href: "/#celion-power" },
+      { label: "MUNO T", href: "/#muno-t" },
+      { label: "Multydrink", href: "/#multydrink" },
+      { label: "StemRenu", href: "/#stemrenu" },
+      { label: "Calcio para Adultos", href: "/#calcio-para-adultos" },
+      { label: "Probióticos 10+", href: "/#probioticos-10" },
+      { label: "Cellagen GLOW", href: "/#cellagen-glow" },
+      { label: "Biomega", href: "/#biomega" },
+      { label: "E-Omega 3", href: "/#e-omega-3" },
+      { label: "USANA Probiotic", href: "/#usana-probiotic" },
+    ],
+  },
+  {
+    href: "/#cuidado",
+    label: "Cuidado Personal",
+    items: [
+      { label: "Bloqueadores solares", href: "/#bloqueadores-solares" },
+      { label: "Jabones naturales", href: "/#jabones-naturales" },
+      { label: "Salud oral", href: "/#salud-oral" },
+      { label: "Higiene bucal", href: "/#higiene-bucal" },
+      { label: "Shampoos", href: "/#cuidado" },
+    ],
+  },
+  {
+    href: "/green-fiber",
+    label: "Green Fiber",
+    items: [
+      {
+        label: "HOME",
+        hijos: [
+          { label: "Cristales, gafas y pantallas", href: `${HOGAR}#cristales-gafas-y-pantallas` },
+          { label: "Cocina y hogar", href: `${HOGAR}#cocina` },
+          { label: "Pisos y superficies", href: `${HOGAR}#pisos-y-superficies` },
+          { label: "Kits de limpieza", href: `${HOGAR}#kits` },
+        ],
+      },
+      { label: "CARE", href: "/green-fiber/care" },
+      { label: "AUTO", href: "/green-fiber/auto" },
+      { label: "S15", href: `${HOGAR}#home-s15-coral` },
+    ],
+  },
   { href: "/#asesora", label: "Nosotros" },
 ];
 
@@ -45,15 +93,19 @@ export default function Navbar() {
 
           {/* Desktop nav */}
           <div className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="text-sm font-medium text-[#5A6478] hover:text-[#1B3A7A] transition-colors"
-              >
-                {link.label}
-              </Link>
-            ))}
+            {navLinks.map((link) =>
+              link.items ? (
+                <NavDropdown key={link.href} id={link.label} label={link.label} items={link.items} variant="desktop" />
+              ) : (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="text-sm font-medium text-[#5A6478] hover:text-[#1B3A7A] transition-colors"
+                >
+                  {link.label}
+                </Link>
+              )
+            )}
 
             {/* Carrito */}
             <button
@@ -109,16 +161,27 @@ export default function Navbar() {
         {/* Mobile menu */}
         {menuOpen && (
           <div className="md:hidden pb-4 border-t border-gray-100 pt-2">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="block py-2.5 text-sm font-medium text-[#5A6478] hover:text-[#1B3A7A]"
-                onClick={() => setMenuOpen(false)}
-              >
-                {link.label}
-              </Link>
-            ))}
+            {navLinks.map((link) =>
+              link.items ? (
+                <NavDropdown
+                  key={link.href}
+                  id={link.label}
+                  label={link.label}
+                  items={link.items}
+                  variant="mobile"
+                  onNavigate={() => setMenuOpen(false)}
+                />
+              ) : (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="block py-2.5 text-sm font-medium text-[#5A6478] hover:text-[#1B3A7A]"
+                  onClick={() => setMenuOpen(false)}
+                >
+                  {link.label}
+                </Link>
+              )
+            )}
             <a
               href="https://wa.me/573203358826"
               target="_blank"

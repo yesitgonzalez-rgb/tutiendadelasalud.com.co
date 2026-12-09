@@ -29,6 +29,9 @@ import {
 } from "lucide-react";
 
 // ─── Helper: incremento 10% (formato COP con puntos como miles) ───────────────
+// Identificador de ancla de un producto (lo usa el menú de Bienestar Integral): "NEUROcell®" → "neurocell"
+const idProducto = (nombre: string) => nombre.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
 function applyMarkup(priceStr: string): string {
   const num = parseInt(priceStr.replace(/\./g, ""), 10);
   const increased = Math.round(num * 1.1);
@@ -399,6 +402,54 @@ const celionProducts = [
       "Ingredientes herbales 100% naturales",
     ],
     price: "80.000",
+  },
+];
+
+// Tarjetas de la línea Adultos mayores que se muestran en Bienestar Integral (Multydrink ya está en la sección y no se repite).
+// Los textos salen de cada infografía; solo Cellagen GLOW lleva precio porque ya lo tenía en el sitio.
+const adultosMayoresBienestar = [
+  {
+    name: "Calcio para Adultos",
+    category: "🦴 Huesos y Articulaciones",
+    desc: "Mezcla en polvo a base de leche descremada con hueso de vaca, vitaminas y minerales. Provee rigidez y fortaleza a los huesos, dientes y encías.",
+    img: "/images/adultos-calcio.png",
+    badge: "Adultos mayores",
+  },
+  {
+    name: "Probióticos 10+",
+    category: "🌿 Salud Digestiva",
+    desc: "Ayuda a balancear y equilibrar tu salud digestiva. 12 cepas de probióticos y 3 mil millones de UFC por sobre. Caja x 30 sobres.",
+    img: "/images/adultos-probioticos.png",
+    badge: "Adultos mayores",
+  },
+  {
+    name: "Cellagen GLOW",
+    category: "🌟 Belleza & Piel",
+    desc: "Colágeno hidrolizado de Celion con Verisol®, Fortigel® y Fortibone®: piel, articulaciones y estructura ósea.",
+    img: "/images/adultos-colageno.png",
+    badge: "Adultos mayores",
+    price: "280.000",
+  },
+  {
+    name: "Biomega",
+    category: "💙 Omega-3",
+    desc: "Omega-3 esencial para toda tu familia. Aceite de pescado 2000 mg, DHA 500 mg, EPA 600 mg y Vitamina D. Contenido: 56 cápsulas.",
+    img: "/images/adultos-biomega.png",
+    badge: "Adultos mayores",
+  },
+  {
+    name: "E-Omega 3",
+    category: "💙 Omega-3",
+    desc: "Aceite de pescado refinado de alta pureza con EPA, DHA y Vitamina E. Frasco con 180 cápsulas blandas.",
+    img: "/images/adultos-eomega.png",
+    badge: "Adultos mayores",
+  },
+  {
+    name: "USANA Probiotic",
+    category: "🌿 Salud Digestiva",
+    desc: "Probióticos que pueden ayudar a normalizar las funciones digestivas y regenerar la flora intestinal. Caja con 14 sobres.",
+    img: "/images/adultos-usana-probiotico.png",
+    badge: "Adultos mayores",
   },
 ];
 
@@ -877,7 +928,9 @@ export default function Home() {
           {/* Grid productos Celion */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {celionProducts.map((p) => (
-              <CelionCard key={p.name} {...p} />
+              <div key={p.name} id={idProducto(p.name)} className="scroll-mt-28 flex [&>*]:w-full">
+                <CelionCard {...p} />
+              </div>
             ))}
           </div>
 
@@ -981,14 +1034,16 @@ export default function Home() {
             </span>
           </div>
           <h3 className="font-display font-bold text-[#1B3A7A] text-2xl md:text-3xl mb-2">
-            Jugos & Infusiones
+            Nutrición Celular completa. Repara, restaura y regenera tu sistema celular.
           </h3>
           <p className="text-[#374151] text-sm mb-10 max-w-xl">
-            Bebidas naturales concentradas para limpiar, nutrir y fortalecer tu sistema desde adentro.
+            Nutre y fortalece tu sistema desde adentro.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {[...bebidasLiquidas.filter((p) => p.name === "Multydrink"), ...productosEstrella.filter((p) => p.name === "StemRenu")].map((p) => (
-              <ProductCard key={p.name} {...p} />
+            {[...bebidasLiquidas.filter((p) => p.name === "Multydrink"), ...productosEstrella.filter((p) => p.name === "StemRenu"), ...adultosMayoresBienestar].map((p) => (
+              <div key={p.name} id={idProducto(p.name)} className="scroll-mt-28 flex [&>*]:w-full">
+                <ProductCard {...p} />
+              </div>
             ))}
           </div>
         </div>
@@ -1149,7 +1204,7 @@ export default function Home() {
       </section>
 
       {/* Subcategoría: Jabones */}
-      <section className="py-10 bg-[#F4F6F9]">
+      <section id="jabones-naturales" className="py-10 bg-[#F4F6F9] scroll-mt-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3 mb-3">
             <Zap size={18} className="text-[#3ED9C4]" />
@@ -1172,7 +1227,7 @@ export default function Home() {
       </section>
 
       {/* Subcategoría: Bloqueadores Solares */}
-      <section className="py-10 bg-white">
+      <section id="bloqueadores-solares" className="py-10 bg-white scroll-mt-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3 mb-3">
             <Shield size={18} className="text-[#3ED9C4]" />
@@ -1195,7 +1250,7 @@ export default function Home() {
       </section>
 
       {/* Subcategoría: Salud Oral */}
-      <section className="py-10 bg-[#F4F6F9]">
+      <section id="salud-oral" className="py-10 bg-[#F4F6F9] scroll-mt-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3 mb-3">
             <Shield size={18} className="text-[#3ED9C4]" />
@@ -1218,7 +1273,7 @@ export default function Home() {
       </section>
 
       {/* Subcategoría: Higiene Bucal Completa */}
-      <section className="py-10 bg-white">
+      <section id="higiene-bucal" className="py-10 bg-white scroll-mt-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3 mb-3">
             <Sparkles size={18} className="text-[#3ED9C4]" />
