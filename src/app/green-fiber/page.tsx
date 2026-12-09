@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 const familias = [
   {
     nombre: "Home",
-    texto: "Cuidado de cocina, pisos, cristales y superficies de tu hogar.",
+    texto: "Cada espacio merece un cuidado especial.",
     cta: "Ver Green Fiber Home",
     href: "/green-fiber/hogar",
     imagen: "/images/green-fiber/hogar/s12/foto-1.webp",
@@ -20,7 +20,7 @@ const familias = [
   },
   {
     nombre: "Care",
-    texto: "Cuidado de la piel del rostro y el cuerpo.",
+    texto: "Bienestar y suavidad en cada momento.",
     cta: "Ver Green Fiber Care",
     href: "/green-fiber/care",
     imagen: "/images/green-fiber/hogar/care1/foto-1.webp",
@@ -28,7 +28,7 @@ const familias = [
   },
   {
     nombre: "Auto",
-    texto: "Cuidado interior y exterior de tu vehículo.",
+    texto: "El cuidado de tu vehículo, en cada detalle.",
     cta: "Ver Green Fiber Auto",
     href: "/green-fiber/auto",
     imagen: "/images/green-fiber/hogar/auto-set/foto-1.webp",
@@ -107,7 +107,7 @@ export default function GreenFiberPage() {
             <div className="flex flex-1 flex-col border-t border-black/5 p-6 lg:p-8">
               <Titulo nombre="Mop" />
               <p className="mt-3 text-sm leading-relaxed text-[#5A6478]">
-                Sistemas para la limpieza del hogar.
+                Otra manera de cuidar tus superficies.
               </p>
               <span className="mt-auto flex items-center gap-2 pt-6 text-sm font-bold text-[#087D63]">
                 <MessageCircle size={16} />
