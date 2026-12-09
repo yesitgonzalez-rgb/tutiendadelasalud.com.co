@@ -30,13 +30,6 @@ const slides = [
     alt: "Cuidemos juntos nuestro planeta — Por una vida saludable y un planeta en armonía",
     waMsg: "Hola Yesit! Vi tu banner 'Cuidemos juntos nuestro planeta' 🌍 Quiero conocer tus productos naturales. 🌿",
   },
-
-  {
-    desktop: "/images/slider-bienestar.png",
-    mobile: "/images/slider-bienestar.png",
-    alt: "Tu bienestar, en armonía con la vida — Tu Tienda de la Salud",
-    waMsg: "Hola Yesit! Vi tu banner de bienestar en armonía con la vida 🌿 Quiero conocer tus productos.",
-  },
 ];
 
 const N = slides.length;

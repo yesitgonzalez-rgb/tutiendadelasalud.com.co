@@ -55,7 +55,7 @@ const categories = [
   {
     icon: <House size={32} className="text-[#3ED9C4]" />,
     title: "Green Fiber",
-    desc: "Fibras Green Fiber para limpiar muebles, cocina y espacios sin químicos agresivos.",
+    desc: "Micro fibras de alta calidad. Tecnología Japonesa patentada. Durabilidad 2 Años. Una solución, para cada desafío.",
     href: "/green-fiber",
   },
 ];
@@ -726,18 +726,25 @@ export default function Home() {
       {/* ══════════════════════════════════════════════════ */}
       {/* INTRO LABORATORIOS                              */}
       {/* ══════════════════════════════════════════════════ */}
-      <section id="productos" className="py-16 bg-[#1B3A7A]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <span className="text-[#3ED9C4] font-semibold text-sm uppercase tracking-widest">
-            Respaldo científico
-          </span>
-          <h2 className="font-display font-bold text-white text-4xl md:text-5xl mt-3 mb-4">
-            Laboratorios Altamente Confiables
-          </h2>
-          <p className="text-white/70 max-w-2xl mx-auto text-lg leading-relaxed">
-            Cada producto viene de laboratorios con certificación internacional.
-            No es un suplemento cualquiera. Es ciencia aplicada al bienestar.
-          </p>
+      <section id="productos" className="py-6 md:py-7 bg-[#1B3A7A]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-center gap-3 md:gap-8 text-center md:text-left">
+          <div>
+            <h2 className="font-display font-bold text-white text-xl md:text-2xl">
+              Laboratorios Altamente Confiables
+            </h2>
+            <p className="text-white/70 text-sm md:text-base mt-1">
+              Cada producto viene de laboratorios con certificación internacional.
+            </p>
+          </div>
+          <a
+            href="https://wa.me/573203358826?text=Hola%20Yesit!%20Quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20tus%20productos."
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5a] text-white font-semibold text-sm px-5 py-2.5 rounded-full transition-colors whitespace-nowrap"
+          >
+            <MessageCircle size={18} />
+            Escríbenos
+          </a>
         </div>
       </section>
 
@@ -745,10 +752,7 @@ export default function Home() {
       <section id="tienda" className="py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <span className="text-[#3ED9C4] font-semibold text-sm uppercase tracking-widest">
-              Bienestar natural para todos
-            </span>
-            <h2 className="font-display font-bold text-[#1B3A7A] text-4xl md:text-5xl mt-3">
+            <h2 className="font-display font-bold text-[#1B3A7A] text-4xl md:text-5xl">
               ¿Cómo quieres sentirte?
             </h2>
             <p className="text-[#5A6478] mt-4 max-w-xl mx-auto text-lg">
