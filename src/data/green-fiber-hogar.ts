@@ -1069,7 +1069,21 @@ export const productosHogar: Producto[] = [
     ],
     uso: "Usar en seco para gafas de lectura y de sol.",
     caracteristicas: [],
-    galeria: [{ tipo: "foto", src: "/images/green-fiber/hogar/p3/foto-1.webp", alt: "Fiber para gafas Green Fiber Home P3 gris" }],
+    galeria: [
+      { tipo: "foto", src: "/images/green-fiber/hogar/p3/foto-1.webp", alt: "Fiber para gafas Green Fiber Home P3 gris" },
+      {
+        tipo: "infografia",
+        src: "/images/green-fiber/hogar/p3/portada.webp",
+        alt: "Fiber para gafas Green Fiber Home P3: elimina polvo, huellas y suciedad de los lentes, 15 × 15 cm",
+      },
+      {
+        tipo: "video",
+        src: "/videos/green-fiber/hogar/p3.mp4",
+        poster: "/images/green-fiber/hogar/p3/video-portada.webp",
+        alt: "Video del Fiber para gafas Home P3",
+        proporcion: "16:9",
+      },
+    ],
   },
   {
     id: "home-p4-gris-coralino",
