@@ -28,7 +28,7 @@ export default function TarjetaProducto({
   const nombrePedido = variosColores ? `${nombreCompleto} (${color.toLowerCase()})` : nombreCompleto;
 
   return (
-    <div className="group flex flex-col overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-[0_6px_22px_rgba(27,58,122,0.08)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#087D63]/40 hover:shadow-[0_20px_48px_rgba(8,125,99,0.15)]">
+    <div id={p.id} className="group flex scroll-mt-28 flex-col overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-[0_6px_22px_rgba(27,58,122,0.08)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#087D63]/40 hover:shadow-[0_20px_48px_rgba(8,125,99,0.15)]">
       {/* Imagen 1:1, completa (sin recortar) */}
       <button
         type="button"

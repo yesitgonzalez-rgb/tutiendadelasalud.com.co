@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, MessageCircle } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Green Fiber | Tu Tienda de la Salud",
@@ -36,10 +36,7 @@ const familias = [
   },
 ];
 
-const waMop = `https://wa.me/573203358826?text=${encodeURIComponent(
-  "Hola Yesit! Quiero información sobre las mopas Green Fiber 🌿"
-)}`;
-
+// La tarjeta MOP lleva a la esponja HOME S15 (verde y coral, en Cocina).
 const claseTarjeta =
   "group flex h-full flex-col overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-black/5 transition duration-300 hover:-translate-y-1 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#087D63]";
 
@@ -97,10 +94,16 @@ export default function GreenFiberPage() {
         ))}
 
         <li>
-          <a href={waMop} target="_blank" rel="noopener noreferrer" className={claseTarjeta}>
-            <div className="flex aspect-[4/3] flex-col items-center justify-center gap-4 bg-gradient-to-br from-[#087D63] to-[#05503F] text-white">
-              <span className="font-display text-6xl font-extrabold tracking-widest">MOP</span>
-              <span className="rounded-full bg-white px-4 py-1.5 text-xs font-extrabold uppercase tracking-widest text-[#087D63]">
+          <Link href="/green-fiber/hogar#home-s15-coral" className={claseTarjeta}>
+            <div className="relative aspect-[4/3] overflow-hidden bg-white">
+              <Image
+                src="/images/green-fiber/inicio/lavando-platos.webp"
+                alt="Mujer lavando un plato con la esponja Green Fiber Home S15 coral"
+                fill
+                sizes="(min-width: 1024px) 480px, (min-width: 768px) 50vw, 100vw"
+                className="object-contain transition duration-500 group-hover:scale-[1.03]"
+              />
+              <span className="absolute left-3 top-3 rounded-full bg-[#087D63] px-4 py-1.5 text-xs font-extrabold uppercase tracking-widest text-white shadow">
                 Muy pronto
               </span>
             </div>
@@ -110,11 +113,11 @@ export default function GreenFiberPage() {
                 Otra manera de cuidar tus superficies.
               </p>
               <span className="mt-auto flex items-center gap-2 pt-6 text-sm font-bold text-[#087D63]">
-                <MessageCircle size={16} />
-                Consultar por WhatsApp
+                Ver HOME S15
+                <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
               </span>
             </div>
-          </a>
+          </Link>
         </li>
       </ul>
     </div>
