@@ -1053,7 +1053,21 @@ export const productosHogar: Producto[] = [
     ],
     uso: "Para limpieza en seco.",
     caracteristicas: [],
-    galeria: [{ tipo: "foto", src: "/images/green-fiber/hogar/p2/foto-1.webp", alt: "Fiber de pulido Green Fiber Home P2 verde" }],
+    galeria: [
+      { tipo: "foto", src: "/images/green-fiber/hogar/p2/foto-1.webp", alt: "Fiber de pulido Green Fiber Home P2 verde" },
+      {
+        tipo: "infografia",
+        src: "/images/green-fiber/hogar/p2/portada.webp",
+        alt: "Fiber de pulido Green Fiber Home P2, 40 × 30 cm: limpia y pule superficies brillantes, cromadas y metálicas",
+      },
+      {
+        tipo: "video",
+        src: "/videos/green-fiber/hogar/p2.mp4",
+        poster: "/images/green-fiber/hogar/p2/video-portada.webp",
+        alt: "Video del Fiber de pulido Home P2",
+        proporcion: "16:9",
+      },
+    ],
   },
   {
     id: "home-p3-gris",
