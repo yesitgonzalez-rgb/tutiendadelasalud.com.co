@@ -293,6 +293,13 @@ export const productosHogar: Producto[] = [
         src: "/images/green-fiber/hogar/s7/infografia.webp",
         alt: "Infografía del Involver Fiber Home S7: alta absorción, limpieza profunda, multiusos en la cocina",
       },
+      {
+        tipo: "video",
+        src: "/videos/green-fiber/hogar/s7.mp4",
+        poster: "/images/green-fiber/hogar/s7/video-portada.webp",
+        alt: "Video del Involver Fiber Home S7",
+        proporcion: "16:9",
+      },
     ],
     precio: 75500,
   },
