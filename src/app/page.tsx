@@ -723,6 +723,60 @@ export default function Home() {
       {/* ── TICKER DE CERTIFICACIONES ── */}
       <LogoTicker />
 
+      {/* ══════════════════════════════════════════════════ */}
+      {/* INTRO LABORATORIOS                              */}
+      {/* ══════════════════════════════════════════════════ */}
+      <section id="productos" className="py-16 bg-[#1B3A7A]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <span className="text-[#3ED9C4] font-semibold text-sm uppercase tracking-widest">
+            Respaldo científico
+          </span>
+          <h2 className="font-display font-bold text-white text-4xl md:text-5xl mt-3 mb-4">
+            Laboratorios Altamente Confiables
+          </h2>
+          <p className="text-white/70 max-w-2xl mx-auto text-lg leading-relaxed">
+            Cada producto viene de laboratorios con certificación internacional.
+            No es un suplemento cualquiera. Es ciencia aplicada al bienestar.
+          </p>
+        </div>
+      </section>
+
+      {/* CATEGORÍAS */}
+      <section id="tienda" className="py-24 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <span className="text-[#3ED9C4] font-semibold text-sm uppercase tracking-widest">
+              Bienestar natural para todos
+            </span>
+            <h2 className="font-display font-bold text-[#1B3A7A] text-4xl md:text-5xl mt-3">
+              ¿Cómo quieres sentirte?
+            </h2>
+            <p className="text-[#5A6478] mt-4 max-w-xl mx-auto text-lg">
+              Cada categoría conecta con un resultado real. Elige el beneficio que tu cuerpo necesita hoy.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {categories.map((cat) => (
+              <a
+                key={cat.title}
+                href={cat.href}
+                className="group bg-[#F4F6F9] rounded-2xl p-8 flex flex-col items-center text-center hover:bg-[#1B3A7A] transition-colors duration-300"
+              >
+                <div className="mb-5 p-4 bg-white rounded-2xl shadow-sm group-hover:bg-[#3ED9C4]/20 transition-colors">
+                  {cat.icon}
+                </div>
+                <h3 className="font-display font-bold text-[#1B3A7A] group-hover:text-white text-xl mb-3 transition-colors">
+                  {cat.title}
+                </h3>
+                <p className="text-[#5A6478] group-hover:text-white/80 text-sm leading-relaxed transition-colors">
+                  {cat.desc}
+                </p>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ── DESCUBRIMIENTO GREEN FIBER ── */}
       <DescubreGreenFiber />
 
@@ -815,42 +869,6 @@ export default function Home() {
         }
       `}</style>
 
-      {/* CATEGORÍAS */}
-      <section id="tienda" className="py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <span className="text-[#3ED9C4] font-semibold text-sm uppercase tracking-widest">
-              Bienestar natural para todos
-            </span>
-            <h2 className="font-display font-bold text-[#1B3A7A] text-4xl md:text-5xl mt-3">
-              ¿Cómo quieres sentirte?
-            </h2>
-            <p className="text-[#5A6478] mt-4 max-w-xl mx-auto text-lg">
-              Cada categoría conecta con un resultado real. Elige el beneficio que tu cuerpo necesita hoy.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {categories.map((cat) => (
-              <a
-                key={cat.title}
-                href={cat.href}
-                className="group bg-[#F4F6F9] rounded-2xl p-8 flex flex-col items-center text-center hover:bg-[#1B3A7A] transition-colors duration-300"
-              >
-                <div className="mb-5 p-4 bg-white rounded-2xl shadow-sm group-hover:bg-[#3ED9C4]/20 transition-colors">
-                  {cat.icon}
-                </div>
-                <h3 className="font-display font-bold text-[#1B3A7A] group-hover:text-white text-xl mb-3 transition-colors">
-                  {cat.title}
-                </h3>
-                <p className="text-[#5A6478] group-hover:text-white/80 text-sm leading-relaxed transition-colors">
-                  {cat.desc}
-                </p>
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* ══════════════════════════════════════════════════ */}
       {/* PRODUCTOS ESTRELLA — TOP VENTAS                */}
       {/* ══════════════════════════════════════════════════ */}
@@ -883,6 +901,78 @@ export default function Home() {
             </a>
           </div>
 
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════════════ */}
+      {/* KITS & COMBOS                                   */}
+      {/* ══════════════════════════════════════════════════ */}
+      <section id="combos" className="py-24 bg-white scroll-mt-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <div className="inline-flex items-center gap-2 bg-[#3ED9C4]/10 border border-[#3ED9C4]/30 text-[#1B3A7A] text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full mb-4">
+              <Gift size={14} />
+              Combos especiales
+            </div>
+            <h2 className="font-display font-bold text-[#1B3A7A] text-4xl md:text-5xl mt-2 mb-4">
+              Combos que transforman.
+            </h2>
+            <p className="text-[#5A6478] max-w-xl mx-auto text-lg leading-relaxed">
+              Los mejores resultados se logran con rutinas completas. Estos combos son los que más se piden — y los que más funcionan.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {kits.map((kit) => (
+              <div
+                key={kit.name}
+                className="bg-[#F4F6F9] rounded-3xl overflow-hidden flex flex-col shadow-sm hover:shadow-lg transition-shadow"
+              >
+                {/* Cabecera */}
+                <div className={`${kit.accentColor} px-7 pt-7 pb-5`}>
+                  <div className="flex items-center justify-between mb-3">
+                    <div className="bg-white/20 p-2.5 rounded-xl">
+                      {kit.icon}
+                    </div>
+                    <span className={`text-xs font-bold uppercase tracking-widest ${kit.textColor} opacity-80`}>
+                      {kit.tag}
+                    </span>
+                  </div>
+                  <h3 className={`font-display font-bold text-xl ${kit.textColor}`}>
+                    {kit.name}
+                  </h3>
+                </div>
+
+                {/* Cuerpo */}
+                <div className="p-7 flex flex-col flex-1">
+                  <p className="text-[#5A6478] text-sm leading-relaxed mb-5">
+                    {kit.desc}
+                  </p>
+
+                  {/* Lista de productos */}
+                  <ul className="space-y-2 mb-6 flex-1">
+                    {kit.items.map((item) => (
+                      <li key={item} className="flex items-start gap-2 text-sm text-[#1B3A7A]">
+                        <CheckCircle size={15} className="text-[#3ED9C4] flex-shrink-0 mt-0.5" />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+
+                  {/* CTA */}
+                  <a
+                    href={`https://wa.me/573203358826?text=${encodeURIComponent(`Hola Yesit! Me interesa el ${kit.name}. ¿Cuál es el precio del combo? 🛍️`)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center gap-2 w-full bg-[#1B3A7A] text-white py-3 rounded-xl font-bold text-sm hover:bg-[#3ED9C4] hover:text-[#1B3A7A] transition-colors"
+                  >
+                    <MessageCircle size={15} />
+                    Consultar precio del kit
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -1042,24 +1132,6 @@ export default function Home() {
               </div>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════════════ */}
-      {/* INTRO LABORATORIOS                              */}
-      {/* ══════════════════════════════════════════════════ */}
-      <section id="productos" className="py-16 bg-[#1B3A7A]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <span className="text-[#3ED9C4] font-semibold text-sm uppercase tracking-widest">
-            Respaldo científico
-          </span>
-          <h2 className="font-display font-bold text-white text-4xl md:text-5xl mt-3 mb-4">
-            Laboratorios Altamente Confiables
-          </h2>
-          <p className="text-white/70 max-w-2xl mx-auto text-lg leading-relaxed">
-            Cada producto viene de laboratorios con certificación internacional.
-            No es un suplemento cualquiera. Es ciencia aplicada al bienestar.
-          </p>
         </div>
       </section>
 
@@ -1335,78 +1407,6 @@ export default function Home() {
             ))}
           </div>
 
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════════════ */}
-      {/* KITS & COMBOS                                   */}
-      {/* ══════════════════════════════════════════════════ */}
-      <section id="combos" className="py-24 bg-white scroll-mt-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <div className="inline-flex items-center gap-2 bg-[#3ED9C4]/10 border border-[#3ED9C4]/30 text-[#1B3A7A] text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full mb-4">
-              <Gift size={14} />
-              Combos especiales
-            </div>
-            <h2 className="font-display font-bold text-[#1B3A7A] text-4xl md:text-5xl mt-2 mb-4">
-              Combos que transforman.
-            </h2>
-            <p className="text-[#5A6478] max-w-xl mx-auto text-lg leading-relaxed">
-              Los mejores resultados se logran con rutinas completas. Estos combos son los que más se piden — y los que más funcionan.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {kits.map((kit) => (
-              <div
-                key={kit.name}
-                className="bg-[#F4F6F9] rounded-3xl overflow-hidden flex flex-col shadow-sm hover:shadow-lg transition-shadow"
-              >
-                {/* Cabecera */}
-                <div className={`${kit.accentColor} px-7 pt-7 pb-5`}>
-                  <div className="flex items-center justify-between mb-3">
-                    <div className="bg-white/20 p-2.5 rounded-xl">
-                      {kit.icon}
-                    </div>
-                    <span className={`text-xs font-bold uppercase tracking-widest ${kit.textColor} opacity-80`}>
-                      {kit.tag}
-                    </span>
-                  </div>
-                  <h3 className={`font-display font-bold text-xl ${kit.textColor}`}>
-                    {kit.name}
-                  </h3>
-                </div>
-
-                {/* Cuerpo */}
-                <div className="p-7 flex flex-col flex-1">
-                  <p className="text-[#5A6478] text-sm leading-relaxed mb-5">
-                    {kit.desc}
-                  </p>
-
-                  {/* Lista de productos */}
-                  <ul className="space-y-2 mb-6 flex-1">
-                    {kit.items.map((item) => (
-                      <li key={item} className="flex items-start gap-2 text-sm text-[#1B3A7A]">
-                        <CheckCircle size={15} className="text-[#3ED9C4] flex-shrink-0 mt-0.5" />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-
-                  {/* CTA */}
-                  <a
-                    href={`https://wa.me/573203358826?text=${encodeURIComponent(`Hola Yesit! Me interesa el ${kit.name}. ¿Cuál es el precio del combo? 🛍️`)}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-2 w-full bg-[#1B3A7A] text-white py-3 rounded-xl font-bold text-sm hover:bg-[#3ED9C4] hover:text-[#1B3A7A] transition-colors"
-                  >
-                    <MessageCircle size={15} />
-                    Consultar precio del kit
-                  </a>
-                </div>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
