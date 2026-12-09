@@ -1,11 +1,17 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import Image from "next/image";
 
 const WA = "https://wa.me/573203358826";
 
 const slides = [
+  {
+    desktop: "/images/slider-familia-leyendo.webp",
+    mobile: "/images/slider-familia-leyendo.webp",
+    alt: "Familia disfrutando en un hogar luminoso — Tu Tienda de la Salud, Bienestar Integral",
+    waMsg: "Hola Yesit! Vi tu banner de la familia en casa 🏡 Quiero conocer tus productos de bienestar integral.",
+  },
   {
     desktop: "/images/slider-navidad.webp",
     mobile: "/images/slider-navidad.webp",
@@ -24,12 +30,7 @@ const slides = [
     alt: "Cuidemos juntos nuestro planeta — Por una vida saludable y un planeta en armonía",
     waMsg: "Hola Yesit! Vi tu banner 'Cuidemos juntos nuestro planeta' 🌍 Quiero conocer tus productos naturales. 🌿",
   },
-  {
-    desktop: "/images/slider-2-desktop.png",
-    mobile: "/images/slider-2-mobile.png",
-    alt: "Colágeno — Nutrición y Belleza",
-    waMsg: "Hola Yesit! Vi el Colágeno en tu tienda. ¿Me cuentas los beneficios? 💊",
-  },
+
   {
     desktop: "/images/slider-bienestar.png",
     mobile: "/images/slider-bienestar.png",
@@ -38,73 +39,140 @@ const slides = [
   },
 ];
 
+const N = slides.length;
+const DURACION = 800; // ms de cada desplazamiento
+const PAUSA = 6000; // ms entre banners
+
+// Proporción real (ancho / alto) de cada imagen: el alto del banner se ajusta suavemente, sin recortar nada.
+const proporcionDesktop = (s: (typeof slides)[number]) =>
+  s.desktop.includes("stemrenu") ? 2.878 : s.desktop.includes("planeta") ? 2.981 : 3.0;
+
 export default function BannerSlider() {
-  const [current, setCurrent] = useState(0);
-  const [animating, setAnimating] = useState(false);
+  // Pista con una copia del primer banner al final: permite rotar siempre hacia adelante sin saltos.
+  const [idx, setIdx] = useState(0);
+  const [conTransicion, setConTransicion] = useState(true);
+  // El alto sigue al banner que se está mostrando; cambia a mitad del desplazamiento.
+  const [altoIdx, setAltoIdx] = useState(0);
+  const ocupado = useRef(false);
+  const pausado = useRef(false);
 
-  const goTo = useCallback((idx: number) => {
-    if (animating) return;
-    setAnimating(true);
+  const mover = useCallback((destino: number) => {
+    setConTransicion(true);
+    setIdx(destino);
+    ocupado.current = true;
+    setTimeout(() => setAltoIdx(destino % N), DURACION / 2);
     setTimeout(() => {
-      setCurrent(idx);
-      setAnimating(false);
-    }, 280);
-  }, [animating]);
+      if (destino >= N) {
+        // Llegó a la copia del primero: vuelve al primero real sin animación (no se nota).
+        setConTransicion(false);
+        setIdx(0);
+        setAltoIdx(0);
+      }
+      ocupado.current = false;
+    }, DURACION + 40);
+  }, []);
 
-  const next = useCallback(() => goTo((current + 1) % slides.length), [current, goTo]);
+  const siguiente = useCallback(() => {
+    if (ocupado.current) return;
+    mover(idx + 1);
+  }, [idx, mover]);
+
+  const anterior = useCallback(() => {
+    if (ocupado.current) return;
+    if (idx === 0) {
+      // Desde el primero, salta sin animación a la copia del final y retrocede desde ahí.
+      setConTransicion(false);
+      setIdx(N);
+      setAltoIdx(N - 1);
+      ocupado.current = true;
+      setTimeout(() => {
+        ocupado.current = false;
+        mover(N - 1);
+      }, 60);
+    } else {
+      mover(idx - 1);
+    }
+  }, [idx, mover]);
+
+  const irA = useCallback((i: number) => {
+    if (ocupado.current || i === idx % N) return;
+    mover(i);
+  }, [idx, mover]);
 
   useEffect(() => {
-    const t = setInterval(next, 5000);
+    const t = setInterval(() => {
+      if (!pausado.current && !document.hidden) siguiente();
+    }, PAUSA);
     return () => clearInterval(t);
-  }, [next]);
+  }, [siguiente]);
 
-  const slide = slides[current] ?? slides[0];
+  const actual = idx % N;
+  const base = slides[altoIdx];
+  const pistaSlides = [...slides, slides[0]];
 
   return (
-    <section className="relative w-full overflow-hidden bg-gray-100" aria-label="Banner promocional">
-
-      {/* Imagen */}
+    <section
+      className="relative w-full overflow-hidden bg-gray-100"
+      aria-label="Banner promocional"
+      onMouseEnter={() => (pausado.current = true)}
+      onMouseLeave={() => (pausado.current = false)}
+    >
+      {/* Alto del banner = alto de la imagen actual (cambia con suavidad) */}
       <div
-        className={`relative w-full transition-opacity duration-300 ${animating ? "opacity-0" : "opacity-100"}`}
+        className="relative w-full h-0 pb-[var(--pm)] md:pb-[var(--pd)]"
+        style={{
+          ["--pd" as string]: `${100 / proporcionDesktop(base)}%`,
+          ["--pm" as string]: `${100 / (base.mobile === base.desktop ? proporcionDesktop(base) : 1.5)}%`,
+        }}
       >
-        <a
-          href={`${WA}?text=${encodeURIComponent(slide.waMsg)}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="block w-full"
+        <div
+          className={`absolute inset-0 flex ${conTransicion ? "transition-transform ease-in-out motion-reduce:transition-none" : ""}`}
+          style={{ transform: `translateX(-${idx * 100}%)`, transitionDuration: `${DURACION}ms` }}
         >
-          {/* Desktop */}
-          <Image
-            src={slide.desktop}
-            alt={slide.alt}
-            width={1440}
-            height={500}
-            priority={current === 0}
-            className="w-full h-auto hidden md:block"
-            sizes="100vw"
-          />
-          {/* Móvil */}
-          <Image
-            src={slide.mobile}
-            alt={slide.alt}
-            width={750}
-            height={500}
-            priority={current === 0}
-            className="w-full h-auto block md:hidden"
-            sizes="100vw"
-          />
-        </a>
+          {pistaSlides.map((slide, i) => (
+            <a
+              key={i}
+              href={`${WA}?text=${encodeURIComponent(slide.waMsg)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block h-full w-full shrink-0"
+              aria-hidden={i === N ? true : undefined}
+              tabIndex={i === N ? -1 : undefined}
+            >
+              {/* Desktop */}
+              <Image
+                src={slide.desktop}
+                alt={i === N ? "" : slide.alt}
+                width={1440}
+                height={500}
+                priority={i === 0}
+                className="hidden h-auto w-full md:block"
+                sizes="100vw"
+              />
+              {/* Móvil */}
+              <Image
+                src={slide.mobile}
+                alt={i === N ? "" : slide.alt}
+                width={750}
+                height={500}
+                priority={i === 0}
+                className="block h-auto w-full md:hidden"
+                sizes="100vw"
+              />
+            </a>
+          ))}
+        </div>
       </div>
 
       {/* Dots */}
-      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-2 z-10">
+      <div className="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2">
         {slides.map((_, i) => (
           <button
             key={i}
-            onClick={() => goTo(i)}
+            onClick={() => irA(i)}
             aria-label={`Slide ${i + 1}`}
-            className={`transition-all duration-300 rounded-full ${
-              i === current ? "w-6 h-2 bg-white shadow" : "w-2 h-2 bg-white/60 hover:bg-white"
+            className={`rounded-full transition-all duration-300 ${
+              i === actual ? "h-2 w-6 bg-white shadow" : "h-2 w-2 bg-white/60 hover:bg-white"
             }`}
           />
         ))}
@@ -112,16 +180,16 @@ export default function BannerSlider() {
 
       {/* Flechas */}
       <button
-        onClick={() => goTo((current - 1 + slides.length) % slides.length)}
+        onClick={anterior}
         aria-label="Anterior"
-        className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-white/70 backdrop-blur-sm text-gray-700 flex items-center justify-center hover:bg-white transition-all z-10 shadow-md text-xl font-light"
+        className="absolute left-3 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/70 text-xl font-light text-gray-700 shadow-md backdrop-blur-sm transition-all hover:bg-white sm:h-11 sm:w-11"
       >
         ‹
       </button>
       <button
-        onClick={() => goTo((current + 1) % slides.length)}
+        onClick={siguiente}
         aria-label="Siguiente"
-        className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-white/70 backdrop-blur-sm text-gray-700 flex items-center justify-center hover:bg-white transition-all z-10 shadow-md text-xl font-light"
+        className="absolute right-3 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/70 text-xl font-light text-gray-700 shadow-md backdrop-blur-sm transition-all hover:bg-white sm:h-11 sm:w-11"
       >
         ›
       </button>

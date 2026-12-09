@@ -4,7 +4,6 @@ import ProductCard from "@/components/ProductCard";
 import WhatsAppWidget from "@/components/WhatsAppWidget";
 import BannerSlider from "@/components/BannerSlider";
 import LogoTicker from "@/components/LogoTicker";
-import TextRotator from "@/components/TextRotator";
 import DescubreGreenFiber from "@/components/green-fiber/DescubreGreenFiber";
 import CelionCard from "@/components/CelionCard";
 import AddToCartButton from "@/components/AddToCartButton";
@@ -723,9 +722,6 @@ export default function Home() {
 
       {/* ── TICKER DE CERTIFICACIONES ── */}
       <LogoTicker />
-
-      {/* ── FRANJA ROTATIVA DE TEXTO ── */}
-      <TextRotator />
 
       {/* ── DESCUBRIMIENTO GREEN FIBER ── */}
       <DescubreGreenFiber />
