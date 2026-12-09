@@ -132,7 +132,7 @@ export default function NavDropdown({
         aria-controls={`menu-${id}-${variant}`}
         className={
           variant === "desktop"
-            ? "flex items-center gap-1 text-sm font-medium text-[#5A6478] transition-colors hover:text-[#1B3A7A]"
+            ? "flex items-center gap-1 whitespace-nowrap text-[13px] lg:text-sm font-medium text-[#5A6478] transition-colors hover:text-[#1B3A7A]"
             : "flex w-full items-center justify-between py-2.5 text-sm font-medium text-[#5A6478] hover:text-[#1B3A7A]"
         }
       >
