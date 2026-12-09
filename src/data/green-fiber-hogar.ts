@@ -656,11 +656,6 @@ export const productosHogar: Producto[] = [
       },
       {
         tipo: "infografia",
-        src: "/images/green-fiber/hogar/auto-set/portada-hombre.webp",
-        alt: "Hombre limpiando un auto negro con una manopla verde de fibra",
-      },
-      {
-        tipo: "infografia",
         src: "/images/green-fiber/hogar/auto-set/infografia.webp",
         alt: "Infografía del Auto Set Glass and Headlights con la manopla AUTO A6 y el fiber AUTO S17",
       },
@@ -788,11 +783,6 @@ export const productosHogar: Producto[] = [
         tipo: "foto",
         src: "/images/green-fiber/hogar/care15/foto-1.webp",
         alt: "Guante de esponja de doble cara Green Fiber Care 15 coral junto a su empaque",
-      },
-      {
-        tipo: "infografia",
-        src: "/images/green-fiber/hogar/care15/portada-spa.webp",
-        alt: "Mujer en un momento de spa usando el guante Green Fiber Care 15 coral",
       },
       {
         tipo: "infografia",

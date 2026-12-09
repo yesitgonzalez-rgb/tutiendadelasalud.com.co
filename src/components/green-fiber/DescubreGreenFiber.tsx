@@ -14,8 +14,8 @@ const tarjetas = [
     texto: "Descubre una forma práctica de cuidar cristales y superficies delicadas.",
     cta: "Descubre cómo hacerlo",
     href: "/green-fiber/hogar#cristales-gafas-y-pantallas",
-    imagen: "/images/green-fiber/inicio/vidrios.webp",
-    alt: "Mujer limpiando una ventana con un paño verde de microfibra",
+    imagen: "/images/green-fiber/hogar/p1/foto-1.webp",
+    alt: "Fiber para cristales Green Fiber Home P1 junto a su caja",
   },
   {
     etiqueta: "Cocina y hogar",

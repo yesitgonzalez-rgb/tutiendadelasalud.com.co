@@ -15,24 +15,24 @@ const familias = [
     texto: "Cada espacio merece un cuidado especial.",
     cta: "Ver Green Fiber Home",
     href: "/green-fiber/hogar",
-    imagen: "/images/green-fiber/hogar/s12/foto-1.webp",
-    alt: "Twist Fiber Green Fiber Home S12 junto a su caja",
+    imagen: "/images/green-fiber/inicio/vidrios.webp",
+    alt: "Mujer limpiando una ventana con un paño verde de microfibra",
   },
   {
     nombre: "Care",
     texto: "Bienestar y suavidad en cada momento.",
     cta: "Ver Green Fiber Care",
     href: "/green-fiber/care",
-    imagen: "/images/green-fiber/hogar/care1/foto-1.webp",
-    alt: "Fiber cosmético Green Fiber CARE 1 junto a su empaque",
+    imagen: "/images/green-fiber/hogar/care15/portada-spa.webp",
+    alt: "Mujer en un momento de spa usando un guante Green Fiber Care",
   },
   {
     nombre: "Auto",
     texto: "El cuidado de tu vehículo, en cada detalle.",
     cta: "Ver Green Fiber Auto",
     href: "/green-fiber/auto",
-    imagen: "/images/green-fiber/hogar/auto-set/foto-1.webp",
-    alt: "Kit Green Fiber Auto Set con su caja",
+    imagen: "/images/green-fiber/hogar/auto-set/portada-hombre.webp",
+    alt: "Hombre limpiando un auto negro con una manopla verde de fibra",
   },
 ];
 
@@ -71,7 +71,7 @@ export default function GreenFiberPage() {
         {familias.map((f, i) => (
           <li key={f.href}>
             <Link href={f.href} className={claseTarjeta}>
-              <div className="relative aspect-[4/3] overflow-hidden bg-white">
+              <div className="relative aspect-square overflow-hidden bg-white">
                 <Image
                   src={f.imagen}
                   alt={f.alt}
@@ -95,7 +95,7 @@ export default function GreenFiberPage() {
 
         <li>
           <Link href="/green-fiber/hogar#home-s15-coral" className={claseTarjeta}>
-            <div className="relative aspect-[4/3] overflow-hidden bg-white">
+            <div className="relative aspect-square overflow-hidden bg-white">
               <Image
                 src="/images/green-fiber/inicio/lavando-platos.webp"
                 alt="Mujer lavando un plato con la esponja Green Fiber Home S15 coral"
