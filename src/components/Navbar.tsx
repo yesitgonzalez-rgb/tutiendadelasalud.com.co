@@ -11,6 +11,25 @@ const HOGAR = "/green-fiber/hogar";
 const navLinks: { href: string; label: string; items?: ItemMenu[] }[] = [
   { href: "/", label: "Inicio" },
   {
+    href: "/green-fiber",
+    label: "Green Fiber",
+    items: [
+      { label: "Inicio Green Fiber", href: "/green-fiber" },
+      {
+        label: "HOME",
+        hijos: [
+          { label: "Cristales, gafas y pantallas", href: `${HOGAR}#cristales-gafas-y-pantallas` },
+          { label: "Cocina y hogar", href: `${HOGAR}#cocina` },
+          { label: "Pisos y superficies", href: `${HOGAR}#pisos-y-superficies` },
+          { label: "Kits de limpieza", href: `${HOGAR}#kits` },
+        ],
+      },
+      { label: "CARE", href: "/green-fiber/care" },
+      { label: "AUTO", href: "/green-fiber/auto" },
+      { label: "HOME S15", href: `${HOGAR}#home-s15-coral` },
+    ],
+  },
+  {
     href: "/#celion",
     label: "Bienestar Integral",
     // En el mismo orden en que aparecen en la página.
@@ -38,25 +57,6 @@ const navLinks: { href: string; label: string; items?: ItemMenu[] }[] = [
       { label: "Salud oral", href: "/#salud-oral" },
       { label: "Higiene bucal", href: "/#higiene-bucal" },
       { label: "Shampoos", href: "/#cuidado" },
-    ],
-  },
-  {
-    href: "/green-fiber",
-    label: "Green Fiber",
-    items: [
-      { label: "Inicio Green Fiber", href: "/green-fiber" },
-      {
-        label: "HOME",
-        hijos: [
-          { label: "Cristales, gafas y pantallas", href: `${HOGAR}#cristales-gafas-y-pantallas` },
-          { label: "Cocina y hogar", href: `${HOGAR}#cocina` },
-          { label: "Pisos y superficies", href: `${HOGAR}#pisos-y-superficies` },
-          { label: "Kits de limpieza", href: `${HOGAR}#kits` },
-        ],
-      },
-      { label: "CARE", href: "/green-fiber/care" },
-      { label: "AUTO", href: "/green-fiber/auto" },
-      { label: "HOME S15", href: `${HOGAR}#home-s15-coral` },
     ],
   },
   { href: "/#asesora", label: "Nosotros" },

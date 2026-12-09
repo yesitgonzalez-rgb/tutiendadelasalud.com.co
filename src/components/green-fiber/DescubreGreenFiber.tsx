@@ -14,8 +14,8 @@ const tarjetas = [
     texto: "Descubre una forma práctica de cuidar cristales y superficies delicadas.",
     cta: "Descubre cómo hacerlo",
     href: "/green-fiber/hogar#cristales-gafas-y-pantallas",
-    imagen: "/images/green-fiber/hogar/p1/foto-1.webp",
-    alt: "Fiber para cristales Green Fiber Home P1 junto a su caja",
+    imagen: "/images/green-fiber/hogar/p1/tarjeta-hogar.webp",
+    alt: "Tarjeta Green Fiber Hogar HOME P1 Glass Shine, fiber para cristales",
   },
   {
     etiqueta: "Cocina y hogar",
@@ -23,8 +23,8 @@ const tarjetas = [
     texto: "Conoce alternativas prácticas para cuidar las superficies que hacen parte de tu día.",
     cta: "Explora soluciones para tu hogar",
     href: "/green-fiber/hogar#cocina",
-    imagen: "/images/green-fiber/hogar/a3/foto-1.webp",
-    alt: "Fiber de cocina Green Fiber Home A3 junto a su caja",
+    imagen: "/images/green-fiber/hogar/s6/tarjeta-portada.webp",
+    alt: "Tarjeta Green Fiber Hogar HOME S6 Splitter Sponge, esponja de doble cara para cocina",
   },
   {
     etiqueta: "Pisos y superficies",
@@ -32,8 +32,8 @@ const tarjetas = [
     texto: "Descubre cómo facilitar el cuidado diario de tus pisos y superficies.",
     cta: "Conoce cómo funciona",
     href: "/green-fiber/hogar#pisos-y-superficies",
-    imagen: "/images/green-fiber/hogar/s14/foto-1.webp",
-    alt: "Twist Esponja Green Fiber Home S14 junto a su caja",
+    imagen: "/images/green-fiber/hogar/s14/tarjeta-modelo.webp",
+    alt: "Green Fiber HOME S14 Twist Sponge, esponja de microfibra para sofás y muebles",
   },
 ];
 
