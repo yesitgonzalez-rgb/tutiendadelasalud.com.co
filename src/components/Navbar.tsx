@@ -9,6 +9,7 @@ import NavDropdown, { type ItemMenu } from "@/components/NavDropdown";
 // Destinos reales del sitio. Los menús desplegables llevan `items`; el resto son enlaces simples.
 const HOGAR = "/green-fiber/hogar";
 const navLinks: { href: string; label: string; items?: ItemMenu[] }[] = [
+  { href: "/", label: "Inicio" },
   {
     href: "/#celion",
     label: "Bienestar Integral",
@@ -87,13 +88,13 @@ export default function Navbar() {
               alt="Tu Tienda de la Salud"
               width={220}
               height={60}
-              className="h-12 w-auto"
+              className="h-10 lg:h-12 w-auto"
               priority
             />
           </Link>
 
           {/* Desktop nav */}
-          <div className="hidden md:flex items-center gap-3 lg:gap-8">
+          <div className="hidden md:flex items-center gap-2.5 lg:gap-8">
             {navLinks.map((link) =>
               link.items ? (
                 <NavDropdown key={link.href} id={link.label} label={link.label} items={link.items} variant="desktop" />
