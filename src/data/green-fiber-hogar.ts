@@ -457,6 +457,67 @@ export const productosHogar: Producto[] = [
     precio: 89500,
   },
   {
+    id: "home-s10-verde",
+    codigo: "HOME S10",
+    nombre: "Involver Manopla",
+    categoria: "Manoplas",
+    medida: "23 × 21 cm",
+    colores: ["Verde"],
+    resumen: "Elimina la suciedad con su fibra ultrafina.",
+    destacados: [
+      "Fibra ultrafina que elimina la suciedad",
+      "Diseño ergonómico, fácil de utilizar",
+      "Sirve para la limpieza en húmedo",
+    ],
+    descripcion: [
+      "Esta manopla elimina la suciedad con su fibra ultrafina. Es fácil de utilizar gracias a su diseño ergonómico.",
+      "No se recomienda su uso en superficies delicadas.",
+    ],
+    uso: "Para limpieza en húmedo. Humedecer y exprimir antes de usar. No planchar ni secar con calefactor.",
+    caracteristicas: [
+      "Composición: 80 % poliéster y 20 % poliamida",
+      "Relleno: 100 % poliuretano",
+      "Vida útil de hasta 2 años con uso doméstico",
+    ],
+    galeria: [
+      {
+        tipo: "foto",
+        src: "/images/green-fiber/hogar/s10/foto-1.webp",
+        alt: "Manopla Green Fiber Home S10 Involver verde junto a su caja Ultramitt",
+      },
+    ],
+  },
+  {
+    id: "home-s9-verde",
+    codigo: "HOME S9",
+    nombre: "Twist Manopla",
+    categoria: "Manoplas",
+    medida: "25 × 19 cm",
+    colores: ["Verde"],
+    resumen: "Retira polvo, pelusas y suciedad de asientos tapizados y otras superficies.",
+    destacados: [
+      "Llega a los lugares de más difícil acceso",
+      "No deja rayas ni pelusa",
+      "Sirve para limpieza en seco y en húmedo",
+    ],
+    descripcion: [
+      "Con la manopla Twist es mucho más fácil retirar el polvo, las pelusas y todo tipo de suciedad de los asientos tapizados u otras superficies.",
+      "Esta manopla, suave y cómoda gracias a sus filamentos, penetra en los lugares de más difícil acceso y elimina la suciedad acumulada allí. No deja rayas ni pelusa y a la vez absorbe y retiene la suciedad en el interior de manera fiable.",
+    ],
+    uso: "Para limpieza en húmedo y en seco. No requiere el uso de productos químicos domésticos. No planchar ni secar con calefactor.",
+    caracteristicas: [
+      "Composición: 80 % poliéster y 20 % poliamida",
+      "Relleno: 100 % poliuretano",
+    ],
+    galeria: [
+      {
+        tipo: "foto",
+        src: "/images/green-fiber/hogar/s9/foto-1.webp",
+        alt: "Manopla Green Fiber Home S9 Twist verde con puño rojo junto a su caja Unimitt",
+      },
+    ],
+  },
+  {
     id: "home-p1-verde",
     codigo: "HOME P1",
     nombre: "Fiber para limpiar cristales",
