@@ -49,7 +49,7 @@ export default function DescubreGreenFiber() {
             id="descubre-green-fiber"
             className="mt-3 text-balance font-display text-3xl font-bold text-[#1B3A7A] md:text-5xl"
           >
-            Pequeños cambios. Grandes momentos de cuidado.
+            Pequeños cambios que trascienden generaciones.
           </h2>
           <p className="mt-4 text-lg text-[#5A6478]">
             Descubre cómo hacer más sencillas algunas tareas cotidianas y disfruta espacios limpios,

@@ -921,6 +921,20 @@ export default function Home() {
             </div>
           </div>
 
+          {/* Video Cellagen GLOW (panorámico 10:3, se muestra completo) */}
+          <div className="mt-6 overflow-hidden rounded-3xl border border-[#F26010]/20 bg-black">
+            <video
+              controls
+              playsInline
+              preload="none"
+              poster="/images/celion-video-portada.webp"
+              className="aspect-[10/3] w-full"
+              aria-label="Video de Cellagen GLOW Colágeno de Celion"
+            >
+              <source src="/videos/celion/cellagen-glow.mp4" type="video/mp4" />
+            </video>
+          </div>
+
           {/* CTA general Celion */}
           <div className="mt-12 text-center">
             <a

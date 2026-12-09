@@ -13,6 +13,12 @@ const slides = [
     waMsg: "Hola Yesit! Vi tu banner de Navidad 🎄 Quiero conocer tus productos de salud y bienestar.",
   },
   {
+    desktop: "/images/slider-stemrenu.webp",
+    mobile: "/images/slider-stemrenu-mobile.webp",
+    alt: "StemRenu — Activador de células madre",
+    waMsg: "Hola Yesit! Vi el banner de StemRenu y quiero más información. 🌿",
+  },
+  {
     desktop: "/images/slider-planeta.png",
     mobile: "/images/slider-planeta-mobile.png",
     alt: "Cuidemos juntos nuestro planeta — Por una vida saludable y un planeta en armonía",
