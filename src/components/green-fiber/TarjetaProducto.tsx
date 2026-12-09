@@ -49,8 +49,8 @@ export default function TarjetaProducto({
           </span>
         )}
         {tieneVideo && (
-          <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-[#087D63] px-2.5 py-1 text-[11px] font-bold text-white shadow">
-            <Play size={11} fill="currentColor" /> Video
+          <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-[#C8102E] px-3 py-1.5 text-xs font-bold text-white shadow">{/* rojo navideño; el verde original es #087D63 */}
+            <Play size={12} fill="currentColor" /> Ver video
           </span>
         )}
       </button>
