@@ -25,8 +25,8 @@ const navLinks: { href: string; label: string; items?: ItemMenu[] }[] = [
         ],
       },
       { label: "CARE", href: "/green-fiber/care" },
-      { label: "AUTO", href: "/green-fiber/auto" },
-      { label: "HOME S15", href: `${HOGAR}#home-s15-coral` },
+      { label: "AUTO PULIDO", href: "/green-fiber/auto" },
+      { label: "FIBRAS ECOLÓGICAS", href: `${HOGAR}#home-s15-coral` },
     ],
   },
   {
