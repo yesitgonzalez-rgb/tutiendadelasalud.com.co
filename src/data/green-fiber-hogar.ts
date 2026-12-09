@@ -80,6 +80,13 @@ export const productosHogar: Producto[] = [
         src: "/images/green-fiber/hogar/a3/portada.webp",
         alt: "Fiber de cocina Home A3 verde, 60 × 40 cm",
       },
+      {
+        tipo: "video",
+        src: "/videos/green-fiber/hogar/a3.mp4",
+        poster: "/images/green-fiber/hogar/a3/video-portada.webp",
+        alt: "Video del Fiber de cocina Home A3",
+        proporcion: "16:9",
+      },
     ],
     precio: 99500,
   },
