@@ -486,6 +486,7 @@ export const productosHogar: Producto[] = [
         alt: "Manopla Green Fiber Home S10 Involver verde junto a su caja Ultramitt",
       },
     ],
+    precio: 140500,
   },
   {
     id: "home-s9-verde",
@@ -516,6 +517,7 @@ export const productosHogar: Producto[] = [
         alt: "Manopla Green Fiber Home S9 Twist verde con puño rojo junto a su caja Unimitt",
       },
     ],
+    precio: 135500,
   },
   {
     id: "home-p1-verde",
