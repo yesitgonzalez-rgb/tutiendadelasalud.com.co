@@ -699,9 +699,9 @@ const testimonials = [
     stars: 5,
   },
   {
-    name: "Sandra Ríos",
-    city: "Cali",
-    text: "Los pedidos llegan rápido y bien empacados. El café con Ganoderma es lo mejor que he probado.",
+    name: "María del Carmen Ortiz",
+    city: "Bogotá",
+    text: "Los pedidos llegan rápido y bien empacados. Estoy encantada con las fibras ecológicas, en verdad me ahorran tiempo y dinero.",
     stars: 5,
   },
 ];
@@ -872,41 +872,6 @@ export default function Home() {
           100% { transform: translateX(-50%); }
         }
       `}</style>
-
-      {/* ══════════════════════════════════════════════════ */}
-      {/* PRODUCTOS ESTRELLA — TOP VENTAS                */}
-      {/* ══════════════════════════════════════════════════ */}
-      <section id="hogar" className="py-24 bg-[#F4F6F9] scroll-mt-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Header */}
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14">
-            <div>
-              <div className="inline-flex items-center gap-2 bg-amber-400/20 border border-amber-400/40 text-amber-700 text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full mb-4">
-                <Award size={14} />
-                Para tu familia
-              </div>
-              <h2 className="font-display font-bold text-[#1B3A7A] text-4xl md:text-5xl leading-tight">
-                Cuida la salud de tu familia,
-                <br />
-                <span className="text-[#3ED9C4]">es el mayor tesoro.</span>
-              </h2>
-              <p className="text-[#5A6478] mt-4 max-w-lg text-base leading-relaxed">
-                Un hogar limpio y cuidado es la base del bienestar. Descubre soluciones que protegen lo que más quieres: tu familia y tu casa.
-              </p>
-            </div>
-            <a
-              href="https://wa.me/573203358826"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="shrink-0 inline-flex items-center gap-2 border-2 border-[#1B3A7A] text-[#1B3A7A] px-6 py-3 rounded-full font-bold text-sm hover:bg-[#1B3A7A] hover:text-white transition-colors whitespace-nowrap"
-            >
-              <MessageCircle size={16} />
-              Asesoría gratis
-            </a>
-          </div>
-
-        </div>
-      </section>
 
       {/* ══════════════════════════════════════════════════ */}
       {/* KITS & COMBOS                                   */}
