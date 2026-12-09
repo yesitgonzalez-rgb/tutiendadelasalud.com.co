@@ -339,6 +339,13 @@ export const productosHogar: Producto[] = [
         src: "/images/green-fiber/hogar/s15/infografia.webp",
         alt: "Infografía de la Esponja de fregar Home S15: alta absorción, limpieza eficaz, cuida tu vajilla, duradera y resistente",
       },
+      {
+        tipo: "video",
+        src: "/videos/green-fiber/hogar/s15.mp4",
+        poster: "/images/green-fiber/hogar/s15/video-portada.webp",
+        alt: "Video de la Esponja de fregar Home S15",
+        proporcion: "16:9",
+      },
     ],
     precio: 39500,
   },
