@@ -54,7 +54,7 @@ const navLinks: { href: string; label: string; items?: ItemMenu[] }[] = [
       },
       { label: "CARE", href: "/green-fiber/care" },
       { label: "AUTO", href: "/green-fiber/auto" },
-      { label: "S15", href: `${HOGAR}#home-s15-coral` },
+      { label: "HOME S15", href: `${HOGAR}#home-s15-coral` },
     ],
   },
   { href: "/#asesora", label: "Nosotros" },
