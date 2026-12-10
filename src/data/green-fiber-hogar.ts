@@ -911,6 +911,7 @@ export const productosHogar: Producto[] = [
     medida: "20 × 16 cm",
     colores: ["Azul"],
     resumen: "Limpieza, brillo y esplendor sin recurrir a productos químicos.",
+    precio: 19500,
     destacados: ["Parte suave para la grasa y restos de comida", "Parte dura para la suciedad acumulada", "Sirve para metal, esmalte y plástico"],
     descripcion: [
       "Un fiber de doble cara puede dar limpieza, brillo y esplendor sin recurrir al uso de productos químicos: la parte suave se encarga de la grasa y los restos de comida, mientras que la parte dura elimina de forma eficaz la suciedad acumulada.",
@@ -928,6 +929,7 @@ export const productosHogar: Producto[] = [
     medida: "40 × 30 cm",
     colores: ["Amarillo"],
     resumen: "Un ayudante para todo tipo de limpieza en el hogar.",
+    precio: 58500,
     destacados: ["Absorbe suciedad, polvo y humedad", "No deja pelusa ni rayas", "Sirve para limpieza en seco y en húmedo"],
     descripcion: [
       "Este fiber universal puede realizar todo tipo de trabajo de limpieza. Gracias a sus microfilamentos especiales, absorbe toda la suciedad, el polvo y la humedad, sin dejar el menor rastro de pelusa ni rayas.",
@@ -945,6 +947,7 @@ export const productosHogar: Producto[] = [
     medida: "40 × 40 cm",
     colores: ["Verde"],
     resumen: "Orden en la cocina y el cuarto de baño con un simple fiber.",
+    precio: 54500,
     destacados: ["Absorbe perfectamente la humedad", "Limpia incluso elementos metálicos o cromados", "No deja rayas ni pelusa"],
     descripcion: [
       "Los microfilamentos de este producto absorben perfectamente la humedad, eliminando la suciedad de cualquier superficie, incluidos los elementos metálicos o cromados.",
@@ -962,6 +965,7 @@ export const productosHogar: Producto[] = [
     medida: "Ø 12 cm",
     colores: ["Amarillo", "Gris", "Azul"],
     resumen: "Resultados asombrosos con solo unos pocos toques.",
+    precio: 56500,
     destacados: ["Forma flexible que llega a lugares de difícil acceso", "Elimina la suciedad acumulada", "Sirve para limpieza en húmedo"],
     descripcion: [
       "La limpieza con un disk Involver ofrece resultados asombrosos con solo unos pocos toques. Gracias a su forma flexible, este disk elimina la suciedad acumulada incluso en los lugares de más difícil acceso.",
@@ -979,6 +983,7 @@ export const productosHogar: Producto[] = [
     medida: "30 × 30 cm",
     colores: ["Verde"],
     resumen: "Scrubber de doble cara contra la suciedad vieja y acumulada.",
+    precio: 59500,
     destacados: ["Elimina la suciedad vieja y acumulada", "No deja rasguños, pelusas ni manchas", "No requiere productos químicos domésticos"],
     descripcion: [
       "Este scrubber de doble cara elimina fácilmente la suciedad vieja y acumulada de todas las superficies, sin dejar rasguños, pelusas ni manchas.",
@@ -996,6 +1001,7 @@ export const productosHogar: Producto[] = [
     medida: "14,5 × 7 cm",
     colores: ["Verde"],
     resumen: "Absorbe la suciedad sin dejar residuos.",
+    precio: 79500,
     destacados: ["Microfilamentos ultrafinos y resistentes", "Elimina manchas intensas, antiguas y grasa", "No deja rayas ni pelusa"],
     descripcion: [
       "Con sus microfilamentos ultrafinos y resistentes, elimina las manchas más intensas, incluidas las manchas más viejas, la suciedad incrustada y la grasa.",
@@ -1013,6 +1019,7 @@ export const productosHogar: Producto[] = [
     medida: "26,5 × 15,5 cm",
     colores: ["Verde"],
     resumen: "Lista para cualquier desafío de limpieza.",
+    precio: 89500,
     destacados: ["Microfilamentos ultrafinos y resistentes", "Elimina manchas antiguas, suciedad acumulada y grasa", "Sirve para limpieza en húmedo"],
     descripcion: [
       "Gracias a sus ultrafinos y resistentes microfilamentos, elimina las manchas más intensas, incluidas las manchas antiguas, la suciedad acumulada y la grasa.",
@@ -1030,6 +1037,7 @@ export const productosHogar: Producto[] = [
     medida: "60 × 40 cm",
     colores: ["Verde"],
     resumen: "Un suelo limpio y sin manchas.",
+    precio: 89500,
     destacados: ["Gran capacidad de absorción", "Fija suciedad, polvo, lana y cabello en sus microfilamentos", "Microfilamentos resistentes al desgaste"],
     descripcion: [
       "Este producto tiene una gran capacidad de absorción, por tanto, recoge con facilidad todo el exceso de humedad y suciedad, dejando la superficie absolutamente limpia.",
@@ -1136,6 +1144,7 @@ export const productosHogar: Producto[] = [
     categoria: "Kits",
     colores: [],
     resumen: "Kit para la limpieza en la cocina.",
+    precio: 175500,
     destacados: ["Pensado para la limpieza en la cocina"],
     descripcion: [
       "El kit Kitchen cleaning sirve para la limpieza en la cocina.",
