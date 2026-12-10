@@ -16,7 +16,7 @@ export default function FichaProducto({ p }: { p: Producto }) {
 
       <div className="flex flex-col">
         <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#087D63]">
-          Green Fiber · {p.categoria}
+          Green Fiber · {p.etiqueta ?? p.categoria}
         </p>
         <h3 className="mt-2 font-display text-2xl font-bold text-[#1B3A7A] sm:text-3xl">
           {p.nombre} <span className="text-[#087D63]">{p.codigo}</span>
@@ -105,7 +105,7 @@ export default function FichaProducto({ p }: { p: Producto }) {
           ) : (
             <AddToCartButton
               name={color ? `${p.nombre} ${p.codigo} (${color.toLowerCase()})` : `${p.nombre} ${p.codigo}`}
-              category={`Green Fiber · ${p.categoria}`}
+              category={`Green Fiber · ${p.etiqueta ?? p.categoria}`}
               img={p.galeria[0].tipo === "video" ? p.galeria[0].poster : p.galeria[0].src}
             />
           )}

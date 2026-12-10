@@ -24,6 +24,8 @@ export type Producto = {
   codigo: string;
   nombre: string;
   categoria: string;
+  /** Rótulo visible, si debe diferir de la categoría que agrupa el catálogo. */
+  etiqueta?: string;
   medida?: string;
   colores: string[];
   resumen: string;
@@ -1083,6 +1085,7 @@ export const productosHogar: Producto[] = [
     codigo: "HOME P3",
     nombre: "Fiber para gafas",
     categoria: "Cristales, gafas y pantallas",
+    etiqueta: "Gafas",
     medida: "15 × 15 cm",
     colores: ["Gris"],
     resumen: "Una visión clara de lo que te rodea.",
@@ -1114,6 +1117,7 @@ export const productosHogar: Producto[] = [
     codigo: "HOME P4",
     nombre: "Fiber para pantallas",
     categoria: "Cristales, gafas y pantallas",
+    etiqueta: "Cristales y pantallas",
     medida: "20 × 15 cm",
     colores: ["Gris coralino"],
     resumen: "Cuidado delicado para pantallas y monitores.",

@@ -57,7 +57,7 @@ export default function TarjetaProducto({
 
       <div className="flex flex-1 flex-col p-5">
         <span className="mb-1 text-[10px] font-extrabold uppercase tracking-widest text-[#087D63]">
-          {p.categoria} · {p.codigo}
+          {p.etiqueta ?? p.categoria} · {p.codigo}
         </span>
         <h3 className="mb-1 font-display text-lg font-bold leading-snug text-[#1B3A7A]">
           {p.nombre}
@@ -98,7 +98,7 @@ export default function TarjetaProducto({
           ) : (
           <button
             onPointerDown={() =>
-              addItem({ name: nombrePedido, category: `Green Fiber · ${p.categoria}`, img: imgCarrito })
+              addItem({ name: nombrePedido, category: `Green Fiber · ${p.etiqueta ?? p.categoria}`, img: imgCarrito })
             }
             style={{ touchAction: "manipulation" }}
             className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#087D63] py-2.5 text-sm font-bold text-white transition-all duration-200 hover:scale-[1.02] hover:bg-[#0a9677] hover:shadow-[0_6px_20px_rgba(8,125,99,0.45)]"
