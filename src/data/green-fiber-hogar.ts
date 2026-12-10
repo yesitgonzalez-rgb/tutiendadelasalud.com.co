@@ -911,7 +911,7 @@ export const productosHogar: Producto[] = [
     medida: "20 × 16 cm",
     colores: ["Azul"],
     resumen: "Limpieza, brillo y esplendor sin recurrir a productos químicos.",
-    precio: 19500,
+    precio: 32500,
     destacados: ["Parte suave para la grasa y restos de comida", "Parte dura para la suciedad acumulada", "Sirve para metal, esmalte y plástico"],
     descripcion: [
       "Un fiber de doble cara puede dar limpieza, brillo y esplendor sin recurrir al uso de productos químicos: la parte suave se encarga de la grasa y los restos de comida, mientras que la parte dura elimina de forma eficaz la suciedad acumulada.",
@@ -1054,6 +1054,7 @@ export const productosHogar: Producto[] = [
     medida: "40 × 30 cm",
     colores: ["Verde"],
     resumen: "Da brillo y esplendor como último paso de la limpieza.",
+    precio: 45500,
     destacados: ["Limpia y pule superficies brillantes, cromadas y metálicas", "Ideal para superficies delicadas que no se deben humedecer", "Sirve para limpieza en seco"],
     descripcion: [
       "Cuando se termina la limpieza general, siempre queda un último paso: dar brillo y esplendor. El fiber de pulido limpia y pule superficies brillantes, cromadas y metálicas.",
