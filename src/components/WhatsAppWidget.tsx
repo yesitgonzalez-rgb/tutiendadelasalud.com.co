@@ -21,7 +21,7 @@ const FLOWS: Record<string, Flow> = {
   bienestar: {
     label: "💚 Bienestar y nutrición",
     botReply:
-      "¡Con gusto! En Bienestar Integral encuentras suplementos, bebidas funcionales y la línea Ganoterapia con Reishi Gano. Cuéntame tu objetivo y te oriento. Ojo: no reemplazan un tratamiento; si tienes una condición o tomas medicamentos, consulta primero a tu médico 💚",
+      "¡Con gusto! En Bienestar Integral encuentras suplementos y nutrición celular. Cuéntame tu objetivo y te oriento. Ojo: no reemplazan un tratamiento; si tienes una condición o tomas medicamentos, consulta primero a tu médico 💚",
     waMsg: "Hola Yesit! Quiero conocer los productos de Bienestar Integral. ¿Qué me recomiendas según mi objetivo? 💚",
     links: [
       { label: "Ver Bienestar Integral", href: "/#celion" },
@@ -55,19 +55,11 @@ const FLOWS: Record<string, Flow> = {
   familia: {
     label: "👨‍👩‍👧 Para mi familia",
     botReply:
-      "¡Qué bueno que cuides a tu familia! Tenemos opciones para niños y para adultos mayores. Cuéntame las edades y te oriento; si hay alguna condición de salud, lo mejor es consultarlo también con su médico 💚",
+      "¡Qué bueno que cuides a tu familia! Para los niños contamos con opciones de higiene bucal infantil, y también tenemos productos para adultos mayores. Cuéntame las edades y te oriento; si hay alguna condición de salud, lo mejor es consultarlo también con su médico 💚",
     waMsg: "Hola Yesit! Estoy buscando productos para mi familia. ¿Qué me recomiendas según las edades? 🌿",
     links: [
       { label: "Ver Bienestar Integral", href: "/#celion" },
-      { label: "Ver combos y kits", href: "/#combos" },
     ],
-  },
-  combos: {
-    label: "🎁 Combos y kits",
-    botReply:
-      "Los combos son una forma práctica de armar tu pedido. Mira los disponibles y, si quieres uno a tu medida, te ayudo por WhatsApp 🎁",
-    waMsg: "Hola Yesit! Quiero armar un combo. ¿Qué opciones tienen? 🎁",
-    links: [{ label: "Ver combos y kits", href: "/#combos" }],
   },
   asesoria: {
     label: "💬 Hablar con un asesor",

@@ -874,9 +874,9 @@ export default function Home() {
       `}</style>
 
       {/* ══════════════════════════════════════════════════ */}
-      {/* KITS & COMBOS                                   */}
+      {/* KITS & COMBOS (oculto: incluye productos que ya no se venden) */}
       {/* ══════════════════════════════════════════════════ */}
-      <section id="combos" className="py-24 bg-white scroll-mt-20">
+      <section id="combos" className="py-24 bg-white scroll-mt-20 hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <div className="inline-flex items-center gap-2 bg-[#3ED9C4]/10 border border-[#3ED9C4]/30 text-[#1B3A7A] text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full mb-4">
@@ -1115,11 +1115,10 @@ export default function Home() {
               Zona Infantil
             </div>
             <h2 className="font-display font-bold text-[#1B3A7A] text-4xl md:text-5xl mt-2 mb-4">
-              Crecimiento y bienestar infantil.
+              Higiene y cuidado bucal infantil.
             </h2>
             <p className="text-[#374151] max-w-xl mx-auto text-lg leading-relaxed">
-              Nutrición y hábitos diarios pensados para apoyar su crecimiento,
-              energía y defensas naturales. Seguros, naturales, para toda edad.
+              Hábitos diarios de higiene para cuidar la sonrisa de los más pequeños.
             </p>
           </div>
 
@@ -1160,7 +1159,7 @@ export default function Home() {
                   <div className="flex flex-col gap-2 mt-auto">
                     <AddToCartButton
                       name={p.name}
-                      category="Nutrición Infantil"
+                      category="Higiene Bucal Infantil"
                       img={p.img}
                     />
                     <a
@@ -1230,7 +1229,7 @@ export default function Home() {
             Línea Dermocosmética
           </h3>
           <p className="text-[#374151] text-sm mb-10 max-w-xl">
-            Aceites, geles y labiales con extracto de Ganoderma. Cuidado que se siente diferente.
+            Geles y shampoos con turmalina. Cuidado que se siente diferente.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {cuidadoPersonal.slice(2).map((p) => (
@@ -1253,7 +1252,7 @@ export default function Home() {
             Jabones Naturales
           </h3>
           <p className="text-[#374151] text-sm mb-10 max-w-xl">
-            Jabones artesanales con minerales, extractos naturales y Ganoderma. Limpieza profunda que cuida tu piel sin agresivos químicos.
+            Jabones artesanales con minerales y extractos naturales. Limpieza profunda que cuida tu piel sin agresivos químicos.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
             {jabones.slice(1).map((p) => (
@@ -1299,7 +1298,7 @@ export default function Home() {
             Salud Oral
           </h3>
           <p className="text-[#374151] text-sm mb-10 max-w-xl">
-            Pastas dentales con turmalina, Ganoderma e ingredientes naturales. Blanqueamiento, remineralización y protección sin flúor.
+            Pastas dentales con turmalina e ingredientes naturales. Blanqueamiento, remineralización y protección sin flúor.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {saludOral.filter((_, i) => i !== 3).map((p) => (
