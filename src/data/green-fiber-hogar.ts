@@ -1086,6 +1086,7 @@ export const productosHogar: Producto[] = [
     medida: "15 × 15 cm",
     colores: ["Gris"],
     resumen: "Una visión clara de lo que te rodea.",
+    precio: 22000,
     destacados: ["Limpieza suave y excelente pulido", "No deja manchas, pelusas ni rayas", "Para gafas de lectura y de sol"],
     descripcion: [
       "La superficie lisa de este producto ofrece una suave limpieza y un excelente pulido de tus gafas sin dejar manchas, pelusas ni rayas.",
