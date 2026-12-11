@@ -3,6 +3,7 @@ import Link from "next/link";
 import ProductCard from "@/components/ProductCard";
 import WhatsAppWidget from "@/components/WhatsAppWidget";
 import BannerSlider from "@/components/BannerSlider";
+import PapaNoelNavidad from "@/components/PapaNoelNavidad";
 import LogoTicker from "@/components/LogoTicker";
 import DescubreGreenFiber from "@/components/green-fiber/DescubreGreenFiber";
 import CelionCard from "@/components/CelionCard";
@@ -717,6 +718,7 @@ export default function Home() {
 
       {/* ── SLIDER PROMOCIONAL ── */}
       <div className="pt-20">
+        <PapaNoelNavidad />
         <BannerSlider />
       </div>
 
