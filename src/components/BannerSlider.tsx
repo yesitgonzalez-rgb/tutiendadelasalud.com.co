@@ -5,7 +5,16 @@ import Image from "next/image";
 
 const WA = "https://wa.me/573203358826";
 
-const slides = [
+export type Slide = {
+  desktop: string;
+  mobile: string;
+  alt: string;
+  waMsg?: string;
+  /** Enlace interno; si no hay, el banner abre WhatsApp con `waMsg`. */
+  href?: string;
+};
+
+const slidesHome: Slide[] = [
   {
     desktop: "/images/slider-familia-leyendo.webp",
     mobile: "/images/slider-familia-leyendo.webp",
@@ -32,15 +41,22 @@ const slides = [
   },
 ];
 
-const N = slides.length;
 const DURACION = 800; // ms de cada desplazamiento
 const PAUSA = 6000; // ms entre banners
 
 // Proporción real (ancho / alto) de cada imagen: el alto del banner se ajusta suavemente, sin recortar nada.
-const proporcionDesktop = (s: (typeof slides)[number]) =>
+const proporcionDesktop = (s: Slide) =>
   s.desktop.includes("stemrenu") ? 2.878 : s.desktop.includes("planeta") ? 2.981 : 3.0;
 
-export default function BannerSlider() {
+type Props = {
+  slides?: Slide[];
+  /** Para banners con texto en los bordes: en pantallas angostas quedan solo los puntos. */
+  flechasSoloEscritorio?: boolean;
+};
+
+export default function BannerSlider({ slides = slidesHome, flechasSoloEscritorio = false }: Props) {
+  const flecha = flechasSoloEscritorio ? "hidden lg:flex" : "flex";
+  const N = slides.length;
   // Pista con una copia del primer banner al final: permite rotar siempre hacia adelante sin saltos.
   const [idx, setIdx] = useState(0);
   const [conTransicion, setConTransicion] = useState(true);
@@ -63,7 +79,7 @@ export default function BannerSlider() {
       }
       ocupado.current = false;
     }, DURACION + 40);
-  }, []);
+  }, [N]);
 
   const siguiente = useCallback(() => {
     if (ocupado.current) return;
@@ -85,12 +101,12 @@ export default function BannerSlider() {
     } else {
       mover(idx - 1);
     }
-  }, [idx, mover]);
+  }, [idx, mover, N]);
 
   const irA = useCallback((i: number) => {
     if (ocupado.current || i === idx % N) return;
     mover(i);
-  }, [idx, mover]);
+  }, [idx, mover, N]);
 
   useEffect(() => {
     const t = setInterval(() => {
@@ -125,8 +141,8 @@ export default function BannerSlider() {
           {pistaSlides.map((slide, i) => (
             <a
               key={i}
-              href={`${WA}?text=${encodeURIComponent(slide.waMsg)}`}
-              target="_blank"
+              href={slide.href ?? `${WA}?text=${encodeURIComponent(slide.waMsg ?? "")}`}
+              target={slide.href ? undefined : "_blank"}
               rel="noopener noreferrer"
               className="block h-full w-full shrink-0"
               aria-hidden={i === N ? true : undefined}
@@ -175,14 +191,14 @@ export default function BannerSlider() {
       <button
         onClick={anterior}
         aria-label="Anterior"
-        className="absolute left-3 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/70 text-xl font-light text-gray-700 shadow-md backdrop-blur-sm transition-all hover:bg-white sm:h-11 sm:w-11"
+        className={`${flecha} absolute left-3 top-1/2 z-10 h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/70 text-xl font-light text-gray-700 shadow-md backdrop-blur-sm transition-all hover:bg-white sm:h-11 sm:w-11`}
       >
         ‹
       </button>
       <button
         onClick={siguiente}
         aria-label="Siguiente"
-        className="absolute right-3 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/70 text-xl font-light text-gray-700 shadow-md backdrop-blur-sm transition-all hover:bg-white sm:h-11 sm:w-11"
+        className={`${flecha} absolute right-3 top-1/2 z-10 h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/70 text-xl font-light text-gray-700 shadow-md backdrop-blur-sm transition-all hover:bg-white sm:h-11 sm:w-11`}
       >
         ›
       </button>

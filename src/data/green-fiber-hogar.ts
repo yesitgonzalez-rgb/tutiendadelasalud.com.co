@@ -1121,6 +1121,7 @@ export const productosHogar: Producto[] = [
     medida: "20 × 15 cm",
     colores: ["Gris coralino"],
     resumen: "Cuidado delicado para pantallas y monitores.",
+    precio: 32500,
     destacados: ["Elimina manchas, huellas dactilares, polvo y suciedad", "No daña la superficie", "Parte de felpa y parte lisa para pulir"],
     descripcion: [
       "Elimina eficazmente las manchas, huellas dactilares, polvo y suciedad sin dañar la superficie. La parte de felpa elimina suavemente la suciedad, mientras que la parte lisa pule de forma perfecta.",
@@ -1179,6 +1180,7 @@ export const productosHogar: Producto[] = [
     categoria: "Kits",
     colores: [],
     resumen: "Kit para la limpieza del cuarto de baño.",
+    precio: 169000,
     destacados: ["Pensado para la limpieza del cuarto de baño"],
     descripcion: [
       "El kit Bathroom cleaning está destinado para la limpieza del cuarto de baño.",

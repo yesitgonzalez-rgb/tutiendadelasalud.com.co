@@ -2,11 +2,34 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import BannerSlider, { type Slide } from "@/components/BannerSlider";
 
 export const metadata: Metadata = {
   title: "Green Fiber | Tu Tienda de la Salud",
   description: "Conoce las familias Green Fiber: Home, Care, Auto y Mop.",
 };
+
+const BANNERS = "/images/green-fiber/inicio/banner";
+const banners: Slide[] = [
+  {
+    desktop: `${BANNERS}-promocion.webp`,
+    mobile: `${BANNERS}-promocion.webp`,
+    alt: "Promoción especial Green Fiber: 20% de descuento por compras superiores a $350.000",
+    waMsg: "Hola Yesit! Vi la promoción Green Fiber del 20% de descuento por compras superiores a $350.000 y quiero más información.",
+  },
+  {
+    desktop: `${BANNERS}-cambios.webp`,
+    mobile: `${BANNERS}-cambios.webp`,
+    alt: "Green Fiber, pequeños cambios que trascienden generaciones. Genera ingresos adicionales: ¡Únete hoy!",
+    waMsg: "Hola Yesit! Vi el banner Green Fiber y quiero saber cómo unirme.",
+  },
+  {
+    desktop: `${BANNERS}-tecnologia.webp`,
+    mobile: `${BANNERS}-tecnologia.webp`,
+    alt: "Green Fiber Home P1, fibra para cristal, espejos y ventanas. Tecnología patentada",
+    href: "/green-fiber/hogar#home-p1-verde",
+  },
+];
 
 // Punto de entrada a las líneas Green Fiber. Los productos viven en la página de cada familia.
 const familias = [
@@ -54,6 +77,8 @@ function Titulo({ nombre }: { nombre: string }) {
 export default function GreenFiberPage() {
   return (
     <div className="min-h-screen bg-[#F3F8F6] pt-20">
+      <BannerSlider slides={banners} flechasSoloEscritorio />
+
       <header className="bg-[#087D63] text-white">
         <div className="mx-auto max-w-7xl px-4 py-14 text-center sm:px-6 lg:px-8 lg:py-20">
           <Link href="/" className="mb-4 inline-block text-sm font-semibold text-white/80 hover:text-white">
