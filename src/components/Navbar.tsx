@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Menu, X, MessageCircle, ShoppingCart } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import NavDropdown, { type ItemMenu } from "@/components/NavDropdown";
+import Buscador from "@/components/Buscador";
 
 // Destinos reales del sitio. Los menús desplegables llevan `items`; el resto son enlaces simples.
 const HOGAR = "/green-fiber/hogar";
@@ -109,6 +110,8 @@ export default function Navbar() {
               )
             )}
 
+            <Buscador className="p-2" />
+
             {/* Carrito */}
             <button
               onClick={openCart}
@@ -127,15 +130,17 @@ export default function Navbar() {
               href="https://wa.me/573203358826"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="Escríbenos por WhatsApp"
               className="flex items-center gap-2 whitespace-nowrap bg-[#25D366] text-white px-3 lg:px-5 py-2.5 rounded-full text-[13px] lg:text-sm font-semibold hover:bg-[#20b858] transition-colors"
             >
               <MessageCircle size={16} />
-              Escríbenos
+              <span className="hidden lg:inline">Escríbenos</span>
             </a>
           </div>
 
           {/* Mobile: carrito + hamburguesa */}
           <div className="md:hidden flex items-center gap-2">
+            <Buscador className="p-3" />
             <button
               onPointerDown={openCart}
               style={{ touchAction: "manipulation" }}
