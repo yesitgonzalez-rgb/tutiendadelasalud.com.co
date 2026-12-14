@@ -1,23 +1,11 @@
 "use client";
-import { useCart, CartItem } from "@/context/CartContext";
+import { useState } from "react";
+import { useCart } from "@/context/CartContext";
+import { MEDIOS_DE_PAGO, mensajePedido, precioDe, resumen, type MedioDePago } from "@/data/pedido";
+import { formatoPrecio } from "@/data/green-fiber-hogar";
+import { IconoPago } from "@/components/MediosDePago";
 import Image from "next/image";
 import { X, Trash2, Plus, Minus, ShoppingBag, MessageCircle } from "lucide-react";
-
-function buildWhatsAppMessage(items: CartItem[]): string {
-  const lines = items.map((item) => `• ${item.name} × ${item.quantity}`);
-  const totalItems = items.reduce((sum, i) => sum + i.quantity, 0);
-  const message = [
-    "Hola Yesit! Quisiera hacer el siguiente pedido desde Tu Tienda de la Salud 🌿",
-    "",
-    "🛍️ *MI PEDIDO*",
-    ...lines,
-    "",
-    `Total: ${totalItems} artículo${totalItems !== 1 ? "s" : ""}`,
-    "",
-    "Por favor indícame el valor y forma de pago. ¡Gracias!",
-  ].join("\n");
-  return encodeURIComponent(message);
-}
 
 export default function CartDrawer() {
   const {
@@ -30,7 +18,9 @@ export default function CartDrawer() {
     totalItems,
   } = useCart();
 
-  const whatsappUrl = `https://wa.me/573203358826?text=${buildWhatsAppMessage(items)}`;
+  const [pago, setPago] = useState<MedioDePago>();
+  const { total, sinPrecio } = resumen(items);
+  const whatsappUrl = `https://wa.me/573203358826?text=${encodeURIComponent(mensajePedido(items, pago))}`;
 
   return (
     <>
@@ -120,6 +110,9 @@ export default function CartDrawer() {
                     <p className="text-[#3ED9C4] text-xs font-medium mt-0.5">
                       {item.category}
                     </p>
+                    <p className="text-sm font-extrabold text-[#1B3A7A]">
+                      {precioDe(item.name) ? formatoPrecio(precioDe(item.name)! * item.quantity) : "Precio por confirmar"}
+                    </p>
 
                     {/* Controles de cantidad */}
                     <div className="flex items-center gap-2 mt-2">
@@ -166,12 +159,38 @@ export default function CartDrawer() {
 
         {/* Footer con checkout */}
         {items.length > 0 && (
-          <div className="px-6 py-5 border-t border-gray-100 space-y-3 bg-white">
+          <div className="px-6 py-3 border-t border-gray-100 space-y-2 bg-white">
             <div className="flex justify-between text-sm text-[#5A6478] mb-1">
               <span>
                 {totalItems} artículo{totalItems !== 1 ? "s" : ""} en tu pedido
               </span>
+              <span className="text-lg font-extrabold text-[#1B3A7A]">
+                {total ? formatoPrecio(total) : "Por confirmar"}
+              </span>
             </div>
+            <p className="text-xs text-[#6B7280]">
+              {total && sinPrecio ? `Hay ${sinPrecio} sin precio, por confirmar. ` : ""}El envío se confirma por WhatsApp.
+            </p>
+
+            <fieldset>
+              <legend className="mb-1.5 text-xs font-bold text-[#1B3A7A]">¿Cómo vas a pagar?</legend>
+              <div className="grid grid-cols-3 gap-2">
+                {MEDIOS_DE_PAGO.map((m) => (
+                  <button
+                    key={m.nombre}
+                    type="button"
+                    aria-pressed={pago === m.nombre}
+                    onClick={() => setPago(m.nombre)}
+                    className={`flex flex-col items-center gap-1 rounded-xl border-2 py-2 text-[11px] font-semibold text-[#1B3A7A] ${
+                      pago === m.nombre ? "border-[#1B3A7A] bg-[#F4F6F9]" : "border-gray-100"
+                    }`}
+                  >
+                    <IconoPago medio={m} />
+                    {m.nombre}
+                  </button>
+                ))}
+              </div>
+            </fieldset>
 
             <a
               href={whatsappUrl}

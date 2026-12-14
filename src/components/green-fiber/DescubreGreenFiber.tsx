@@ -41,8 +41,8 @@ const tarjetas = [
     texto: "Conoce alternativas prácticas para cuidar las superficies que hacen parte de tu día.",
     cta: "Explora soluciones para tu hogar",
     href: "/green-fiber/hogar#cocina",
-    imagen: "/images/green-fiber/inicio/seccion-cocina.webp",
-    alt: "Mujer lavando un plato con una esponja Green Fiber coral",
+    imagen: "/images/green-fiber/inicio/seccion-cocina-s15.webp",
+    alt: "Infografía de la esponja Green Fiber HOME S15 coral para lavar loza, ollas, frutas y verduras",
   },
 ];
 

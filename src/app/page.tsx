@@ -5,6 +5,7 @@ import WhatsAppWidget from "@/components/WhatsAppWidget";
 import BannerSlider from "@/components/BannerSlider";
 import PapaNoelNavidad from "@/components/PapaNoelNavidad";
 import LogoTicker from "@/components/LogoTicker";
+import MediosDePago from "@/components/MediosDePago";
 import DescubreGreenFiber from "@/components/green-fiber/DescubreGreenFiber";
 import CelionCard from "@/components/CelionCard";
 import AddToCartButton from "@/components/AddToCartButton";
@@ -268,6 +269,7 @@ export default function Home() {
 
       {/* ── TICKER DE CERTIFICACIONES ── */}
       <LogoTicker />
+      <MediosDePago />
 
       {/* ══════════════════════════════════════════════════ */}
       {/* INTRO LABORATORIOS                              */}
