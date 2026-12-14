@@ -809,7 +809,7 @@ export default function Home() {
                   </p>
                   <div className="flex items-center gap-2 mb-4 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-4 py-2 w-fit">
                     <span className="text-[#F26010] font-extrabold text-sm">✦</span>
-                    <span className="text-white font-extrabold text-sm">Desde $280.000</span>
+                    <span className="text-white font-extrabold text-sm">Desde $308.000</span>
                     <span className="text-white/60 text-xs">COP</span>
                   </div>
                   <a
@@ -879,6 +879,21 @@ export default function Home() {
       {/* Subcategoría: Jugos & Infusiones */}
       <section className="py-10 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <a
+            href={`https://wa.me/573203358826?text=${encodeURIComponent("Hola Yesit! Vi el banner de Multydrink y quiero más información.")}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block mb-8 rounded-2xl overflow-hidden shadow-md"
+          >
+            <Image
+              src="/images/banner-multydrink.webp"
+              alt="Multydrink, nutrición inteligente para tu cuerpo: 10% de descuento por compras superiores a $135.000"
+              width={2172}
+              height={724}
+              className="w-full h-auto"
+              sizes="(max-width: 1280px) 100vw, 1216px"
+            />
+          </a>
           <div className="flex items-center gap-3 mb-3">
             <Leaf size={18} className="text-[#3ED9C4]" />
             <span className="text-[#3ED9C4] font-bold text-xs uppercase tracking-widest">
