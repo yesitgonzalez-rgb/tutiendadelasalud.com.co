@@ -1152,7 +1152,7 @@ export default function Home() {
               </a>
               {/* TikTok */}
               <a
-                href="https://www.tiktok.com/tiktokstudio"
+                href="https://www.tiktok.com/@tutiendadelasalud.co"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="TikTok de Tu Tienda de la Salud"
