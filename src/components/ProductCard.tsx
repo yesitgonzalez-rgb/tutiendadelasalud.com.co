@@ -17,6 +17,8 @@ interface ProductCardProps {
   img: string;
   badge?: string;
   price?: string;
+  /** El precio ya es el final: no se le suma el 10%. */
+  sinRecargo?: boolean;
 }
 
 export default function ProductCard({
@@ -26,6 +28,7 @@ export default function ProductCard({
   img,
   badge,
   price,
+  sinRecargo,
 }: ProductCardProps) {
   const { addItem } = useCart();
 
@@ -72,12 +75,12 @@ export default function ProductCard({
           </p>
         )}
 
-        {/* Precio con incremento del 10% */}
+        {/* Precio con incremento del 10%, salvo que ya sea el final */}
         {price && (
           <div className="flex items-center gap-2 mb-3 px-3 py-2 bg-[#F4F6F9] rounded-xl">
             <span className="text-[#3ED9C4] text-sm font-extrabold">✦</span>
             <span className="text-[#1B3A7A] font-extrabold text-sm">
-              Desde ${applyMarkup(price)}
+              Desde ${sinRecargo ? price : applyMarkup(price)}
             </span>
             <span className="text-[#6B7280] text-xs">COP</span>
           </div>

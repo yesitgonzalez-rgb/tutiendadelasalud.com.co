@@ -139,6 +139,7 @@ const bebidasLiquidas = [
     img: "/images/bebida-multydrink.png",
     badge: "Premium",
     price: "112.000",
+    sinRecargo: true,
   },
   {
     name: "Apple Juice Drink",
