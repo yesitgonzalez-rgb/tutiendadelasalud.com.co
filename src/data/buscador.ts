@@ -9,6 +9,8 @@ export type Resultado = {
   img?: string;
   precio?: string;
   href: string;
+  /** Cómo entra al carrito. Falta si primero hay que elegir color o está agotado. */
+  pedido?: { name: string; category: string; img: string };
   /** Texto normalizado donde se busca. */
   texto: string;
   /** Nombre normalizado, para mostrar primero las coincidencias en el nombre. */
@@ -44,6 +46,7 @@ const deInicio = (lista: Ficha[], categoria: string): Resultado[] =>
     img: p.img,
     precio: precioInicio(p.price, p.sinRecargo),
     href: `/#${home.idProducto(p.name)}`,
+    pedido: p.img ? { name: p.name, category: p.category ?? categoria, img: p.img } : undefined,
     clave: normalizar(p.name),
     texto: normalizar([p.name, categoria, p.category, p.desc, p.subtitle, p.tagline].filter(Boolean).join(" ")),
   }));
@@ -59,6 +62,10 @@ const deGreenFiber: Resultado[] = productosHogar.map((p) => {
     img: foto?.src,
     precio: MOSTRAR_PRECIOS && p.precio ? formatoPrecio(p.precio) : undefined,
     href: `/green-fiber/${pagina}#${p.id}`,
+    pedido:
+      !p.agotado && p.colores.length < 2 && foto
+        ? { name: `${p.nombre} ${p.codigo}`, category: `Green Fiber · ${p.etiqueta ?? p.categoria}`, img: foto.src }
+        : undefined,
     clave: normalizar(nombre),
     texto: normalizar(
       ["green fiber fibra limpieza", nombre, p.etiqueta ?? p.categoria, p.resumen].join(" "), // sin colores: «café» traería fibras de ese color

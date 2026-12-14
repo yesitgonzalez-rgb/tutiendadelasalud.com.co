@@ -2,7 +2,11 @@
 
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { useCart } from "@/context/CartContext";
+import { buscar, normalizar } from "@/data/buscador";
+import { RAIZ, AVISO_SALUD, TEMA_DE_SALUD, sugerencias, recomendable, type Nodo, type Sugerencia } from "@/data/asistente";
 
 const WA_URL = "https://wa.me/573203358826";
 
@@ -14,98 +18,84 @@ function IconWhatsApp({ size = 20 }: { size?: number }) {
   );
 }
 
-type FlowLink = { label: string; href: string };
-type Flow = { label: string; botReply: string; waMsg: string; links: FlowLink[] };
+const OPCION =
+  "text-left bg-white border-2 border-[#1B3A7A]/20 text-[#1B3A7A] text-xs font-semibold px-3 py-2.5 rounded-xl hover:bg-[#1B3A7A] hover:text-white hover:border-[#1B3A7A] transition-all duration-200 shadow-sm";
 
-const FLOWS: Record<string, Flow> = {
-  bienestar: {
-    label: "💚 Bienestar y nutrición",
-    botReply:
-      "¡Con gusto! En Bienestar Integral encuentras suplementos y nutrición celular. Cuéntame tu objetivo y te oriento. Ojo: no reemplazan un tratamiento; si tienes una condición o tomas medicamentos, consulta primero a tu médico 💚",
-    waMsg: "Hola Yesit! Quiero conocer los productos de Bienestar Integral. ¿Qué me recomiendas según mi objetivo? 💚",
-    links: [
-      { label: "Ver Bienestar Integral", href: "/#celion" },
-      { label: "Ver Energía natural", href: "/#energia" },
-    ],
-  },
-  cuidado: {
-    label: "🌸 Cuidado personal",
-    botReply:
-      "¡Claro! En Cuidado Personal tenemos jabones naturales, bloqueadores solares, salud oral e higiene bucal. Elige la sección que quieres ver 🌸",
-    waMsg: "Hola Yesit! Busco productos de Cuidado Personal. ¿Qué me recomiendas? 🌸",
-    links: [
-      { label: "Ver Cuidado Personal", href: "/#cuidado" },
-      { label: "Jabones naturales", href: "/#jabones-naturales" },
-      { label: "Bloqueadores solares", href: "/#bloqueadores-solares" },
-      { label: "Salud oral e higiene bucal", href: "/#salud-oral" },
-    ],
-  },
-  greenfiber: {
-    label: "🧽 Green Fiber (limpieza)",
-    botReply:
-      "¡Buena elección! Green Fiber son microfibras para limpiar sin químicos agresivos. ¿Qué quieres limpiar? HOME es para casa y cocina, MOP para pisos, CARE para cuidado personal y AUTO para el vehículo 🧽",
-    waMsg: "Hola Yesit! Me interesan las fibras Green Fiber. ¿Cuál me recomiendas según lo que quiero limpiar? 🧽",
-    links: [
-      { label: "HOME · casa y cocina", href: "/green-fiber/hogar" },
-      { label: "MOP · mopas y pisos", href: "/green-fiber/hogar#mopas" },
-      { label: "CARE · cuidado personal", href: "/green-fiber/care" },
-      { label: "AUTO · pulido del vehículo", href: "/green-fiber/auto" },
-    ],
-  },
-  familia: {
-    label: "👨‍👩‍👧 Para mi familia",
-    botReply:
-      "¡Qué bueno que cuides a tu familia! Para los niños contamos con opciones de higiene bucal infantil, y también tenemos productos para adultos mayores. Cuéntame las edades y te oriento; si hay alguna condición de salud, lo mejor es consultarlo también con su médico 💚",
-    waMsg: "Hola Yesit! Estoy buscando productos para mi familia. ¿Qué me recomiendas según las edades? 🌿",
-    links: [
-      { label: "Ver Bienestar Integral", href: "/#celion" },
-    ],
-  },
-  asesoria: {
-    label: "💬 Hablar con un asesor",
-    botReply:
-      "Soy un asesor virtual y te ayudo a ubicar productos. Para dudas de salud, precios, disponibilidad o pedidos especiales, lo mejor es hablar directamente con Yesit por WhatsApp; él te atiende personalmente 🙌",
-    waMsg: "Hola Yesit! Me gustaría recibir asesoría personalizada sobre los productos de la tienda. 💬",
-    links: [],
-  },
-};
+function Burbuja({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="flex items-end gap-2">
+      <div className="w-7 h-7 rounded-full bg-[#1B3A7A] flex items-center justify-center flex-shrink-0">
+        <span className="text-white text-[10px] font-bold">Y</span>
+      </div>
+      <div className="bg-white rounded-2xl rounded-tl-sm px-4 py-3 shadow-sm max-w-[85%] text-gray-700 text-sm leading-relaxed">
+        {children}
+      </div>
+    </div>
+  );
+}
 
-type FlowKey = keyof typeof FLOWS;
+const Mensaje = ({ texto }: { texto: string }) => (
+  <div className="flex justify-end">
+    <div className="bg-[#DCF8C6] rounded-2xl rounded-tr-sm px-4 py-2.5 shadow-sm max-w-[80%]">
+      <p className="text-[#1B3A7A] text-sm">{texto}</p>
+    </div>
+  </div>
+);
 
 export default function WhatsAppWidget() {
   const [open, setOpen] = useState(false);
-  const [selected, setSelected] = useState<FlowKey | null>(null);
-  const [typing, setTyping] = useState(false);
-  const [showReply, setShowReply] = useState(false);
-  const bottomRef = useRef<HTMLDivElement>(null);
-  const { isOpen: cartOpen } = useCart();
+  const [camino, setCamino] = useState<Nodo[]>([]);
+  const [escrito, setEscrito] = useState("");
+  const [consulta, setConsulta] = useState("");
+  const [visibles, setVisibles] = useState(3);
+  const ultimoRef = useRef<HTMLDivElement>(null);
+  const ruta = usePathname();
+  const { isOpen: cartOpen, openCart, addItem, items, totalItems } = useCart();
 
+  // Muestra el comienzo de la última respuesta.
   useEffect(() => {
-    if (open) bottomRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [open, showReply, typing]);
+    if (open) ultimoRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }, [open, camino, consulta]);
 
-  const handleSelect = (key: FlowKey) => {
-    setSelected(key);
-    setTyping(true);
-    setShowReply(false);
-    setTimeout(() => {
-      setTyping(false);
-      setShowReply(true);
-    }, 1600);
+  const nodo = camino[camino.length - 1] ?? RAIZ;
+  const deSalud = consulta !== "" && TEMA_DE_SALUD.test(normalizar(consulta));
+  const lista: Sugerencia[] = consulta
+    ? deSalud
+      ? []
+      : buscar(consulta).filter(recomendable)
+    : sugerencias(nodo.productos ?? []);
+
+  const reiniciar = (nuevo: Nodo[]) => {
+    setCamino(nuevo);
+    setConsulta("");
+    setVisibles(3);
   };
 
-  const handleClose = () => {
-    setOpen(false);
-    setTimeout(() => {
-      setSelected(null);
-      setTyping(false);
-      setShowReply(false);
-    }, 300);
+  const enviar = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!escrito.trim()) return;
+    setConsulta(escrito.trim());
+    setEscrito("");
+    setVisibles(3);
   };
 
-  const waTarget = selected
-    ? `${WA_URL}?text=${encodeURIComponent(FLOWS[selected].waMsg)}`
-    : `${WA_URL}?text=${encodeURIComponent("Hola Yesit! Vi tu tienda de salud y me gustaría recibir más información. 🌿")}`;
+  const handleClose = () => setOpen(false);
+
+  // Si el producto está en la página abierta, baja hasta él.
+  const ver = (e: React.MouseEvent, p: Sugerencia) => {
+    handleClose();
+    if (p.href.split("#")[0] !== ruta) return;
+    e.preventDefault();
+    window.history.replaceState(null, "", p.href);
+    document.getElementById(p.id)?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  // El mensaje a Yesit lleva lo que la persona buscaba.
+  const busca = consulta || camino.map((n) => n.opcion.replace(/^[^\p{L}]+/u, "")).join(" > ");
+  const mensaje = busca
+    ? `Hola Yesit! Estoy buscando: ${busca}. ¿Me ayudas a elegir y me confirmas disponibilidad? 🌿`
+    : "Hola Yesit! Vi tu tienda de salud y me gustaría recibir más información. 🌿";
+  const waTarget = `${WA_URL}?text=${encodeURIComponent(mensaje)}`;
 
   // Ocultar widget cuando el carrito está abierto para no tapar sus botones
   if (cartOpen) return null;
@@ -115,7 +105,8 @@ export default function WhatsAppWidget() {
 
       {/* ── Popup chat ── */}
       <div
-        className={`w-80 bg-white rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.18)] overflow-hidden transition-all duration-300 origin-bottom-right pointer-events-auto ${
+        inert={!open}
+        className={`w-80 max-w-[calc(100vw-2rem)] bg-white rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.18)] overflow-hidden transition-all duration-300 origin-bottom-right pointer-events-auto ${
           open
             ? "opacity-100 scale-100 translate-y-0"
             : "opacity-0 scale-90 translate-y-4 pointer-events-none"
@@ -144,109 +135,123 @@ export default function WhatsAppWidget() {
         </div>
 
         {/* Área de conversación */}
-        <div className="bg-[#ECE5DD] px-4 py-4 flex flex-col gap-3 max-h-72 overflow-y-auto">
+        <div className="bg-[#ECE5DD] px-4 py-4 flex flex-col gap-3 max-h-[45dvh] overflow-y-auto overscroll-contain">
+          {camino.length === 0 && !consulta && (
+            <Burbuja>
+              <p className="text-[#1B3A7A] font-semibold">👋 ¡Hola! Soy Yesit, tu asesor virtual.</p>
+            </Burbuja>
+          )}
 
-          {/* Mensaje inicial */}
-          <div className="flex items-end gap-2">
-            <div className="w-7 h-7 rounded-full bg-[#1B3A7A] flex items-center justify-center flex-shrink-0">
-              <span className="text-white text-[10px] font-bold">Y</span>
+          {(consulta || camino.length > 0) && (
+            <div ref={ultimoRef} className="scroll-mt-2">
+              <Mensaje texto={consulta || nodo.opcion} />
             </div>
-            <div className="bg-white rounded-2xl rounded-tl-sm px-4 py-3 shadow-sm max-w-[85%]">
-              <p className="text-[#1B3A7A] text-sm leading-relaxed font-semibold">
-                👋 ¡Hola! Soy Yesit, tu asesor virtual.
-              </p>
-              <p className="text-gray-600 text-sm leading-relaxed mt-1">
-                Cuéntame qué te interesa y te guío 🌿
-              </p>
-              <p className="text-gray-400 text-[10px] mt-1.5 text-right">ahora</p>
-            </div>
-          </div>
+          )}
 
-          {/* Opciones de respuesta rápida */}
-          {!selected && (
+          <Burbuja>
+            {consulta
+              ? deSalud
+                ? AVISO_SALUD
+                : lista.length
+                  ? "Esto es lo que encontré:"
+                  : "No encontré ese producto. Pregúntale a Yesit por WhatsApp y te ayuda."
+              : nodo.pregunta}
+          </Burbuja>
+
+          {!consulta && nodo.hijos && (
             <div className="flex flex-col gap-2 ml-9">
-              {(Object.entries(FLOWS) as [FlowKey, Flow][]).map(([key, flow]) => (
-                <button
-                  key={key}
-                  onClick={() => handleSelect(key)}
-                  className="text-left bg-white border-2 border-[#1B3A7A]/20 text-[#1B3A7A] text-xs font-semibold px-3 py-2.5 rounded-xl hover:bg-[#1B3A7A] hover:text-white hover:border-[#1B3A7A] transition-all duration-200 shadow-sm"
-                >
-                  {flow.label}
+              {nodo.hijos.map((h) => (
+                <button key={h.opcion} type="button" onClick={() => reiniciar([...camino, h])} className={OPCION}>
+                  {h.opcion}
                 </button>
               ))}
             </div>
           )}
 
-          {/* Respuesta del usuario */}
-          {selected && (
-            <div className="flex justify-end">
-              <div className="bg-[#DCF8C6] rounded-2xl rounded-tr-sm px-4 py-2.5 shadow-sm max-w-[80%]">
-                <p className="text-[#1B3A7A] text-sm">{FLOWS[selected].label}</p>
-                <p className="text-gray-400 text-[10px] mt-1 text-right">ahora ✓✓</p>
-              </div>
-            </div>
-          )}
-
-          {/* Indicador escribiendo */}
-          {typing && (
-            <div className="flex items-end gap-2">
-              <div className="w-7 h-7 rounded-full bg-[#1B3A7A] flex items-center justify-center flex-shrink-0">
-                <span className="text-white text-[10px] font-bold">Y</span>
-              </div>
-              <div className="bg-white rounded-2xl rounded-tl-sm px-4 py-3 shadow-sm">
-                <div className="flex items-center gap-1">
-                  <span className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: "0ms" }} />
-                  <span className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: "150ms" }} />
-                  <span className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: "300ms" }} />
+          {lista.slice(0, visibles).map((p) => {
+            const enPedido = items.find((i) => i.name === p.pedido?.name)?.quantity;
+            return (
+              <div key={p.id} className="ml-9 rounded-xl bg-white p-3 shadow-sm">
+                <div className="flex gap-3">
+                  <span className="relative h-14 w-14 flex-shrink-0">
+                    {p.img && <Image src={p.img} alt="" fill sizes="56px" className="object-contain" />}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-xs font-bold leading-snug text-[#1B3A7A]">{p.nombre}</p>
+                    <p className="text-xs font-extrabold text-[#087D63]">{p.precio ?? "Precio por confirmar"}</p>
+                  </div>
+                </div>
+                {p.porque && <p className="mt-1.5 text-xs leading-snug text-gray-600">{p.porque}</p>}
+                <div className="mt-2 flex gap-2">
+                  {p.pedido && (
+                    <button
+                      type="button"
+                      onClick={() => addItem(p.pedido!)}
+                      className="flex-1 rounded-lg bg-[#1B3A7A] py-2 text-xs font-bold text-white"
+                    >
+                      {enPedido ? `En tu pedido (${enPedido}) +1` : "Agregar"}
+                    </button>
+                  )}
+                  <Link
+                    href={p.href}
+                    onClick={(e) => ver(e, p)}
+                    className="flex-1 rounded-lg border-2 border-[#1B3A7A]/20 py-1.5 text-center text-xs font-bold text-[#1B3A7A]"
+                  >
+                    {p.pedido ? "Ver producto" : "Ver y elegir"}
+                  </Link>
                 </div>
               </div>
-            </div>
+            );
+          })}
+
+          {lista.length > visibles && (
+            <button type="button" onClick={() => setVisibles(visibles + 3)} className={`ml-9 ${OPCION}`}>
+              Ver más opciones ({lista.length - visibles})
+            </button>
           )}
 
-          {/* Respuesta de Yesit */}
-          {showReply && selected && (
-            <div className="flex items-end gap-2">
-              <div className="w-7 h-7 rounded-full bg-[#1B3A7A] flex items-center justify-center flex-shrink-0">
-                <span className="text-white text-[10px] font-bold">Y</span>
-              </div>
-              <div className="bg-white rounded-2xl rounded-tl-sm px-4 py-3 shadow-sm max-w-[85%]">
-                <p className="text-gray-700 text-sm leading-relaxed">{FLOWS[selected].botReply}</p>
-                {FLOWS[selected].links.length > 0 && (
-                  <div className="flex flex-col gap-2 mt-3">
-                    {FLOWS[selected].links.map((l) => (
-                      <Link
-                        key={l.href + l.label}
-                        href={l.href}
-                        onClick={handleClose}
-                        className="text-left bg-white border-2 border-[#1B3A7A]/20 text-[#1B3A7A] text-xs font-semibold px-3 py-2.5 rounded-xl hover:bg-[#1B3A7A] hover:text-white hover:border-[#1B3A7A] transition-all duration-200 shadow-sm"
-                      >
-                        {l.label} →
-                      </Link>
-                    ))}
-                  </div>
-                )}
-                <p className="text-gray-400 text-[10px] mt-1.5 text-right">ahora</p>
-              </div>
+          {(consulta || camino.length > 0) && (
+            <div className="ml-9 flex gap-4 text-xs font-semibold text-[#1B3A7A]">
+              <button type="button" onClick={() => reiniciar(consulta ? camino : camino.slice(0, -1))}>← Volver</button>
+              <button type="button" onClick={() => reiniciar([])}>Empezar de nuevo</button>
             </div>
           )}
-
-          <div ref={bottomRef} />
         </div>
 
-        {/* Botón abrir chat */}
-        <div className="bg-white px-4 py-4">
+        <form onSubmit={enviar} className="flex gap-2 border-t border-gray-100 bg-white px-3 py-2">
+          <input
+            value={escrito}
+            onChange={(e) => setEscrito(e.target.value)}
+            placeholder="O escribe lo que buscas…"
+            aria-label="Escribe lo que buscas"
+            className="min-w-0 flex-1 rounded-full bg-[#F4F6F9] px-4 py-2 text-base text-[#1B3A7A] outline-none"
+          />
+          <button type="submit" className="rounded-full bg-[#1B3A7A] px-4 text-xs font-bold text-white">
+            Buscar
+          </button>
+        </form>
+
+        <div className="bg-white px-4 pb-3">
+          {totalItems > 0 && (
+            <button
+              type="button"
+              onClick={openCart}
+              className="mb-2 w-full rounded-xl border-2 border-[#1B3A7A] py-2 text-sm font-bold text-[#1B3A7A]"
+            >
+              Ver mi pedido ({totalItems})
+            </button>
+          )}
           <a
             href={waTarget}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={handleClose}
             className="flex items-center justify-center gap-2 w-full bg-[#25D366] text-white font-bold text-sm py-3 rounded-xl hover:bg-[#1ebe5d] transition-colors shadow-sm"
           >
             <IconWhatsApp size={18} />
-            {showReply ? "¡Continuar con Yesit!" : "Abrir chat"}
+            {busca ? "¡Continuar con Yesit!" : "Abrir chat"}
           </a>
           <p className="text-center text-gray-400 text-[10px] mt-2">
-            Asesoría gratuita · <span className="text-[#1B3A7A] font-semibold">Tu Tienda de la Salud</span>
+            La disponibilidad se confirma por WhatsApp
           </p>
         </div>
       </div>
