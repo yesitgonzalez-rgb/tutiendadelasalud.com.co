@@ -12,9 +12,18 @@ export type Slide = {
   waMsg?: string;
   /** Enlace interno; si no hay, el banner abre WhatsApp con `waMsg`. */
   href?: string;
+  /** Con texto pegado a los lados: en pantallas angostas no se le ponen flechas encima. */
+  bordesConTexto?: boolean;
 };
 
 const slidesHome: Slide[] = [
+  {
+    desktop: "/images/green-fiber/inicio/banner-cambios.webp",
+    mobile: "/images/green-fiber/inicio/banner-cambios.webp",
+    alt: "Green Fiber, pequeños cambios que trascienden generaciones. Genera ingresos adicionales: ¡Únete hoy!",
+    waMsg: "Hola Yesit! Vi el banner Green Fiber y quiero saber cómo unirme.",
+    bordesConTexto: true,
+  },
   {
     desktop: "/images/slider-familia-leyendo.webp",
     mobile: "/images/slider-familia-leyendo.webp",
@@ -55,7 +64,6 @@ type Props = {
 };
 
 export default function BannerSlider({ slides = slidesHome, flechasSoloEscritorio = false }: Props) {
-  const flecha = flechasSoloEscritorio ? "hidden lg:flex" : "flex";
   const N = slides.length;
   // Pista con una copia del primer banner al final: permite rotar siempre hacia adelante sin saltos.
   const [idx, setIdx] = useState(0);
@@ -116,6 +124,7 @@ export default function BannerSlider({ slides = slidesHome, flechasSoloEscritori
   }, [siguiente]);
 
   const actual = idx % N;
+  const flecha = flechasSoloEscritorio || slides[actual].bordesConTexto ? "hidden lg:flex" : "flex";
   const base = slides[altoIdx];
   const pistaSlides = [...slides, slides[0]];
 

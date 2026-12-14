@@ -9,13 +9,31 @@ import { ArrowRight } from "lucide-react";
  */
 const tarjetas = [
   {
-    etiqueta: "Vidrios, gafas y pantallas",
+    etiqueta: "Vidrios y ventanas",
     titulo: "¿Vidrios limpios sin complicaciones?",
     texto: "Descubre una forma práctica de cuidar cristales y superficies delicadas.",
     cta: "Descubre cómo hacerlo",
     href: "/green-fiber/hogar#cristales-gafas-y-pantallas",
-    imagen: "/images/green-fiber/hogar/p1/tarjeta-modelo.webp",
-    alt: "Green Fiber HOME P1, fiber para cristales, espejos y ventanas: brillo perfecto en una sola pasada",
+    imagen: "/images/green-fiber/inicio/seccion-vidrios.webp",
+    alt: "Mujer limpiando una ventana con un paño verde Green Fiber",
+  },
+  {
+    etiqueta: "Gafas",
+    titulo: "Tus lentes, claros y sin huellas.",
+    texto: "Una fibra suave para limpiar en seco gafas de lectura y de sol.",
+    cta: "Conoce la HOME P3",
+    href: "/green-fiber/hogar#home-p3-gris",
+    imagen: "/images/green-fiber/inicio/seccion-gafas.webp",
+    alt: "Green Fiber HOME P3, fiber para gafas, 15 × 15 cm",
+  },
+  {
+    etiqueta: "Pantallas",
+    titulo: "Pantallas limpias y sin marcas.",
+    texto: "Parte de felpa y parte lisa para cuidar computadores, monitores y otras pantallas.",
+    cta: "Conoce la HOME P4",
+    href: "/green-fiber/hogar#home-p4-gris-coralino",
+    imagen: "/images/green-fiber/inicio/seccion-pantallas.webp",
+    alt: "Green Fiber HOME P4, fiber para pantallas, gris coral",
   },
   {
     etiqueta: "Cocina y hogar",
@@ -23,17 +41,8 @@ const tarjetas = [
     texto: "Conoce alternativas prácticas para cuidar las superficies que hacen parte de tu día.",
     cta: "Explora soluciones para tu hogar",
     href: "/green-fiber/hogar#cocina",
-    imagen: "/images/green-fiber/hogar/s6/tarjeta-portada.webp",
-    alt: "Tarjeta Green Fiber Hogar HOME S6 Splitter Sponge, esponja de doble cara para cocina",
-  },
-  {
-    etiqueta: "Pisos y superficies",
-    titulo: "Disfruta cada rincón de tu espacio.",
-    texto: "Descubre cómo facilitar el cuidado diario de tus pisos y superficies.",
-    cta: "Conoce cómo funciona",
-    href: "/green-fiber/hogar#pisos-y-superficies",
-    imagen: "/images/green-fiber/hogar/s14/tarjeta-modelo.webp",
-    alt: "Green Fiber HOME S14 Twist Sponge, esponja de microfibra para sofás y muebles",
+    imagen: "/images/green-fiber/inicio/seccion-cocina.webp",
+    alt: "Mujer lavando un plato con una esponja Green Fiber coral",
   },
 ];
 
@@ -57,7 +66,7 @@ export default function DescubreGreenFiber() {
           </p>
         </div>
 
-        <ul className="mx-auto grid max-w-md grid-cols-1 gap-6 md:max-w-none md:grid-cols-3 lg:gap-8">
+        <ul className="mx-auto grid max-w-md grid-cols-1 gap-6 md:max-w-5xl md:grid-cols-2 lg:gap-8">
           {tarjetas.map((t) => (
             <li key={t.href}>
               <Link
@@ -69,7 +78,7 @@ export default function DescubreGreenFiber() {
                     src={t.imagen}
                     alt={t.alt}
                     fill
-                    sizes="(min-width: 1280px) 400px, (min-width: 768px) 33vw, (min-width: 480px) 448px, 100vw"
+                    sizes="(min-width: 1024px) 496px, (min-width: 768px) 50vw, (min-width: 480px) 448px, 100vw"
                     className="object-contain transition duration-500 group-hover:scale-[1.03]"
                   />
                 </div>
