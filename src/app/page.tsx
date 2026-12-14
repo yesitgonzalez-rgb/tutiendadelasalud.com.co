@@ -269,7 +269,6 @@ export default function Home() {
 
       {/* ── TICKER DE CERTIFICACIONES ── */}
       <LogoTicker />
-      <MediosDePago />
 
       {/* ══════════════════════════════════════════════════ */}
       {/* INTRO LABORATORIOS                              */}
@@ -1120,6 +1119,7 @@ export default function Home() {
                   En línea Lun–Sáb
                 </span>
               </div>
+              <MediosDePago />
             </div>
           </div>
           {/* Redes Sociales */}

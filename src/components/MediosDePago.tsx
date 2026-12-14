@@ -14,22 +14,22 @@ export function IconoPago({ medio }: { medio: (typeof MEDIOS_DE_PAGO)[number] })
   );
 }
 
-/** Franja informativa del inicio. */
+/** Bloque del pie de página, debajo de «Contáctenos». */
 export default function MediosDePago() {
   return (
-    <section aria-label="Medios de pago" className="bg-white py-6">
-      <p className="mb-3 text-center text-xs font-bold uppercase tracking-widest text-[#1B3A7A]">Medios de pago</p>
-      <ul className="flex flex-wrap items-start justify-center gap-6 px-4">
+    <div role="group" aria-label="Medios de pago" className="mt-6">
+      <h4 className="text-white font-display font-bold mb-3">Medios de pago</h4>
+      <ul className="flex flex-wrap items-start gap-4">
         {MEDIOS_DE_PAGO.map((m) => (
           <li key={m.nombre} className="flex flex-col items-center gap-1">
             <IconoPago medio={m} />
-            <span className="text-xs text-[#5A6478]">{m.nombre}</span>
+            <span className="text-xs text-white/60">{m.nombre}</span>
           </li>
         ))}
       </ul>
-      <p className="mt-3 px-4 text-center text-xs text-[#6B7280]">
+      <p className="mt-3 max-w-xs text-xs leading-relaxed text-white/60">
         Haces tu pedido, confirmamos disponibilidad y te enviamos los datos para pagar por WhatsApp.
       </p>
-    </section>
+    </div>
   );
 }
