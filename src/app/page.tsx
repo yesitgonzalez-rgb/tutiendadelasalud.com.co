@@ -20,7 +20,6 @@ import {
   celionProducts,
 } from "@/data/productos-home";
 import {
-  House,
   Leaf,
   Zap,
   Coffee,
@@ -45,27 +44,6 @@ function applyMarkup(priceStr: string): string {
 }
 
 // ─── Datos ────────────────────────────────────────────────────────────────────
-
-const categories = [
-  {
-    icon: <Leaf size={32} className="text-[#3ED9C4]" />,
-    title: "Bienestar Integral",
-    desc: "Nutrición avanzada y energía natural para revitalizar tu organismo desde el interior. Salud que se siente.",
-    href: "#celion",
-  },
-  {
-    icon: <Sparkles size={32} className="text-[#3ED9C4]" />,
-    title: "Cuidado Personal",
-    desc: "Apoya los procesos naturales de limpieza y bienestar. Piel, sonrisa y cuerpo en equilibrio.",
-    href: "#cuidado",
-  },
-  {
-    icon: <House size={32} className="text-[#3ED9C4]" />,
-    title: "Green Fiber",
-    desc: "Micro fibras de alta calidad. Tecnología Japonesa patentada. Durabilidad 2 Años. Una solución, para cada desafío.",
-    href: "/green-fiber",
-  },
-];
 
 const destacados = [
   {
@@ -313,39 +291,6 @@ export default function Home() {
             <MessageCircle size={18} />
             Escríbenos
           </a>
-        </div>
-      </section>
-
-      {/* CATEGORÍAS */}
-      <section id="tienda" className="py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="font-display font-bold text-[#1B3A7A] text-4xl md:text-5xl">
-              ¿Cómo quieres sentirte?
-            </h2>
-            <p className="text-[#5A6478] mt-4 max-w-xl mx-auto text-lg">
-              Cada categoría conecta con un resultado real. Elige el beneficio que tu cuerpo necesita hoy.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {categories.map((cat) => (
-              <a
-                key={cat.title}
-                href={cat.href}
-                className="group bg-[#F4F6F9] rounded-2xl p-8 flex flex-col items-center text-center hover:bg-[#1B3A7A] transition-colors duration-300"
-              >
-                <div className="mb-5 p-4 bg-white rounded-2xl shadow-sm group-hover:bg-[#3ED9C4]/20 transition-colors">
-                  {cat.icon}
-                </div>
-                <h3 className="font-display font-bold text-[#1B3A7A] group-hover:text-white text-xl mb-3 transition-colors">
-                  {cat.title}
-                </h3>
-                <p className="text-[#5A6478] group-hover:text-white/80 text-sm leading-relaxed transition-colors">
-                  {cat.desc}
-                </p>
-              </a>
-            ))}
-          </div>
         </div>
       </section>
 
