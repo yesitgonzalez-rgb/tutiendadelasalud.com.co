@@ -19,13 +19,10 @@ import {
   Star,
   MessageCircle,
   CheckCircle,
-  FlaskConical,
   Users,
   Baby,
   Heart,
-  Gift,
   TrendingUp,
-  Award,
 } from "lucide-react";
 
 // ─── Helper: incremento 10% (formato COP con puntos como miles) ───────────────
@@ -580,48 +577,6 @@ const ninosProducts = [
   },
 ];
 
-const kits = [
-  {
-    name: "Kit Salud Oral Natural",
-    tag: "Más pedido",
-    icon: <Sparkles size={24} className="text-[#3ED9C4]" />,
-    desc: "Protección completa para tu sonrisa. Tres fórmulas naturales que se complementan.",
-    items: [
-      "Ganozhi Toothpaste — Ganoderma",
-      "HGW Turmalina Negra — Remineraliza",
-      "Green World Herbs Fresh Mint — Herbal",
-    ],
-    accentColor: "bg-[#3ED9C4]",
-    textColor: "text-[#1B3A7A]",
-  },
-  {
-    name: "Kit Energía & Bienestar",
-    tag: "Premium",
-    icon: <Zap size={24} className="text-[#3ED9C4]" />,
-    desc: "Tu rutina de bienestar completa. Energía real por la mañana, defensas activas todo el día.",
-    items: [
-      "Lingzhi Black Coffee — Energía",
-      "Reishi Gano RG — Inmunidad",
-      "Spirulina — Nutrición celular",
-    ],
-    accentColor: "bg-[#1B3A7A]",
-    textColor: "text-white",
-  },
-  {
-    name: "Kit Cuidado de la Piel",
-    tag: "Natural",
-    icon: <Leaf size={24} className="text-[#3ED9C4]" />,
-    desc: "Rutina completa para piel limpia y protegida. Del baño a la protección solar.",
-    items: [
-      "Jabón Turmalina SOAT — Antibacteriano",
-      "Jabón Ganozhi — Limpieza natural",
-      "Atomy Sun Stick FPS 50+ — Protección UV",
-    ],
-    accentColor: "bg-green-600",
-    textColor: "text-white",
-  },
-];
-
 const familiaItems = [
   {
     icon: <Baby size={32} className="text-[#3ED9C4]" />,
@@ -786,167 +741,6 @@ export default function Home() {
 
       {/* ── DESCUBRIMIENTO GREEN FIBER ── */}
       <DescubreGreenFiber />
-
-      {/* ── BANNER MUNDIAL 2026 — LEGACY (oculto) ── */}
-      <section className="relative overflow-hidden bg-[#1B3A7A] hidden" aria-label="Promoción Mundial 2026">
-        {/* Ticker superior */}
-        <div className="bg-[#FFD100] py-1.5 overflow-hidden">
-          <div className="flex animate-[marquee_18s_linear_infinite] whitespace-nowrap w-max">
-            {Array.from({ length: 6 }).map((_, i) => (
-              <span key={i} className="text-[#1B3A7A] font-extrabold text-xs uppercase tracking-widest px-8">
-                ⚽ ¡VAMOS COLOMBIA! &nbsp;·&nbsp; MUNDIAL 2026 &nbsp;·&nbsp; 🇨🇴 ¡ARRIBA LA TRI! &nbsp;·&nbsp; 🏆 FIFA WORLD CUP USA·CANADA·MÉXICO &nbsp;·&nbsp;
-              </span>
-            ))}
-          </div>
-        </div>
-
-        {/* Franjas diagonales decorativas */}
-        <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          <div className="absolute -right-20 top-0 bottom-0 w-64 bg-[#FFD100]/10 skew-x-[-8deg]" />
-          <div className="absolute -right-4 top-0 bottom-0 w-32 bg-[#CE1126]/10 skew-x-[-8deg]" />
-          <div className="absolute right-48 top-0 bottom-0 w-16 bg-[#FFD100]/8 skew-x-[-8deg]" />
-        </div>
-
-        {/* Contenido principal */}
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
-
-            {/* Izquierda — Pelota + Bandera */}
-            <div className="flex items-center gap-4 flex-shrink-0">
-              <div className="relative">
-                <span className="text-7xl sm:text-8xl leading-none select-none" role="img" aria-label="balón de fútbol">⚽</span>
-                <span className="absolute -top-2 -right-2 text-3xl animate-bounce" role="img" aria-label="bandera de Colombia">🇨🇴</span>
-              </div>
-              <div className="hidden sm:block">
-                <p className="text-[#FFD100] font-extrabold text-sm uppercase tracking-widest leading-tight">Mundial 2026</p>
-                <p className="text-white font-bold text-lg leading-tight">¡Celebra con salud!</p>
-              </div>
-            </div>
-
-            {/* Centro — Oferta */}
-            <div className="text-center flex-1">
-              <p className="text-[#3ED9C4] font-bold text-xs sm:text-sm uppercase tracking-[0.2em] mb-1">
-                🌿 Promoción especial Mundial
-              </p>
-              <h2 className="text-white font-extrabold text-4xl sm:text-5xl leading-tight tracking-tight">
-                ENVÍO <span className="text-[#FFD100]">GRATIS</span>
-              </h2>
-              <p className="text-white/90 font-bold text-lg sm:text-xl mt-1">
-                en Bogotá 🛵 por compras en combo
-              </p>
-              <p className="text-white/60 text-xs mt-2">
-                NEUROcell · Colágeno Glow · StemRenu · Probióticos · Cafés Lingzhi
-              </p>
-            </div>
-
-            {/* Derecha — CTA */}
-            <div className="flex flex-col items-center gap-3 flex-shrink-0">
-              <div className="flex items-center gap-1">
-                {["🟡","🔵","🔴"].map((c,i) => (
-                  <span key={i} className="text-xl">{c}</span>
-                ))}
-              </div>
-              <a
-                href="https://wa.me/573203358826?text=Hola%20Yesit!%20Vi%20la%20promo%20del%20Mundial%20%F0%9F%8F%86%20Quiero%20armar%20un%20combo%20con%20env%C3%ADo%20gratis%20en%20Bogot%C3%A1%20%F0%9F%87%A8%F0%9F%87%B4"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 bg-[#FFD100] text-[#1B3A7A] font-extrabold text-sm px-6 py-3 rounded-full hover:bg-white transition-all duration-200 shadow-lg hover:shadow-xl hover:-translate-y-0.5 whitespace-nowrap"
-              >
-                ⚽ Pedir mi combo
-              </a>
-              <p className="text-white/50 text-[10px] text-center">
-                Solo Bogotá · Válido durante el Mundial
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Borde inferior en colores Colombia */}
-        <div className="flex h-1">
-          <div className="flex-1 bg-[#FFD100]" />
-          <div className="flex-1 bg-[#1B3A7A]" />
-          <div className="flex-1 bg-[#CE1126]" />
-        </div>
-      </section>
-
-      <style>{`
-        @keyframes marquee {
-          0% { transform: translateX(0); }
-          100% { transform: translateX(-50%); }
-        }
-      `}</style>
-
-      {/* ══════════════════════════════════════════════════ */}
-      {/* KITS & COMBOS (oculto: incluye productos que ya no se venden) */}
-      {/* ══════════════════════════════════════════════════ */}
-      <section id="combos" className="py-24 bg-white scroll-mt-20 hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <div className="inline-flex items-center gap-2 bg-[#3ED9C4]/10 border border-[#3ED9C4]/30 text-[#1B3A7A] text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full mb-4">
-              <Gift size={14} />
-              Combos especiales
-            </div>
-            <h2 className="font-display font-bold text-[#1B3A7A] text-4xl md:text-5xl mt-2 mb-4">
-              Combos que transforman.
-            </h2>
-            <p className="text-[#5A6478] max-w-xl mx-auto text-lg leading-relaxed">
-              Los mejores resultados se logran con rutinas completas. Estos combos son los que más se piden — y los que más funcionan.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {kits.map((kit) => (
-              <div
-                key={kit.name}
-                className="bg-[#F4F6F9] rounded-3xl overflow-hidden flex flex-col shadow-sm hover:shadow-lg transition-shadow"
-              >
-                {/* Cabecera */}
-                <div className={`${kit.accentColor} px-7 pt-7 pb-5`}>
-                  <div className="flex items-center justify-between mb-3">
-                    <div className="bg-white/20 p-2.5 rounded-xl">
-                      {kit.icon}
-                    </div>
-                    <span className={`text-xs font-bold uppercase tracking-widest ${kit.textColor} opacity-80`}>
-                      {kit.tag}
-                    </span>
-                  </div>
-                  <h3 className={`font-display font-bold text-xl ${kit.textColor}`}>
-                    {kit.name}
-                  </h3>
-                </div>
-
-                {/* Cuerpo */}
-                <div className="p-7 flex flex-col flex-1">
-                  <p className="text-[#5A6478] text-sm leading-relaxed mb-5">
-                    {kit.desc}
-                  </p>
-
-                  {/* Lista de productos */}
-                  <ul className="space-y-2 mb-6 flex-1">
-                    {kit.items.map((item) => (
-                      <li key={item} className="flex items-start gap-2 text-sm text-[#1B3A7A]">
-                        <CheckCircle size={15} className="text-[#3ED9C4] flex-shrink-0 mt-0.5" />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-
-                  {/* CTA */}
-                  <a
-                    href={`https://wa.me/573203358826?text=${encodeURIComponent(`Hola Yesit! Me interesa el ${kit.name}. ¿Cuál es el precio del combo? 🛍️`)}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-2 w-full bg-[#1B3A7A] text-white py-3 rounded-xl font-bold text-sm hover:bg-[#3ED9C4] hover:text-[#1B3A7A] transition-colors"
-                  >
-                    <MessageCircle size={15} />
-                    Consultar precio del kit
-                  </a>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* ══════════════════════════════════════════════════ */}
       {/* CELION — NUTRICIÓN CELULAR PREMIUM              */}
