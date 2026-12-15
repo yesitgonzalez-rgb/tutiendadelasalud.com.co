@@ -6,6 +6,7 @@ import Navbar from "@/components/Navbar";
 import CartDrawer from "@/components/CartDrawer";
 import { CartProvider } from "@/context/CartContext";
 import PixelEvents from "@/components/PixelEvents";
+import WelcomePopup from "@/components/WelcomePopup";
 
 const montserrat = Montserrat({
   subsets: ["latin"],
@@ -73,6 +74,7 @@ export default function RootLayout({
           <CartDrawer />
           <main>{children}</main>
           <PixelEvents />
+          <WelcomePopup />
         </CartProvider>
 
         {/* JSON-LD — Datos estructurados para Google */}
