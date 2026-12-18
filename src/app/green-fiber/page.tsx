@@ -7,6 +7,7 @@ import BannerSlider, { type Slide } from "@/components/BannerSlider";
 export const metadata: Metadata = {
   title: "Green Fiber | Tu Tienda de la Salud",
   description: "Conoce las familias Green Fiber: Home, Care, Auto y Mop.",
+  alternates: { canonical: "/green-fiber" },
 };
 
 const BANNERS = "/images/green-fiber/inicio/banner";

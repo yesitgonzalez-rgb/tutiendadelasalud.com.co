@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "Green Fiber · Care | Tu Tienda de la Salud",
   description:
     "Fibras Green Fiber Care para el cuidado de la piel del rostro y el cuerpo.",
+  alternates: { canonical: "/green-fiber/care" },
 };
 
 export default function GreenFiberCarePage() {

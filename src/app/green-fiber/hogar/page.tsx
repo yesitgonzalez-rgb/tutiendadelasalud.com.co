@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "Green Fiber · Hogar | Tu Tienda de la Salud",
   description:
     "Descubre nuevas formas de cuidar cada rincón de tu hogar con Green Fiber.",
+  alternates: { canonical: "/green-fiber/hogar" },
 };
 
 export default function GreenFiberHogarPage() {

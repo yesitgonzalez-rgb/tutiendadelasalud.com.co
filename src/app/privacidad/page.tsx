@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: "Política de Privacidad | Tu Tienda de la Salud",
   description:
     "Política de privacidad y tratamiento de datos personales de Tu Tienda de la Salud. Cumplimiento Ley 1581 de 2012 — Colombia.",
+  alternates: { canonical: "/privacidad" },
 };
 
 export default function PrivacidadPage() {

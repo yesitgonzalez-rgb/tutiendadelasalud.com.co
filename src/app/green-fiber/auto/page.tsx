@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "Green Fiber · Auto | Tu Tienda de la Salud",
   description:
     "Fibras Green Fiber Auto para el cuidado interior y exterior de tu vehículo.",
+  alternates: { canonical: "/green-fiber/auto" },
 };
 
 export default function GreenFiberAutoPage() {
