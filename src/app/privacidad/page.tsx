@@ -83,7 +83,7 @@ export default function PrivacidadPage() {
               </div>
               <div className="bg-[#F4F6F9] rounded-2xl p-4">
                 <p className="font-semibold text-[#1B3A7A] text-sm mb-1">🎯 Datos de publicidad (Meta Pixel)</p>
-                <p className="text-sm">Utilizamos el <strong>Meta Pixel (ID: 337771982973731)</strong> de Meta Platforms Inc. (Facebook/Instagram) para medir la efectividad de nuestros anuncios. Este pixel recopila datos sobre visitas y acciones en el sitio para mostrarte anuncios relevantes.</p>
+                <p className="text-sm">Utilizamos el <strong>Meta Pixel (ID: 1153140001045153)</strong> de Meta Platforms Inc. (Facebook/Instagram) para medir la efectividad de nuestros anuncios. Este pixel recopila datos sobre visitas y acciones en el sitio para mostrarte anuncios relevantes.</p>
               </div>
             </div>
           </section>
